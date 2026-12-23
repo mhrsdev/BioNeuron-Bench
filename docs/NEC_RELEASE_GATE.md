@@ -17,3 +17,57 @@ Require an externally pinned freeze before start and strictly increasing start, 
 * Positive and negative controls include independent test authorities, role swaps, duplicate keys, unsigned replacement, broken sequencing and time order, stale pins, file substitution, mismatched policy, memory declaration and budget evidence, broken source binding, missing dependencies and incomplete evidence. Use one bounded all-synthetic end-to-end case with the public generator, generated constant responses and the existing arithmetic fixture. No participant or sealed inputs. One numerical thread and 240-second outer watchdog. CI may replay. Only synthetic identities and temporary disposable keys are permitted in tests. No production trust material or fabricated claims of review.
 
 The gate is additive and local. No route enables official results. Institutional custody, externally checked meters, isolation, full coverage and scientific ratification remain prerequisites outside this validator.
+
+## Running RG1
+
+Use the optional gate dependencies in an isolated installation. Provide a new output directory, not the bundle itself. This command verifies local evidence only. There is no download, code import from the evidence directory, credential import from the participant or automatic upload.
+
+```sh
+python -m pip install '.[gate]'
+python -B -m bioneuron_bench.nec_release --bundle evidence --trust policy/trust.json --pin "$APPROVED_TRUST_SHA256" --out check-01
+```
+
+Obtain the pin separately from a trusted registry. It covers the exact bytes of the small external trust file. Do not calculate a pin from a file handed to you with the evidence. The paths must resolve to regular local files without links. The package and interpreter must themselves be trusted and installed separately from participant content. Use a read-only input area with stable permissions, no concurrent writers, a private temporary directory and a bounded process. Expect nonzero exit codes.
+
+| Exit | Meaning |
+|---|---|
+| 2 | Rejected. Check the reported gate, dependency installation, output destination and argument syntax. No release. |
+| 3 | Both receipts and the replay passed their consistency checks. Release remains blocked. |
+| 0 | No success route for release validation. Standard CLI help is informational. |
+
+Fresh report locations contain `report.json` and `report.md` when writable. Reject a missing report or any other process failure. Always inspect the scope. A valid fixture is still a fixture. A fresh output path matters because the command refuses to overwrite existing verdicts.
+
+### Input inventory
+
+The [validator](../bioneuron_bench/nec_release.py) consumes one flat directory with **exactly** the following files. D1 input is the existing full inventory even in arithmetic-only fixtures. The retained D2 file is the original compressed event stream, not its public stage summary. A historical D2 demonstration cannot be retroactively converted to independently reviewed data.
+
+| Role | Exact files |
+|---|---|
+| Prospective input hashes | `base_plan.json`, `d2_plan.json`, `memory_plan.json`, `declaration.json` |
+| Closure hashes | `submission.json`, `base_review.json`, `panel.json`, `d2_review.json`, `memory_review.json`, `trace.jsonl.gz` |
+| Signed envelopes | `commit.json`, `closure.json` |
+
+Each authority is represented by an `id` (lowercase ASCII identifier) and `key` (raw 32-byte public key in lowercase hex). The external trust document has fields `version` (RG1-draft), `scope` (fixture or review), `run` (unique 64-character lowercase hex identifier), `registrar`, `reviewer`, `implementation`, `freeze` and `commit_sha256`. Use the exact [implementation digest function](../bioneuron_bench/nec_release.py) in the independently installed package. It commits to the evaluator files and D1 schemas, without covering the whole host, dependencies or its supply chain. Differences in line endings affect these byte hashes. Register only an approved build.
+
+The `claims` helper defines both exact messages. The baseline receipt reviewer must match the reviewer identifier. Times are positive integer seconds on a common clock. The closure declares start, finish and review in that order after freeze. Each signed document contains a claim and its 64-byte signature in lowercase hex. Sign only the output of `message(claim)`, which binds a protocol prefix and canonical JSON. Closure references the exact previous envelope. Public helper functions define expected contents, not independent custody. A new run requires a new independent commitment.
+
+## Reproduction and checks
+
+Run the [unit and CLI checks](../tests/test_nec_release.py) from a checkout with the optional gate dependency installed. The full case writes disposable evidence into a temporary directory, invokes the real CLI twice, and deletes its own fixtures on exit. No real keys, supplied responses or measured submissions are required.
+
+```sh
+RG1_FULL_FIXTURE=1 python -B -m unittest discover -s tests -p test_nec_release.py -v
+```
+
+PowerShell equivalent in a fresh session:
+
+```powershell
+$env:RG1_FULL_FIXTURE = '1'
+python -B -m unittest discover -s tests -p test_nec_release.py -v
+```
+
+The [registration](https://github.com/mhrsdev/BioNeuron-Bench/blob/88a42f416b48c41d4b5619b21667e85aa8a0f249/docs/NEC_RELEASE_GATE.md) and [validator source](https://github.com/mhrsdev/BioNeuron-Bench/blob/4a91d5aa17f0aabf5e2411968fd3623b6c5383a3/bioneuron_bench/nec_release.py) preceded the integration check. The first full fixture was rejected. A direct diagnostic traced the rejection to its placeholder precision string conflicting with the base plan's float64 value. The [fixture-only correction](https://github.com/mhrsdev/BioNeuron-Bench/blob/83b019e459051c4d46edae9f1e46a6d365ff1c3a/tests/nec_release_fixture.py) takes precision directly from that plan. No gate or scoring logic was relaxed.
+
+The corrected run passed seven tests in 14.604 seconds on the development machine. The 257,380-row synthetic CLI case returned exit 3 with verified receipts, null candidate and blocked release. Replacing the memory precommit without a corresponding independent closure returned exit 2. The numerical values in the constructed cost and response records exercise consistency checks only. They are not model measurements. The tests that require the optional library skip when it is unavailable. The validator instead rejects the request. Check for skips before claiming full coverage.
+
+A [separate envelope check](../tests/test_rg1_audit.py) constructs the two typed messages independently using temporary test identities. It confirms that correctly signed placeholder artifacts still fail the evidence stage. Run `python -B -m unittest discover -s tests -p test_rg1_audit.py -v` with the same dependency. This verifies format interoperability and the separation of provenance from scientific evidence. No external authority took part.

@@ -1,0 +1,7 @@
+# MA2 · Separating delay and address load
+
+Exploratory follow-up to [MA1](MEMORY_AUDIT.md) using its frozen cue-hold adapter without training. New synthetic development inputs only, positive polarity and no reflection. Coordinate 10 marks write −0.5, delay −1 or read +1. Binary payload ±1 on coordinate 0, address on coordinate 1. Optional reversal overwrites every address once in independent order with its complement. Never release labels.
+
+Use 512 episodes per cell, seeds 30301–30305, one or eight live slots, 1 or 112 neutral delays after final write, reversal off or on. Within each episode assign independent uniform bits, random write order and a single uniformly random read. Reset per episode. Match values and addresses across both delays, with identical final bits across reversal conditions. Compare MA1 cue hold, a first-write-only addressed cache, a last-write-wins addressed store and its erased variant on identical streams. Report accuracy and counts per cell. These are positive and negative controls with prior knowledge of the format.
+
+Pass the construction check if cue hold is exact with one slot and under 65% pooled for eight at both delays, addressed retrieval is exact, first-write cache scores zero after reversal and erased accuracy is between 45% and 55% pooled. Stop on a failed criterion and keep evidence. One CPU worker, 60 seconds. Neither aggregate score nor qualification.

@@ -1,11 +1,14 @@
 # Installation
 
-Use a clean checkout of an agreed revision. The alpha targets Python 3.10 or newer and tests Python 3.12. No accelerator or external datasets are required. Install only reviewed code.
+Use a clean checkout of an agreed revision. The release candidate targets Python 3.10 or newer and tests Python 3.12. No accelerator or external datasets are required. Install only reviewed code.
 
 ```sh
-git clone --branch v0.2.0-alpha.1 --depth 1 https://github.com/mhrsdev/BioNeuron-Bench.git
+git clone --branch v1.0.0-rc.1 --depth 1 https://github.com/mhrsdev/BioNeuron-Bench.git
 cd BioNeuron-Bench
+git rev-parse HEAD
 ```
+
+For prerelease validation before a tag is available, use a reviewed complete source checkout at a recorded commit. The source checkout includes the independent audit utilities. The installed package provides the model runner and report commands. Keep benchmark outputs outside tracked examples.
 
 ## Windows PowerShell
 
@@ -35,7 +38,8 @@ python -m pip install .
 ```sh
 python -m pip check
 python -m unittest discover -s tests -v
-bioneuron-bench list
+python -m bioneuron_bench.extreme --help
+python -m bioneuron_bench.bns13_report --help
 ```
 
 Reinstall after switching revisions. On Windows the symlink-creation test may skip under standard permissions. Linux CI covers that path. Follow the [quickstart](QUICKSTART.md).

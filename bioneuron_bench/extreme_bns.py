@@ -1,5 +1,7 @@
 """X1a candidate evidence arithmetic. Provides no eligibility or authenticity."""
 import math
+import json
+import numpy as np
 import re
 from statistics import fmean
 from itertools import product
@@ -25,7 +27,7 @@ def require(ok):
 
 
 def number(x):
-    require(type(x) in (int,float) and math.isfinite(x))
+    require(type(x) in (int,float) and math.isfinite(x) and abs(x)<=1e30)
     return x
 
 
@@ -69,8 +71,8 @@ def component(domain,test,level,raw):
     if domain=="efficiency":
         anchors = {"ms":1,"bytes":1048576,"operations":100000,"mj":1}
         require(set(data)==set(anchors) and min(data.values())>0)
-        require(type(data["bytes"])==int)
-        return discount(q,math.prod(1/(1+data[key]/scale) for key,scale in anchors.items())**.25)
+        require(type(data["bytes"])==type(data['operations'])==int)
+        return discount(q,math.exp(-fmean(math.log1p(data[key]/scale) for key,scale in anchors.items())))
     if domain=="scalability":
         require(set(data)=={"base_rate","rate","base_bytes","bytes","base_size","size"})
         require(min(data.values())>0 and data["size"]>data["base_size"])
@@ -83,35 +85,65 @@ def component(domain,test,level,raw):
 
 def score(values):
     require(set(values)==set(DOMAINS) and all(0<=number(x)<=1 for x in values.values()))
-    return 100000*min(math.prod(values.values())**.2,2*min(values.values()))
+    if min(values.values())==0:
+        return 0.
+    return 100000*min(math.exp(fmean(math.log(x) for x in values.values())),2*min(values.values()))
 
 
 def calculate(scope,rows,review):
     """Only call with an external review mapping from an independent evaluator."""
     result = dict(official=False,bns=None,candidate=None,domains=None,eligible=False)
+    if rows is not None and type(rows)==list:
+        tags = [r.get("status") for r in rows if type(r)==dict]
+        result["coverage"] = dict(expected=len(COVERAGE),submitted=len(rows),
+                                  tested=tags.count("tested"),failed=tags.count("failed"),
+                                  unsupported=tags.count("unsupported"))
     if review is None or rows is None:
         return dict(**result,status="unsupported")
     try:
         require(type(scope)==dict and set(scope)==SCOPE and scope["revision"]=="X1a")
         require(all(type(v)==str and v.strip() for v in scope.values()))
-        require(set(review)==COVERAGE and len(rows)==len(COVERAGE))
+        require(type(review)==dict and set(review)==COVERAGE and len(rows)==len(COVERAGE))
+        require(all(type(k)==tuple and all(type(i)==int for i in k[2:]) for k in review))
+        verified,classes = {},{}
+        def canonical(r):
+            return json.dumps(r,sort_keys=True,allow_nan=False,separators=(",",":"))
         used,hashes = set(),set()
         groups = {k:[] for k in DOMAINS}
         for row in rows:
             require(type(row)==dict and set(row)==FIELDS and row["scope"]==scope)
             domain,test,level,rep = key = tuple(row[k] for k in ("domain","test","level","replicate"))
             require(type(rep)==int and type(level)==int and key in COVERAGE and key not in used)
-            require(row["status"]=="tested" and review[key]==row)
+            require(row["status"]=="tested" and canonical(review[key])==canonical(row))
             digest = row["digest"]
             require(re.fullmatch("[0-9a-f]{64}",digest) and digest not in hashes)
             val = component(domain,test,level,row["raw"])
             require(abs(number(row["value"])-val)<=1e-12)
+            if domain!="biological":
+                k = row["raw"]["classes"]
+                require(classes.setdefault((domain,test,level),k)==k)
+            verified[key] = val
             used.add(key)
             hashes.add(digest)
             groups[domain].append(val)
         signed = {k:fmean(v) for k,v in groups.items()}
         values = {k:max(0.,min(1.,v)) for k,v in signed.items()}
-        result.update(candidate=score(values),domains=values,signed=signed,status="arithmetic_only")
+        tests,worlds = {},{}
+        for d,items in DOMAINS.items():
+            tests[d] = {t:[fmean(verified[d,t,l,i] for i in range(5)) for l in range(1,13)]
+                        for t in items}
+            worlds[d] = [fmean(verified[d,t,l,i] for t in items for l in range(1,13))
+                         for i in range(5)]
+        # Resample the same world indices jointly across all five domains.
+        draw = np.random.default_rng(271828).integers(0,5,(10000,5))
+        boot = {d:np.asarray(x)[draw].mean(axis=1) for d,x in worlds.items()}
+        dist = [score({d:max(0.,float(x[i])) for d,x in boot.items()}) for i in range(10000)]
+        def bounds(x):
+            return np.percentile(x,[2.5,97.5]).tolist()
+        result.update(candidate=score(values),domains=values,signed=signed,status="arithmetic_only",
+                      per_1000={d:1000*v for d,v in values.items()},test_levels=tests,
+                      worlds=worlds,signed_intervals={d:bounds(x) for d,x in boot.items()},
+                      candidate_interval=bounds(dist))
     except (ValueError,TypeError,OverflowError,KeyError):
         result.update(status="invalid")
     return result

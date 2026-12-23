@@ -28,3 +28,41 @@ Fit one count lookup per feature using all fit presentations. Predict unresolved
 Report integer counts per check world, unique specificity and both unresolved sensitivities, BA, signed 2 BA − 1 and fraction of matched pairs with **both** correct. Pair the two values of each of the three toggles with everything else held fixed, 576 edges per block. Report 95% descriptive bootstrap intervals across 20 check worlds via the existing interval function, conditional on fixed pools and fitted lookups. Flag secondary probes with mean BA at least 55% or at most 45%. No claim of general reasoning even if every control fails. Complete semantic shortcuts, if present, are distinct from serialization leaks.
 
 Use one CPU thread with numerical libraries limited to one, 180 s timeout and 512 MiB sampled RSS guard. Record wall seconds, sampled peak RSS, fit slots, block IDs, exposure and wire digests. Energy unavailable. No repeat of prior studies.
+
+
+## Observed results
+
+[Registration 0987d38](https://github.com/mhrsdev/BioNeuron-Bench/blob/0987d38ce3cbb7692acb9927b6e7981bf08ea440/docs/NEC_MATCHING.md) and [source 27dcff0](https://github.com/mhrsdev/BioNeuron-Bench/blob/27dcff0ce4e88cc8bdf8314ef0696768a6d7bb81/bioneuron_bench/nec_matching.py) preceded this single run. The [world records](nec-matching.json) include all six blocks of each split. Each split covers 48 families, 384 unordered triples and 2,304 distinct ordered observations in 30,720 presentations. None of these three keys recur across splits. There are 15,360 unique-answer, 7,680 inconsistent and 7,680 underspecified check presentations. The 46,080 matched check pairs share observations.
+
+All values below are percentages. Accept 1 is specificity, Reject 0 and Reject 2 are sensitivities. Both requires correct classification at both ends of a single toggle change. Rows grouping controls show the same metrics for each control individually.
+
+| Frozen probe | BA [95%] | Accept 1 | Reject 0 | Reject 2 | Both |
+|---|---:|---:|---:|---:|---:|
+| Opcode, length, arity | 50 [50, 50] | 100 | 0 | 0 | 0 |
+| Each list, each pair | 50 [50, 50] | 100 | 0 | 0 | 0 |
+| Ordered, unordered, family | 50 [50, 50] | 100 | 0 | 0 | 0 |
+| Rank, rank parity, flattened inversion parity | 50 [50, 50] | 100 | 0 | 0 | 0 |
+| Index | 50.14 [49.73, 50.55] | 58.61 | 41.48 | 41.88 | 24.44 |
+| Index modulo 8 | 49.52 [48.86, 50.20] | 49.52 | 49.43 | 49.61 | 24.39 |
+| Total ID parity, list sum parities, list permutation parities | 66.88 [63.75, 70.00] | 33.75 | 100 | 100 | 33.75 |
+| Occurrence counts, union size, distinct membership patterns | 100 [100, 100] | 100 | 100 | 100 | 100 |
+| Exhaustive solver | 100 [100, 100] | 100 | 100 | 100 | 100 |
+
+**Family exclusion held. Joint arithmetic cues remain.** The held-out unordered lookup always used its unseen-key default. This removes that specific memorization route. All one-list and two-list counts matched exactly and their classifiers likewise accepted everything.
+
+For an unresolved case the three list predicates depend on only two independent binary attributes. Every object occurs either an even number of times or every object occurs an odd number of times. The total ID sum is therefore even, since 0 through 7 sum to 28. Odd totals certify some unique cases, with coverage depending on object naming. For an individual sorted list followed by its sorted complement, the inversion count equals the list sum minus (0 + 1 + 2 + 3). Its parity carries the same information as the list sum. These probes share a cue and are not independent confirmations.
+
+**The perfect joint controls compute valid equivalent detection tests.** Inclusion–exclusion gives union size = 3 × 4 − 3 × 2 + intersection size = 6 + intersection size. Sorted occurrence counts reveal the intersection by counting entries equal to three. The number of distinct membership patterns is eight for independent predicates and four otherwise. Each route can detect answerability without naming the unique object. The solver recovered the complete feasible sets for every case. Each omission left exactly two candidates.
+
+These results support a diagnostic of this specific constraint family. They do not establish general uncertainty estimation or warrant an official score. Future work could require a witness on accepted cases, a contradiction or two feasible witnesses on rejected ones, and varied list and pair sizes. Fixed sizes make the union identity unavoidable here. The confidence intervals quantify repeated draws from six check blocks only. No additional construction was tried.
+
+### Reproduction
+
+Use a source checkout, a fresh output filename and one numerical thread (OpenBLAS, MKL and OpenMP limited to one). Four off-panel tests passed. Measurement through summary took 1.53 seconds, sampled peak process RSS was 50,184,192 bytes, and energy was unmetered. Compare the frame list, observation hashes, fitted slot counts and per-world results. Time and memory vary across systems.
+
+```sh
+python -B -m unittest discover -s tests -p test_nec_matching.py
+python -B -m bioneuron_bench.nec_matching --out ns3-local.json
+```
+
+For an independent receipt check run `python -B -m audit.nec_matching` from the checkout. The checker reconstructs the twelve blocks using bit masks, verifies every world digest and recomputes classifier counts, matched edges, intervals and secondary flags without importing the experiment.

@@ -1,0 +1,12 @@
+**
+!bioneuron_bench/
+!bioneuron_bench/*.py
+!audit/
+!audit/*.py
+!tests/
+!tests/*.py
+!docker/
+!docker/profile.py
+!LICENSE
+!RULES.md
+!SPECIFICATION.md

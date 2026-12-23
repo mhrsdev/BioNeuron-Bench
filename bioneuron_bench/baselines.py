@@ -137,3 +137,22 @@ REGISTRY = {
     "local_snn": LocalSNN,
     "biophysical": Conductance,
 }
+
+
+class AdaptiveOutput(LocalSNN):
+    """Keep input code and learning fixed. Adapt only the spiking output."""
+    def predict(self, x):
+        currents = self.mu @ self.features(x)
+        v = count = extra = 0.
+        for _ in range(12):
+            v = .85*v + currents
+            threshold = 1. + extra
+            spike = v >= threshold
+            count = count + spike
+            v = v - threshold*spike
+            extra = .85*extra + .3*spike
+        return int(np.argmax(count))
+
+
+# This independent ablation leaves the original seven-reference registry intact.
+READOUT_CONTROLS = {'plain': LocalSNN, 'adaptive_output': AdaptiveOutput}

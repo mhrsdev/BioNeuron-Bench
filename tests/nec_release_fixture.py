@@ -98,7 +98,7 @@ def build(directory):
              schedule=md.digest(md.definition()),machine=case["machine"],
              timing="exclusive",scalar_bytes=8,hardware_id="f"*64,
              primary=4,slots=0,bits=0,overhead=0,scalar_fields=["counter"],
-             precision="fixture",track="D2",reset="once_per_world_arm",
+             precision=pre["machine"]["precision"],track="D2",reset="once_per_world_arm",
              feedback="scheduled_only",regime="absent",retention="across_five_stages",
              addressing="none",fault="primary_only",gain=0,location="none",source_type="none",
              access=dict.fromkeys(panel.ARMS,"idle"),custody="judge_retained",teacher_in_rest=False)

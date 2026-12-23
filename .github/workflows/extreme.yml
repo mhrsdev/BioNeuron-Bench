@@ -27,6 +27,8 @@ jobs:
           python -I -B -m bioneuron_bench.extreme --help
           python -I -B -m bioneuron_bench.alignment "$RUNNER_TEMP/av.json"
           python -B -m unittest discover -s tests -v
+          python -I -c "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey"
+          RG1_FULL_FIXTURE=1 timeout 240s python -B -m unittest discover -s tests -p test_nec_release.py -v
           python -B -m audit.frontier_scale "$RUNNER_TEMP/scale.json"
           python -B -m audit.knowledge docs/extreme-demo/kx1.json
           python -B -m audit.extreme_archive

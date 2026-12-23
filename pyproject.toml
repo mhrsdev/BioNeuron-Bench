@@ -23,4 +23,4 @@ bioneuron-submit = "bioneuron_bench.submission:main"
 packages = ["bioneuron_bench"]
 
 [tool.setuptools.package-data]
-bioneuron_bench = ["schemas/*.schema.json"]
+bioneuron_bench = ["schemas/*.schema.json", "schemas/release-scope.json"]

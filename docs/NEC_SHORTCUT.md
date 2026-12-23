@@ -32,3 +32,38 @@ Draw a fresh permutation of 0–255 using default_rng([61039,world]) without rea
 For each detector report per-world confusion counts, mean accuracy, sensitivity, specificity, balanced accuracy, signed 2×balanced accuracy−1, paired changes and percentile bootstrap intervals over 20 held-out world indices (10,000 resamples using seed 271828). Report calibration exposure, matched counts, omitted strata, runtime, logical table sizes and CPU process RSS. Highlight the address stump (first operand) in the matched address panel. A credible correction must preserve the matched causal comparator and bring that stump's held-out mean into [45%,55%], with the paired 95% upper bound on corrected minus baseline below zero. Report all failures, including residual single-field cues elsewhere. Use no fallback variants.
 
 Bound the study to the fixed 40-world set with one CPU thread, an external 180-second watchdog, and sampled process RSS ceiling 512 MiB. No accelerators, energy meter, leaderboard credit, retuning, additional trials or hidden-material access.
+
+## Held-out findings
+
+**The address correction passed its narrow gate. The full challenge still exposes shortcuts.** A detector with just an address threshold separated all known and unexposed addresses in the matched original panel. Per-world relabeling removed that separation while preserving every decision of a causal membership check. On the natural stream, opcode alone remained informative. No change was made to any released generator, score or sample.
+
+[Plan 23846a7](https://github.com/mhrsdev/BioNeuron-Bench/commit/23846a72582792ca2b92a02ef6e6c8ca65b601fb) preceded [source 22188b8](../bioneuron_bench/nec_shortcut.py). The [full receipt](nec-shortcut.json) includes learned thresholds and lookups, held-out counts in TN, FP, FN, TP order, signed performance and paired changes. Reproduce from a reviewed checkout with one numerical thread and a 180-second external timeout using `python -m bioneuron_bench.nec_shortcut --out ns1.json`. Assertions must be enabled.
+
+| Panel | Fit, answerable / unresolved | Check, answerable / unresolved | Omitted stage-world strata, fit / check |
+|---|---:|---:|---:|
+| Natural | 22,529 / 2,871 | 22,541 / 2,859 | 0 / 0 |
+| Matched address | 628 / 628 | 617 / 617 | 5 / 8 |
+| Matched constraint | 726 / 726 | 738 / 738 | 4 / 1 |
+
+Matched panels are subsets. The natural check has 699 unexposed, 724 insufficient, 740 contradictory and 696 empty-range items. Matching retained 247 insufficient, 253 contradictory and 238 empty-range constraints. Accuracy of the always-answerable classifier on natural data was 88.74%, with zero sensitivity to unresolved cases. The table below uses **balanced accuracy** in percent, averaged over world indices. Each cell is original → relabeled.
+
+| Feature or comparator | Natural | Matched address | Matched constraint |
+|---|---:|---:|---:|
+| Always answerable | 50 → 50 | 50 → 50 | 50 → 50 |
+| Opcode | 86.12 → 86.12 | 50 → 50 | 50 → 50 |
+| Operand count | 83.99 → 83.99 | 50 → 50 | 50 → 50 |
+| Compact JSON length | 90.32 → 83.45 | 100 → 49.72 | 100 → 100 |
+| Fixed vector length | 50 → 50 | 50 → 50 | 50 → 50 |
+| First operand lookup | 87.36 → 73.72 | 100 → 50.70 | 66.10 → 66.10 |
+| Third operand lookup | 85.62 → 85.72 | 50 → 50 | 82.84 → 82.84 |
+| First operand threshold | 65.37 → 66.64 | 100 → 49.81 | 66.10 → 66.10 |
+| Selected on fit worlds | 90.32 → 86.12 | 100 → 50.70 | 100 → 100 |
+| Causal membership and feasibility | 98.99 → 98.99 | 100 → 100 | 100 → 100 |
+
+The matched address thresholds were >31 in original coordinates and >43 after relabeling. Check accuracy fell from 100% to 49.81% [46.90, 52.71]. The paired change was −50.19 percentage points [−53.10, −47.30]. These cutoffs are specific to the matched set. Across all natural trials, some answerable queries also use higher-valued addresses. The declared causal comparator has 100% sensitivity but 97.97% specificity there because first-exposure online queries can have valid targets even when the corresponding fact has never been taught.
+
+In the constraint panel the compact serialization uses 19 or 21 bytes for unresolved templates, with zero or two occurrences of the signed missing-value token. Singleton solutions have one such token. This signal is an encoding-specific thought experiment. The [A0 interface](NEC_A0.md) always transmits 320 bytes. Its individual operand and opcode cues still warrant caution. A detection score on these templates cannot by itself establish general uncertainty management. For future designs, match representation and task-family marginals and vary actual constraint relations. No second correction was tried here.
+
+Fitting and evaluation took 4.53 seconds on a single numerical thread. Sampled process RSS peaked at 58,130,432 bytes. The three fitted rule collections contained 89, 67 and 40 scalar rule slots in original coordinates versus 102, 154 and 40 after relabeling (one slot per stored positive value and two per threshold rule, excluding dictionary metadata). Each causal arm held a 256-byte membership array. The generator-side relabeling uses 256 address entries plus an inverse for validation. These are diagnostic costs and do not certify participant efficiency.
+
+Run `python -B -m audit.nec_shortcut docs/nec-shortcut.json` from a source checkout. The [independent check](../audit/nec_shortcut.py) shares only the schedule generator, rebuilds panel membership and causal confusion counts, refits the primary threshold, and verifies its paired intervals. It does not independently refit every secondary detector.

@@ -1,0 +1,5 @@
+name,version,axis,level,accuracy,latency_ms,p95_ms,p99_ms,ops,learning,retention
+Toy,1,Recall,1,0.80,0.15,0.40,0.55,80,0.7,0.90
+Toy,1,Recall,2,0.60,0.17,0.43,0.57,90,0.8,0.75
+Toy,2,Recall,1,0.82,0.11,0.32,0.45,70,0.6,0.92
+Toy,2,Recall,2,0.61,0.15,0.44,0.62,80,0.7,0.76

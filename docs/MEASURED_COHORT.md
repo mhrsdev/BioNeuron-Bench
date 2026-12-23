@@ -23,3 +23,47 @@ Use the [initial 100-asset listing](https://api.dandiarchive.org/api/dandisets/0
 4. **Staged release.** Require at least three command-eligible windows per subject for the four-subject census, then at least three valid windows per calibration subject to fit and three per held subject to score. Save all applicable exclusion decisions for both subjects of each phase before applying the arm-wide minimum. If a required subject fails, do not pool a partial result. Freeze commands first. Reconstruct and verify before accessing calibration voltages. Freeze calibration before predicting every eligible held command, without opening held response groups. Preserve prediction digests including forecasts for subsequently excluded commands. Verify all preceding receipts and predictions before any held voltage inspection. Save matched held outcomes and decisions. File-integrity hashing of opaque bytes is distinct from loading response values. One attempt per phase under external digest review, no outcome-driven retries.
 5. **Matched controls and metrics.** Same as DB2. Fit a pooled constant, instantaneous change affine model and 20 ms causal exponential affine model by least squares over the identical retained calibration samples. Delayed control shifts that exponential input by 20 ms. Nearest-step retrieval reuses one whole calibration voltage window, tie first by asset order then sweep number. Neither test voltage baseline nor label-derived per-window normalization is provided. No gain adjustment or voltage shift. Report signed prediction minus reference bias, voltage RMSE in mV and upward 0 mV crossing counts with one-to-one chronological matching within ±2 ms, never across windows. F1 unavailable without reference events. Primary effect filtered minus constant RMSE per animal and animal-equal mean. No population interval, post-selection or biological score. Report overlapping commands and actual qualifying counts.
 6. **Scope.** One CPU numerical thread, 120 s per phase. Offline apart from separate public acquisition. No energy estimate. Off-data validation and independent replay. No unobserved missingness correction. The stricter window rule may still retain truncated or otherwise problematic recordings below threshold. Exclusions could change the response distribution.
+
+## Observed outcome — insufficient command coverage
+
+The [command-only receipt](extreme-demo/db3-census.json) contains **257** stimulus presentations, including 180 current-clamp presentations and 13 in the registered profile. All 13 profile commands met the timing and step criteria. No waveforms were discarded for voltage quality because the voltage phase was never entered.
+
+| Partition | Subject | All stimuli | Current clamp | Eligible profile sweeps | Approximate steps in pA, sweep order |
+|---|---|---:|---:|---|---|
+| Calibration | 1033739844 | 79 | 51 | 16, 17 | 100, 90 |
+| Calibration | 1033739856 | 49 | 42 | 13, 14, 15, 16 | 70, 70, 70, 80 |
+| Held out | 1034878374 | 79 | 43 | 14, 15 | 70, 60 |
+| Held out | 1034878383 | 50 | 44 | 17, 18, 19, 20, 21 | 40, 40, 30, 32, 34 |
+
+The first and third subjects had **two** windows each. The required minimum is three per subject. Repeated command amplitudes count as distinct sweeps, not independent interventions. The census failed even under that permissive counting convention. No model was fitted. No forecasts, voltage errors, spike metrics or official scores exist for DB3. No replacement or relaxed threshold was used. The [previous pilot](MEASURED_VOLTAGE.md) remains separately unavailable for a different reason.
+
+Five off-data tests passed, including a 999-versus-1,000-sample flatness boundary, missing response, altered clock, held access blocked on bad prediction commitment, minimum coverage and causal controls. The fitted and scoring paths here have not been exercised on actual DB3 voltages. The **expected stopping point for this cohort is the census**, which returns status unavailable and exit code 2. The later commands are documented solely to specify the interface when all gates are met.
+
+## Reproducibility
+
+Use the pinned [implementation](https://github.com/mhrsdev/BioNeuron-Bench/commit/32b81e72729e98d68beec94d30c056500cf191ef), CPython 3.12, the measured-data dependencies, a fresh workspace and trusted official files. Download the four NWB files by following their DANDI links above, using the UUID followed by `.nwb` as each basename inside a local `data` folder. Check every SHA256 before use. The reader also verifies byte count and checksum before opening an in-memory file. For example in a POSIX shell:
+
+```sh
+python -m pip install "bioneuron-bench[measured] @ https://github.com/mhrsdev/BioNeuron-Bench/archive/32b81e72729e98d68beec94d30c056500cf191ef.zip" numpy==2.2.6 h5py==3.16.0
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I -B -m bioneuron_bench.measured_cohort census --data data --out census.json
+```
+
+Inspect the census and independently retain the printed SHA256 before continuing. Use **your own local digests** at the next stage. Apply the same separation to each command. Never proceed on an unavailable status. Every phase requires a fresh destination and reconstructs the earlier receipts byte for byte.
+
+```sh
+C='replace-with-preserved-census-digest'
+python -I -B -m bioneuron_bench.measured_cohort fit --data data --out fit.json \
+  --census census.json --census-sha "$C"
+F='replace-with-preserved-fit-digest'
+python -I -B -m bioneuron_bench.measured_cohort predict --data data --out predictions.json \
+  --census census.json --census-sha "$C" --fit fit.json --fit-sha "$F"
+P='replace-with-preserved-predictions-digest'
+python -I -B -m bioneuron_bench.measured_cohort score --data data --out results.json \
+  --census census.json --census-sha "$C" --fit fit.json --fit-sha "$F" \
+  --predictions predictions.json --predictions-sha "$P"
+```
+
+The reader converts raw values to SI as raw × conversion + offset, then scales to pA and mV. Quantities stored as float32 metadata can differ slightly from nominal decimal values. Forecast digests represent 10,000 little-endian binary64 values. The summaries contain derived statistics, identifiers, provenance and digests only. The executable uses one HDF5 group for current commands and indexes acquisition only for subjects whose labels are authorized in that phase. A local protocol with public data cannot enforce confidentiality, independent custody or participant honesty. These are reproducibility gates, not adjudication.
+
+[Recording and alignment limits](MEASURED_VOLTAGE.md) also apply. Animal-level summaries would not measure changes within an animal during training. The retrieval comparator stores calibration windows and uses the nearest step size even if the voltage baseline differs. The matched instantaneous and exponential fits only use commanded current change from the recent baseline. They have no explicit spike generator. A silent predictor only earns a zero F1 when there is at least one reference crossing. If there are no reference events, event evidence is unavailable.

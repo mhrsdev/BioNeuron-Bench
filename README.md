@@ -24,6 +24,17 @@ python -I -B -m bioneuron_bench.release_scope verify docs/release-scope --checko
 
 The first two commands use the installed inventory. The third also checks the source tree and evidence files against the inventory.
 
+### Try the two-panel demo
+
+Run the [participant workflow](docs/PARTICIPANT.md) from the installed development wheel in a fresh working directory.
+
+```sh
+python -I -B -m bioneuron_bench.participant demo demo
+python -I -B -m bioneuron_bench.participant verify demo
+```
+
+Open `demo/index.html` for the separate causal and memory summaries. The same directory contains Markdown, per-world CSV and the full JSON ledger. Verification reconstructs the results without executing an adapter. Reported state sizes are declarations. The demo cannot establish authorship or eligibility for ranking.
+
 ### Run a trusted custom learner from the installed package
 
 Use a fresh virtual environment for this branch. After installation, move to an empty directory outside the checkout.

@@ -65,6 +65,15 @@ jobs:
           python -I -m bioneuron_bench.studio --nec "$RUNNER_TEMP/nec" --out "$RUNNER_TEMP/visual"
           mkdir -p "$RUNNER_TEMP/installed"
           cd "$RUNNER_TEMP/installed"
+          mkdir cx4
+          cd cx4
+          timeout 120s python -I -B -m bioneuron_bench.participant demo demo
+          timeout 120s python -I -B -m bioneuron_bench.participant verify demo
+          python -I -B -m bioneuron_bench.participant init learner.py
+          timeout 120s python -I -B learner.py external
+          timeout 120s python -I -B -m bioneuron_bench.participant verify external --source learner.py
+          python -I -B "$GITHUB_WORKSPACE/audit/participant.py" .
+          cd ..
           python -I -B -m bioneuron_bench.dendritic init pulses.py
           cmp pulses.py "$GITHUB_WORKSPACE/bioneuron_bench/dendritic_starter.py"
           timeout 120s python -I -B pulses.py --out external.json

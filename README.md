@@ -1,27 +1,38 @@
 # BioNeuron-Bench
 
-**Phase 0 · public draft · no official scores or ranking**
+**Public development draft · No official ranking**
 
-A proposal for comparing learning systems under explicit operating constraints. A raw-signal model, a feature-based spiking model and a resource-unlimited hybrid answer different questions. Choose a track before comparing results.
+Compare how learning systems respond to the same synthetic stream. Inspect predictions before feedback, replay paired seeds and check reported outcomes. Start with the seven [built-in models](docs/BASELINES.md) or implement the [Python adapter](bioneuron_bench/api.py) for your own reviewed code.
 
-| Start here | Purpose |
-|---|---|
-| [Rules](RULES.md) | Eight tracks, prohibited practices, disputes and consequences |
-| [Specification](SPECIFICATION.md) | Evaluation order, counting, uncertainty and 16 required controls |
-| [Roadmap](ROADMAP.md) | What works today and what blocks an official benchmark |
-| [Contributing](CONTRIBUTING.md) | Propose a task, run tests or challenge a design decision |
-| [Security](SECURITY.md) | Trust boundary and private reporting |
+## First run
 
-## Current use
-
-Read the draft and challenge its assumptions with small, public synthetic examples. This repository starts independently. No participant model, recording collection or hidden evaluation data ships with it. The development tools cannot serve as an independent judge. Public seeds are debugging aids. Treat every local result as provisional.
-
-Run the public test suite in a clean Python environment from this directory.
+Use Python 3.12 and a fresh virtual environment. From a clean clone run these commands. The example schedules two level-one exercises and five public seeds per exercise. Expect ten tested cells. Use a new output directory on each run.
 
 ```sh
-python -m unittest discover -s tests -v
+python -m pip install .
+bioneuron-bench list
+bioneuron-bench run --model statistical --axes pattern,logical --levels 1 --seeds 5 --out results
+bioneuron-bench verify results
+python -I -B audit/verify.py results/report.json
 ```
 
-Official evaluation requires agreement from participants **and** an independent audit of the frozen protocol, scoring and execution environment. No v1 release is implied. Neither the name nor an example model establishes biological fidelity, clinical suitability or endorsement by another benchmark.
+Open `results/index.html` locally. The bundle also contains a JSON ledger, per-run and per-observation CSVs, and checksums. Verification checks consistency with the public generator. Anyone able to replace the entire bundle can also replace its checksums. Run only trusted models.
 
-Code and original documentation use the [Apache License 2.0](LICENSE). Third-party resources remain subject to their own terms.
+## Participant guide
+
+| Question | Where to look |
+|---|---|
+| Which systems may be compared? | [Eight tracks, prohibited practices and appeals](RULES.md) |
+| What evidence is required? | [Sixteen controls and trial design](SPECIFICATION.md) |
+| How do tasks and scores work? | [Exercises](bioneuron_bench/tasks.py) and [four draft scales](docs/SCORING.md) |
+| How can I reproduce the review? | [Independent checks and logs](audit/README.md), [test workflow](.github/workflows/test.yml) |
+| Where do I propose changes? | [Contribution guide](CONTRIBUTING.md) and [public issues](https://github.com/mhrsdev/BioNeuron-Bench/issues) |
+| How do I report sensitive concerns? | [Security policy](SECURITY.md) |
+
+## What is ready
+
+The local CPU runner, example adapters, synthetic probes, descriptive intervals, audit bundle and development checks are runnable. Partial predictive summaries have limited scope. No global score or ranking exists. Unsupported mechanism checks and unaudited resource estimates cannot earn points. Passive features with a classifier do not validate living neurons.
+
+A final release requires participant agreement **and** independent audit. Hidden judge seeds after freeze, external execution controls, matched resource accounting, biological reference validation and an independently supervised replay remain open [release gates](ROADMAP.md). The [container profile](docker/README.md) is a development aid only.
+
+Code and original documentation use the [Apache License 2.0](LICENSE). Third-party resources keep their own terms.

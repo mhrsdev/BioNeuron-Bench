@@ -23,3 +23,9 @@ jobs:
       - run: >-
           python -m pip install --only-binary=":all:" numpy==2.2.6 psutil==7.0.0
       - run: python -m unittest discover -s tests -v
+      - run: python -m pip install .
+      - run: bioneuron-bench list
+      - run: bioneuron-bench run --model statistical --axes pattern,logical --levels 1 --seeds 5 --out results
+      - run: bioneuron-bench verify results
+      - run: python -I -B audit/verify.py results/report.json
+      - run: python -I -B audit/smoke.py

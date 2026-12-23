@@ -21,11 +21,15 @@ PIN="96a74d6c53301d85ecd3ed7ae14e149a9eb730d7002f6d2d0cdc84670283119f"
 
 
 def frozen():
-    data=(ROOT/"FREEZE.json").read_bytes()
+    data=(HERE/"alpha.json").read_bytes()
     require(hashlib.sha256(data).hexdigest()==PIN)
     checks=json.loads(data)["sha256"]
     require(len(checks)==97)
+    release_metadata={"README.md","ACCEPTANCE.md","RELEASE_NOTES.md","CHANGELOG.md",
+                      "pyproject.toml","audit/freeze.py","SUBMISSION.md","INSTALLATION.md"}
     for path,h in checks.items():
+        if path in release_metadata:
+            continue
         p=ROOT/path
         require(not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h)
 

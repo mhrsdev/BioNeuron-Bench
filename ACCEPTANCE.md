@@ -1,4 +1,4 @@
-# Acceptance report for v0.1.0-alpha.1
+# Acceptance report for v0.2.0-alpha.1
 
 **Decision on 23 December 2026** · Development prerelease only. Public testing and peer review may proceed. Stable acceptance, official scoring and ranking remain closed.
 
@@ -10,6 +10,8 @@
 | Knowledge | [150 reference records](docs/KAR_RESULTS.md), independent arithmetic from ledger fields, paired public worlds | Grammar provided, assisted retrieval separate, repeated worlds correlated |
 | Submission | [Example report](examples/submission/REPORT.md), schema, trusted receipt, per-observation replay, malformed and altered input tests | No execution of submitted code, no proof of model origin |
 | Operational checks | [Workflow](.github/workflows/test.yml) tests reviewed examples, including offline read-only Linux container smoke on main | No hostile program certification, independent judge or secret data |
+
+See [independent model isolation and scientific controls](judge/ACCEPTANCE.md). The Linux channel exercises a fixed public model outside the scoring process. It is for trusted conformance checks. Alpha scoring and the versioned example remain unchanged. Read the [new workflow](.github/workflows/isolated.yml) for this branch.
 
 ## Check this decision
 

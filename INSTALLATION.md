@@ -3,7 +3,7 @@
 Use a clean checkout of an agreed revision. The alpha targets Python 3.10 or newer and tests Python 3.12. No accelerator or external datasets are required. Install only reviewed code.
 
 ```sh
-git clone https://github.com/mhrsdev/BioNeuron-Bench.git
+git clone --branch v0.2.0-alpha.1 --depth 1 https://github.com/mhrsdev/BioNeuron-Bench.git
 cd BioNeuron-Bench
 ```
 

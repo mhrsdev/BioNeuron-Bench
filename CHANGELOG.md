@@ -1,6 +1,10 @@
 # Changelog
 
-## v0.1.0-alpha.1 · prerelease candidate
+## v0.2.0-alpha.1 · development prerelease
+
+Adds isolated static and causal reference checks, matched interference tests, mechanism calibration and signed sensitivity diagnostics. The original benchmark and submission wire version stay at 0.1.0a1. The prediction engine, sample receipts and participation rules are unchanged.
+
+## v0.1.0-alpha.1 · development prerelease
 
 First public development snapshot. This is a proposal for review. There are no migrated participant standings and no approved stable scoring release.
 

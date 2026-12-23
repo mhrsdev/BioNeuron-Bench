@@ -1,10 +1,24 @@
 # BioNeuron-Bench
 
-**v0.1.0-alpha.1 · public development draft · No official ranking**
+**v0.2.0-alpha.1 · public development draft · No official ranking**
 
 Compare how learning systems respond to the same synthetic stream. Inspect predictions before feedback, replay paired seeds and check reported outcomes. Start with the seven [built-in models](docs/BASELINES.md) or implement the [Python adapter](bioneuron_bench/api.py) for your own reviewed code.
 
+## New in this prerelease
+
+- [Independent scoring boundary](judge/ACCEPTANCE.md) and [causal feedback test](judge/ONLINE.md) reproduced the reviewed centroid decisions in 665 synthetic cells.
+- [Matched interference](docs/R1_RESULTS.md), [mechanism calibration](docs/M1_RESULTS.md) and [signed score diagnostics](docs/R2_RESULTS.md) run separately. They cannot change a historical score or grant a biological claim.
+- The Python distribution is `0.2.0a1`. The unchanged prediction protocol, sample model and [submission wire format](SUBMISSION.md) retain version `0.1.0a1`. The [example report](examples/submission/REPORT.md) retains its original provenance.
+
 ## First run
+
+Check out the release tag explicitly. The default branch may point to an earlier release.
+
+```sh
+git clone --branch v0.2.0-alpha.1 --depth 1 https://github.com/mhrsdev/BioNeuron-Bench.git
+cd BioNeuron-Bench
+python -I -B audit/freeze.py
+```
 
 Use Python 3.12 and a fresh virtual environment. From a clean clone run these commands. The example schedules two level-one exercises and five public seeds per exercise. Expect ten tested cells. Use a new output directory on each run.
 

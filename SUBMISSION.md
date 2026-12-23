@@ -1,6 +1,6 @@
 # Required submission format
 
-**Development intake only.** Version 0.1.0a1 supports complete, successful binary development exercises from the main runner. Do not upload files to an issue. No official leaderboard is open. No local action grants eligibility. Separate KAR, biological traces and external data panels have distinct evidence requirements and cannot be smuggled in as scored binary tasks.
+**Development intake only.** The package version is 0.2.0a1. Wire version 0.1.0a1 supports complete, successful binary development exercises from the main runner. Do not upload files to an issue. No official leaderboard is open. No local action grants eligibility. Separate KAR, biological traces and external data panels have distinct evidence requirements and cannot be smuggled in as scored binary tasks.
 
 ## Try the reference
 

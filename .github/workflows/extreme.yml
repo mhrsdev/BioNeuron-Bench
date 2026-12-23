@@ -35,6 +35,7 @@ jobs:
           python -I -B audit/compute_budget.py
           python -I -B audit/compute_fixed_input.py
           python -B -m audit.gi1
+          python -B -m audit.gi2
           python -B -m audit.rc_controls
           python -B -m audit.nec_matching
           python -B -m audit.nec_certificates

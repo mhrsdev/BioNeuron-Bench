@@ -1,0 +1,7 @@
+# P1 | Matched feedback sanity check
+
+X1 composition provides no teaching. Eight untrained readouts start at zero. P1 checks whether teaching changes behavior on an easier four-class problem. No X1, generalization or BNS points.
+
+Use the nine [frozen adapters](FRONTIER.md) and original five model seeds. Draw five independent data worlds with default_rng([84012, world]) for indices 0–4. First permute four class identities. At each of 768 calls draw a uniform latent class, then 40 int16 channels independently in {−1,0,1}. Set every fourth channel starting at 8 + latent class to 3. Label by the permuted identity. These observations intentionally expose class structure. Data and class mappings are identical across conditions per world. No metadata or data seeds reach adapters.
+
+Start each condition cold. Score before any update. During calls 0–511 withhold labels, teach immediately, teach independent uniform four-class draws (default_rng([735, world])), or teach with delay five dropping labels due past 511. During 512–767 withhold all labels and preserve state. Record 180 receipts with confusion, prediction and input hashes and telemetry. Compare query accuracy with immediate teaching vs withheld and vs scrambled, paired over five worlds. Equal means, 95% percentile intervals over 10,000 bootstrap draws seeded 271828. Delayed performance is descriptive. Positive evidence requires both lower bounds above zero. Preserve all results. This sanity check cannot identify failure causes in other tasks.

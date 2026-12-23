@@ -21,13 +21,14 @@ def summary(result):
     def fmt(v):
         return "N/A" if v is None else f"{v:.4f}"
     lines = [
-        "BNS13-D1 research calculation",
+        ("SYNTHETIC FIXTURE ONLY. No measured model results."
+         if result["metadata"]["profile"]["track"]=="synthetic controls" else "BNS13-D1 research calculation"),
         "Official score unavailable. No eligibility or authentication.",
         " | ".join(f"{key} {fmt(result[key])}" for key in ("uncapped","cap","candidate")),
         "Reason "+result["reason"],
         "Candidate interval "+str(result["interval"]),
-        "Limiting categories "+", ".join(result["limiting"]),
-        "Blockers "+", ".join(result["blockers"]),
+        "Limiting categories "+(", ".join(result["limiting"]) or "none"),
+        "Blockers "+(", ".join(result["blockers"]) or "none"),
         "Missing cells "+str(len(result["missing"])),
         "",
         "Category                   Tested / expected     Points / budget",
@@ -66,7 +67,7 @@ def render(submission,precommit,review):
             '<h1>Development report</h1><pre>'+escape(title)+'</pre>'
             '<details><summary>Metadata, coverage, levels and intervals</summary>'
             '<pre>'+escape(text)+'</pre></details>')
-    markdown = "# Development report\n\n"+'\n'.join('    '+line for line in title.splitlines())
+    markdown = "# Development report\n\n"+'\n'.join(('    '+line).rstrip() for line in title.splitlines())
     markdown += "\n\n## Metadata, coverage, levels and intervals\n\n"
     markdown += "\n".join("    "+line for line in text.splitlines())+"\n"
     return {"result.json":text+"\n","result.csv":output.getvalue(),"result.md":markdown,

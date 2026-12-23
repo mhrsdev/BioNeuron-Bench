@@ -92,6 +92,10 @@ class Allocation(unittest.TestCase):
             out = Path(tmp)/"synthetic"
             export(sub,plan,proof,out)
             self.assertTrue(verify(out,plan,proof))
+            for name in ("index.html","result.md"):
+                text=(out/name).read_text("utf8")
+                self.assertIn("SYNTHETIC FIXTURE ONLY",text)
+                self.assertTrue(all(line.rstrip()==line for line in text.splitlines()))
             self.assertNotIn("<image>",(out/"index.html").read_text("utf8"))
             self.assertIn("95000.0000",(out/"result.md").read_text("utf8"))
             with (out/"result.csv").open(encoding="utf8") as file:

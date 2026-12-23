@@ -1,0 +1,242 @@
+{
+  "study": "S1",
+  "official": false,
+  "per_stratum": 5000,
+  "synthetic": true,
+  "profiles": {
+    "interior": {
+      "additive": {
+        "mean": 49997.57558560947,
+        "zeros": 0,
+        "share_zero": 0.0,
+        "pairs_tied_zero": 0.0,
+        "stronger_increased": 1.0,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.0,
+          "median": 160.0,
+          "p95": 240.0
+        },
+        "minus": {
+          "eligible": 5000,
+          "unchanged": 0.0,
+          "median": 160.0,
+          "p95": 240.0
+        }
+      },
+      "category": {
+        "mean": 46239.141211316004,
+        "zeros": 0,
+        "share_zero": 0.0,
+        "pairs_tied_zero": 0.0,
+        "stronger_increased": 0.3788,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.5726,
+          "median": 0.0,
+          "p95": 240.0
+        },
+        "minus": {
+          "eligible": 5000,
+          "unchanged": 0.55,
+          "median": 0.0,
+          "p95": 3827.0139113865657
+        }
+      },
+      "domain": {
+        "mean": 48993.83390267629,
+        "zeros": 0,
+        "share_zero": 0.0,
+        "pairs_tied_zero": 0.0,
+        "stronger_increased": 0.8046,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.1786,
+          "median": 140.0,
+          "p95": 240.0
+        },
+        "minus": {
+          "eligible": 5000,
+          "unchanged": 0.1748,
+          "median": 140.0,
+          "p95": 240.0
+        }
+      },
+      "earlier": {
+        "mean": 47870.81928605876,
+        "zeros": 0,
+        "share_zero": 0.0,
+        "pairs_tied_zero": 0.0,
+        "stronger_increased": 0.9252,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.0674,
+          "median": 59.93285502640356,
+          "p95": 535.7644660554423
+        },
+        "minus": {
+          "eligible": 5000,
+          "unchanged": 0.0656,
+          "median": 60.326197604204935,
+          "p95": 563.9405572268796
+        }
+      }
+    },
+    "single_zero": {
+      "additive": {
+        "mean": 46163.63330459257,
+        "zeros": 0,
+        "share_zero": 0.0,
+        "pairs_tied_zero": 0.0,
+        "stronger_increased": 1.0,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.0,
+          "median": 160.0,
+          "p95": 240.0
+        },
+        "minus": {
+          "eligible": 4613,
+          "unchanged": 0.0,
+          "median": 160.0,
+          "p95": 240.0
+        }
+      },
+      "category": {
+        "mean": 0.0,
+        "zeros": 5000,
+        "share_zero": 1.0,
+        "pairs_tied_zero": 1.0,
+        "stronger_increased": 0.0,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.9226,
+          "median": 0.0,
+          "p95": 4000.0
+        },
+        "minus": {
+          "eligible": 4613,
+          "unchanged": 1.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "domain": {
+        "mean": 34144.47458004372,
+        "zeros": 1192,
+        "share_zero": 0.2384,
+        "pairs_tied_zero": 0.056798239647929585,
+        "stronger_increased": 0.6168,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.3456,
+          "median": 100.0,
+          "p95": 240.0
+        },
+        "minus": {
+          "eligible": 4613,
+          "unchanged": 0.3652720572295686,
+          "median": 100.0,
+          "p95": 240.0
+        }
+      },
+      "earlier": {
+        "mean": 34427.47966944672,
+        "zeros": 1192,
+        "share_zero": 0.2384,
+        "pairs_tied_zero": 0.056798239647929585,
+        "stronger_increased": 0.6756,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.2938,
+          "median": 50.808890870946925,
+          "p95": 572.1822113693448
+        },
+        "minus": {
+          "eligible": 4613,
+          "unchanged": 0.314979406026447,
+          "median": 48.98666848066205,
+          "p95": 503.52946381881037
+        }
+      }
+    },
+    "sparse": {
+      "additive": {
+        "mean": 39995.297020566584,
+        "zeros": 0,
+        "share_zero": 0.0,
+        "pairs_tied_zero": 0.0,
+        "stronger_increased": 1.0,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.0,
+          "median": 160.0,
+          "p95": 240.0
+        },
+        "minus": {
+          "eligible": 3969,
+          "unchanged": 0.0,
+          "median": 160.0,
+          "p95": 240.0
+        }
+      },
+      "category": {
+        "mean": 2679.1681479234985,
+        "zeros": 4713,
+        "share_zero": 0.9426,
+        "pairs_tied_zero": 0.8884839367873575,
+        "stronger_increased": 0.0212,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.9604,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "minus": {
+          "eligible": 3969,
+          "unchanged": 0.9659863945578231,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      },
+      "domain": {
+        "mean": 20652.994879144808,
+        "zeros": 2498,
+        "share_zero": 0.4996,
+        "pairs_tied_zero": 0.249550150030006,
+        "stronger_increased": 0.4076,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.5494,
+          "median": 0.0,
+          "p95": 240.0
+        },
+        "minus": {
+          "eligible": 3969,
+          "unchanged": 0.5558075081884606,
+          "median": 0.0,
+          "p95": 240.0
+        }
+      },
+      "earlier": {
+        "mean": 21406.94110144821,
+        "zeros": 2498,
+        "share_zero": 0.4996,
+        "pairs_tied_zero": 0.249550150030006,
+        "stronger_increased": 0.423,
+        "plus": {
+          "eligible": 5000,
+          "unchanged": 0.5332,
+          "median": 0.0,
+          "p95": 615.8415365882779
+        },
+        "minus": {
+          "eligible": 3969,
+          "unchanged": 0.5374149659863946,
+          "median": 0.0,
+          "p95": 458.85111237304795
+        }
+      }
+    }
+  }
+}

@@ -36,6 +36,7 @@ jobs:
           python -I -B audit/compute_fixed_input.py
           python -B -m audit.gi1
           python -B -m audit.gi2
+          python -B -m audit.db1
           python -B -m audit.rc_controls
           python -B -m audit.nec_matching
           python -B -m audit.nec_certificates
@@ -54,6 +55,11 @@ jobs:
           python -I -m bioneuron_bench.studio --nec "$RUNNER_TEMP/nec" --out "$RUNNER_TEMP/visual"
           mkdir -p "$RUNNER_TEMP/installed"
           cd "$RUNNER_TEMP/installed"
+          python -I -B -m bioneuron_bench.dendritic init pulses.py
+          cmp pulses.py "$GITHUB_WORKSPACE/bioneuron_bench/dendritic_starter.py"
+          timeout 120s python -I -B pulses.py --out external.json
+          timeout 120s python -I -B -m bioneuron_bench.dendritic panel --external external.json --out db1.json
+          python -I -B "$GITHUB_WORKSPACE/audit/db1.py" db1.json
           bioneuron-bench list
           bioneuron-submit --help
           python -I -B -m bioneuron_bench.admission --help

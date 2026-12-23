@@ -36,6 +36,12 @@ class Scope(unittest.TestCase):
         for test in ("voltage","events"):
             self.assertEqual(lookup[test,12]["relation"],"stopped")
         self.assertEqual(lookup["spines",2]["relation"],"synthetic")
+        for level in range(1,13):
+            c = lookup["causal",level]
+            self.assertEqual(c["relation"],"level")
+            self.assertEqual(c["receipt_refs"],["CR1"])
+            self.assertEqual(c["full_endpoint"],"unsupported")
+        self.assertEqual(lookup["horizon",12]["relation"],"unsupported")
         self.assertEqual(lookup["width",1]["relation"],"component")
         self.assertEqual(lookup["width",3]["relation"],"load")
         self.assertEqual(lookup["persistence",12]["required"]["facts"],1000000)

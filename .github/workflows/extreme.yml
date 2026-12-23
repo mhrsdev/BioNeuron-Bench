@@ -30,6 +30,7 @@ jobs:
           python -I -B -m bioneuron_bench.release_scope export "$RUNNER_TEMP/scope"
           python -I -B -m bioneuron_bench.release_scope verify "$RUNNER_TEMP/scope" --checkout .
           python -I -B audit/scope.py
+          python -I -B audit/causal.py
           python -I -B -m bioneuron_bench.alignment "$RUNNER_TEMP/av.json"
           python -B -m unittest discover -s tests -v
           python -I -c "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey"

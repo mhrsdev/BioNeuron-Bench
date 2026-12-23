@@ -30,6 +30,7 @@ COMMON = ("coverage","judge","policy","isolation","identity")
 EVIDENCE = {
     "alpha":"paired.csv", "P1":"p1.json", "M1":"m1.json",
     "X1":"extreme-demo/core/report.json", "X2":"extreme-demo/x2.json",
+    "CR1":"extreme-demo/causal.json",
     "X3":"extreme-demo/x3.json", "KX1":"extreme-demo/kx1.json",
     "CX1":"extreme-demo/cx1.json", "SX1":"extreme-demo/sx1.json",
     "GI1":"extreme-demo/gi1.json", "GI2":"extreme-demo/gi2.json",
@@ -61,7 +62,7 @@ add("acquisition direct delayed interference correction persistence","load","KX1
     "Explicit indexed memory. A repeated size is not a new level or replicate.")
 add("rules","component","X2 GI2","Known algebra or grammar with restricted hypotheses.")
 add("composition","level","X3","96 examples per world with public permutations.")
-add("causal","unsupported","","No separately validated causal-reasoning endpoint.")
+add("causal","level","CR1","Known invertible binary pairs. Binding load varies, graph depth stays fixed.")
 add("generalization","level","GI1 GI2","GI1 uses an additive prior. GI2 has one setting.")
 add("transfer","component","AX1 KX1","Limited operand or program transfer with storage priors.")
 add("temporal","legacy","TS1","Seven temporal levels only.")
@@ -99,6 +100,17 @@ def validate(data):
     levels = range(1,13)
     grid("X1", [r for r in data["X1"]["rows"] if r["track"]=="grand"],
          "level","world",levels,range(5),2)
+    causal = data["CR1"]
+    grid("CR1",causal["rows"],"level","world",levels,range(5),1)
+    must(causal["eligible"] is False and causal["score"] is None)
+    for r in causal["rows"]:
+        must(r["n"]==1000 and r["pairs"]==2*r["level"])
+        must(r["sibling_hits"]==[1000,2000,4000])
+        must(len(r["confusion"])==8)
+        for arm,m in r["confusion"].items():
+            must(len(m)==4 and all(len(line)==4 for line in m))
+            must(sum(map(sum,m))==1000)
+            must(sum(m[i][i] for i in range(4))==r["correct"][arm])
     grid("GI1",data["GI1"]["cells"],"level","index",levels,range(20),1)
     grid("X3",data["X3"]["rows"],"level","world",levels,range(5),1)
     must(all(r["n"]==96 for r in data["X3"]["rows"]))

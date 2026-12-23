@@ -10,14 +10,14 @@ There are 37 endpoints across 13 categories and five domains. Each endpoint has 
 
 | Domain | Rows | Same level | Same load | Component | Legacy | Synthetic | Stopped | Unsupported comparison |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Cognitive | 252 | 60 | 24 | 108 | 48 | 0 | 0 | 12 |
+| Cognitive | 252 | 72 | 24 | 108 | 48 | 0 | 0 | 0 |
 | Knowledge | 72 | 0 | 72 | 0 | 0 | 0 | 0 | 0 |
 | Biological | 36 | 0 | 0 | 0 | 0 | 12 | 24 | 0 |
 | Efficiency | 60 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
 | Scalability | 24 | 0 | 6 | 6 | 0 | 0 | 0 | 12 |
-| All | 444 | 60 | 102 | 174 | 48 | 12 | 24 | 24 |
+| All | 444 | 72 | 102 | 174 | 48 | 12 | 24 | 12 |
 
-These are counts of inventory rows by relationship, not independent experiments, completion rates or scores. For example, 24 rows tagged stopped refer to [two biological pilots](MEASURED_COHORT.md) that could not supply metrics, not 24 attempts. The unsupported comparisons are causal reasoning and horizon scaling. Delay in a memory probe alone supplies no throughput-versus-horizon profile.
+These are counts of inventory rows by relationship, not independent experiments, completion rates or scores. For example, 24 rows tagged stopped refer to [two biological pilots](MEASURED_COHORT.md) that could not supply metrics, not 24 attempts. [CR1](CAUSAL_WORLDS.md) moves 12 causal rows from missing comparison to same-level pilot relative to [the initial SC1 inventory](https://github.com/mhrsdev/BioNeuron-Bench/blob/9b2d69cc55d4a4cffb184e03f99e5c3053014ace/docs/RELEASE_SCOPE.md). CR1 has the requested trial counts, but its solver is given the exact structural family. Horizon scaling still lacks a comparison. Delay in a memory probe alone supplies no throughput-versus-horizon profile.
 
 * **Level** records a related experiment at that index, such as 96 X3 examples instead of the required 1,000.
 * **Load** matches a numerical setting. For example, the one-million-entry bank appears under three target levels. It was tested as one KX1 load, not as three independent replications.

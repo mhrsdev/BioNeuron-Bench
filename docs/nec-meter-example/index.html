@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>EM1 process report</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:3% auto;padding:1em;max-width:72em;font:16px/1.5 system-ui;color:#163c39}section{overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.5em;border:1px solid #c3d5d1}th{background:#e6f3ef}</style><body><h1>EM1 · Direct process measurements</h1>
+<p>Sensitivity controls passed.</p>
+<p>Fresh processes, five paired blocks. No participant ranking or official score.</p>
+<p>Median [minimum, maximum]. Wall is in ms, CPU in seconds, RSS in bytes.</p>
+<p>Energy, GPU usage and hardware operations are unavailable.</p>
+<section><table>
+<tr><th>Workload</th><th>Work wall</th><th>Launch to exit</th><th>Work CPU</th><th>Sampled process peak RSS</th></tr>
+<tr><td>idle</td><td>172.4886 [170.8581, 177.2303]</td><td>716.1141 [713.1566, 774.7738]</td><td>0.0000 [0.0000, 0.0000]</td><td>46063616.0000 [42471424.0000, 46546944.0000]</td></tr>
+<tr><td>cpu</td><td>150.3366 [147.3266, 152.7903]</td><td>693.1155 [667.7159, 699.6874]</td><td>0.1250 [0.1250, 0.1406]</td><td>43810816.0000 [42905600.0000, 46239744.0000]</td></tr>
+<tr><td>resident</td><td>195.8757 [193.3560, 197.3932]</td><td>746.8396 [710.0034, 763.4641]</td><td>0.0000 [0.0000, 0.0312]</td><td>75751424.0000 [75272192.0000, 76693504.0000]</td></tr>
+<tr><td>nec</td><td>466.2169 [453.3902, 491.6012]</td><td>1023.0550 [989.8082, 1033.3056]</td><td>0.4375 [0.4219, 0.4688]</td><td>50155520.0000 [50049024.0000, 50651136.0000]</td></tr>
+</table></section>
+<p>Median CPU minus idle = 0.12500 s.</p>
+<p>Median added resident growth vs idle = 33558528 bytes.</p>
+<p>The NEC slice includes judge work. RSS includes runtime overhead and shared pages.</p>
+<p>The registered sampling cadence is nominal. See trials.csv for gaps and process counters.</p>
+<p>One separate synthetic RG1 verification, release blocked.</p>
+<p>Work 10560.507 ms, CPU 10.5000 s, sampled process peak 106643456 bytes.</p></body></html>

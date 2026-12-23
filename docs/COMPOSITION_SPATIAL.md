@@ -15,3 +15,29 @@ Compare the original 3×3 pair, wrapped 3×3 horizontal versus vertical and a 4�
 Require identical per-coordinate empirical distributions between query labels in each new arm. For the diagonal task require identical joint row and column projections after recovering two active sites, bounding boxes and wrap indicators. Confirm equal marker distributions. Diagnose held-query separability with the best single thresholded coordinate and bounding-box classifier chosen on queries as upper diagnostic controls only. Also score an actual support-only pixel lookup (one strongest coordinate, ties lowest index), and a prior-aware relation decoder calibrated by one support label without a query label. Retain a weak prior in the sign and geometry controls explicitly. Report saturation. Exact duplicates from some backgrounds, symmetry and known transforms limit transfer claims. No causal or biological credit.
 
 Use generator-local randomness keyed by the corresponding public data seed and fixed namespaces. Include raw hits, intervals and cross-checks. No tuning. Labeled teaching ends before evaluation except in the declared immediate-feedback arms.
+
+## Observed results
+
+[CS1 source](../bioneuron_bench/composition_spatial.py) was frozen at 32f988f after plan e0a9495. Reproduce with `python -m bioneuron_bench.composition_spatial --out cs1.json` under one BLAS thread. [All cells](composition-spatial.json) include integer hits and per-level signed intervals across 20 paired indices. Table entries are percentages. The frozen centroid gets no query feedback. “Aligned” undoes the public transform then follows standard feedback.
+
+| Level 7 task | Encoding | Centroid | Frozen | Aligned | MLP | Local SNN |
+|---|---|---:|---:|---:|---:|---:|
+| Generalization | Original | 75.5 | 75.5 | 0 | 49.4 | 64.2 |
+| Generalization | Balanced sign | 100 | 100 | 0 | 50.4 | 67.6 |
+| Generalization | Balanced roll | 0 | 0 | 0 | 17.5 | 7.3 |
+| Reversal | Original | 98.3 | 92.2 | 0 | 86.7 | 50.8 |
+| Reversal | Balanced sign | 100 | 100 | 0 | 87.1 | 51.2 |
+| Reversal | Balanced roll | 23.6 | 0 | 0 | 52.7 | 48.6 |
+| Adaptability | Original | 93.0 | 84.8 | 0.4 | 81.4 | 50.4 |
+| Adaptability | Balanced sign | 97.5 | 100 | 0 | 82.2 | 51.2 |
+| Adaptability | Balanced roll | 36.7 | 0 | 0 | 47.6 | 49.4 |
+
+In both sign arms the original shortcut at coordinate 4 on generalization and coordinate 0 on reversal and adaptability yielded 100% raw and 0% inverse-aligned. The extra sign change cancels the semantic reversal. Balancing alone preserves this issue. The roll leaves a different shortcut. Raw coordinate 4 receives the invariant coordinate 1 in generalization, still giving 100%. **Do not adopt the roll as a general fix.** Compare semantic reversal under an independently held nuisance transformation that cannot route any invariant channel to a shortcut location and audit coordinates again.
+
+| Spatial, equal level means | Centroid | Support pixel | Pixel upper | Box upper | One-label relation |
+|---|---:|---:|---:|---:|---:|
+| Original | 68.42 | 62.74 | 69.17 | 100 | 100 |
+| Wrapped | 50.05 | 50 | 50 | 100 | 100 |
+| Diagonal | 50.07 | 50 | 50 | 50 | 100 |
+
+Wrapping corrects the position marginal while leaving axis-aligned orientation readable from the box. Diagonal pairing controls both measured shortcuts. The relation control uses the two largest recovered sites and modular direction. It supplies a constructive solution with a strong geometric prior. The upper controls fit query labels retrospectively. They do not represent causal learning. These limited checks leave other shortcuts possible. Repeated backgrounds and dimensions differ between arms. Keep the diagonal scheme a candidate pending new, disjoint geometry and generalization tests.

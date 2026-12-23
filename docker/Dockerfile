@@ -8,4 +8,4 @@ COPY tests/ tests/
 COPY docker/profile.py docker/profile.py
 COPY LICENSE RULES.md SPECIFICATION.md ./
 USER 65532:65532
-ENTRYPOINT ["python","-B","-m","unittest","discover","-s","tests","-v"]
+ENTRYPOINT ["python","-I","-B","audit/container_check.py"]

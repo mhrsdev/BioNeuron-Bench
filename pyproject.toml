@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "psutil>=5.9", "jsonschema>=4.23,<5"]
 
 [project.optional-dependencies]
+measured = ["h5py>=3.16,<4"]
 gate = ["cryptography>=49,<50"]
 studio = ['matplotlib>=3.8,<4']
 

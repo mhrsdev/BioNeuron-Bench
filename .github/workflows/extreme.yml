@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --only-binary=:all: numpy==2.2.6 psutil==7.0.0 jsonschema==4.25.1
-          python -m pip install ".[studio,gate]"
+          python -m pip install ".[studio,gate,measured]"
           python -I -B -m bioneuron_bench.extreme --help
           python -I -B -m bioneuron_bench.alignment "$RUNNER_TEMP/av.json"
           python -B -m unittest discover -s tests -v

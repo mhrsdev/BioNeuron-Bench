@@ -3,7 +3,7 @@
 Use Python 3.12. Create an isolated environment and record the full revision before executing **reviewed code only**. Python adapters run in process and can access their host. No private submissions, judge secrets or unreleased examples belong here.
 
 ```sh
-git clone --branch develop/extreme-v1 --single-branch https://github.com/mhrsdev/BioNeuron-Bench.git
+git clone --branch v1.0.0-rc.1 --single-branch https://github.com/mhrsdev/BioNeuron-Bench.git
 cd BioNeuron-Bench
 git rev-parse HEAD
 python -m venv .venv
@@ -20,6 +20,8 @@ python -B -m audit.extreme_replay core local-demo partial
 ```
 
 Use new output directories for full and none. The runner emits scored events, a summary CSV, JSON, Markdown and a local HTML report. Each mode includes all actual writes and queries, even at the longest horizon.
+
+The [release candidate guide](../QUICKSTART.md) also covers the separate 20-index diagnostics and [BNS13-D1](BNS13_GUIDE.md). The historical X1a five-domain calculation below remains distinct.
 
 ## Adapter contract
 

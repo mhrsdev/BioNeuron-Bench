@@ -1,98 +1,70 @@
 # BioNeuron-Bench
 
-## Extreme X1a · v1 development candidate
+**v1.0.0-rc.1 · public release candidate · no official leaderboard**
 
-**No stable v1 or official score.** This branch extends the earlier alpha with continuous, compositional and delayed evaluation, independent audit scripts and a [proposed score](docs/EXTREME_BNS.md) corrected in [X1a](docs/EXTREME_BNS_UPDATE.md). The package still reports the inherited version 0.2.0a1. Clone this exact branch in a new environment. A release archive or package version alone will not identify these sources.
+Test how a learning system responds when feedback arrives late, stored values change and the rules shift during a stream. Start with a public synthetic exercise, compare against the built-in controls and replay the evidence. The scoring tool is a separate conformance check. This candidate cannot award official points.
 
-[Master roadmap](MASTER-ROADMAP.md) · [Get started and connect a model](docs/EXTREME_START.md) · [Core results](docs/EXTREME_RESULTS.md) · [Evidence and acceptance gates](docs/EXTREME_GATES.md) · [Participation rules](RULES.md)
+[Install](INSTALLATION.md) · [Quickstart](QUICKSTART.md) · [Connect a model](MODEL_ADAPTER.md) · [Scoring](SCORING.md) · [Acceptance](ACCEPTANCE.md) · [Changes](CHANGELOG.md)
 
-### Earlier alpha overview
+## One-line model run
 
-**v0.2.0-alpha.1 · public development draft · No official ranking**
-
-Compare how learning systems respond to the same synthetic stream. Inspect predictions before feedback, replay paired seeds and check reported outcomes. Start with the seven [built-in models](docs/BASELINES.md) or implement the [Python adapter](bioneuron_bench/api.py) for your own reviewed code.
-
-## New in this prerelease
-
-- [Independent scoring boundary](judge/ACCEPTANCE.md) and [causal feedback test](judge/ONLINE.md) reproduced the reviewed centroid decisions in 665 synthetic cells.
-- [Matched interference](docs/R1_RESULTS.md), [mechanism calibration](docs/M1_RESULTS.md) and [signed score diagnostics](docs/R2_RESULTS.md) run separately. They cannot change a historical score or grant a biological claim.
-- The Python distribution is `0.2.0a1`. The unchanged prediction protocol, sample model and [submission wire format](SUBMISSION.md) retain version `0.1.0a1`. The [example report](examples/submission/REPORT.md) retains its original provenance.
-
-## First run
-
-Check out the release tag explicitly. The default branch may point to an earlier release.
+After [installation](INSTALLATION.md), this command creates a 120-row composition panel and prints two control summaries.
 
 ```sh
-git clone --branch v0.2.0-alpha.1 --depth 1 https://github.com/mhrsdev/BioNeuron-Bench.git
-cd BioNeuron-Bench
-python -I -B audit/freeze.py
+python -B -c "from bioneuron_bench.extreme import run; r=run(tracks=('composition',),out='local-tiny'); print(len(r['rows']),r['summary'])"
 ```
 
-Use Python 3.12 and a fresh virtual environment. From a clean clone run these commands. The example schedules two level-one exercises and five public seeds per exercise. Expect ten tested cells. Use a new output directory on each run.
+## Install and check the candidate score
+
+Use Python 3.12 in a clean environment and run reviewed code only. From the root of this source checkout, install and check the scoring fixture.
 
 ```sh
 python -m pip install .
-bioneuron-bench list
-bioneuron-bench run --model statistical --axes pattern,logical --levels 1 --seeds 5 --out results
-bioneuron-bench verify results
-python -I -B audit/verify.py results/report.json
+python -m pip check
+python -B -m bioneuron_bench.bns13_report fixture local-sample
+python -B -m bioneuron_bench.bns13_report verify local-sample --precommit local-sample/precommit.json --review local-sample/review.json
 ```
 
-Open `results/index.html` locally. The bundle also contains a JSON ledger, per-run and per-observation CSVs, and checksums. Verification checks consistency with the public generator. Anyone able to replace the entire bundle can also replace its checksums. Run only trusted models.
-
-See the [alpha release notes](RELEASE_NOTES.md), [acceptance report](ACCEPTANCE.md), [knowledge results](docs/KAR_RESULTS.md) and [judge handoff](JUDGE.md).
-
-## Participant guide
-
-| Question | Where to look |
-|---|---|
-| Which systems may be compared? | [Eight tracks, prohibited practices and appeals](RULES.md) |
-| What evidence is required? | [Sixteen controls and trial design](SPECIFICATION.md) |
-| How do tasks and scores work? | [Exercises](bioneuron_bench/tasks.py) and [four draft scales](docs/SCORING.md) |
-| How can I reproduce the review? | [Independent checks and logs](audit/README.md), [test workflow](.github/workflows/test.yml) |
-| Where do I propose changes? | [Contribution guide](CONTRIBUTING.md) and [public issues](https://github.com/mhrsdev/BioNeuron-Bench/issues) |
-| How do I report sensitive concerns? | [Security policy](SECURITY.md) |
-
-## Setup on Windows and Linux
-
-Follow the [Windows and Linux installation guide](INSTALLATION.md). In an activated Python 3.12 virtual environment run `python -m pip install .` to install NumPy, psutil, jsonschema and the package. The references use CPU. A custom adapter may place tensors on a GPU and implement synchronize(). No built-in accelerator benchmark or GPU ranking is available.
-
-## Connect a model
-
-The [API](bioneuron_bench/api.py) provides reset, predict and learn. The runner supplies one observation at a time, records a decision, then delivers allowed feedback. This minimal example uses the shipped LIF feature model with a centroid classifier.
-
-```python
-from bioneuron_bench import run
-from bioneuron_bench.baselines import LIF
-
-report = run(LIF, axes=["pattern"], levels=[1], seeds=5, name="lif")
-print(report["partial_predictive_index"])
-```
-
-Replace LIF with a zero-argument factory for reviewed code. Put any trained state inside the adapter and declare all external resources. Do not execute unknown code. The [reference models](docs/BASELINES.md) explain why a spiking encoder alone does not qualify as a pure spiking classifier.
-
-## Full development evaluation
+Open `local-sample/index.html`. The tool recomputes a **synthetic** report. The generated review only demonstrates the file format. For a real sequence of model calls, use the [small adapter example](MODEL_ADAPTER.md) or run the full public Extreme core.
 
 ```sh
-bioneuron-bench run --model lif --seeds 5 --out full
-bioneuron-bench verify full
-python -I -B audit/verify.py full/report.json
-python -m bioneuron_bench.kar --out knowledge
-python -I -B audit/kar_check.py knowledge
+python -B -m bioneuron_bench.extreme --feedback partial --out local-core
+python -B -m audit.extreme_replay core local-core partial
 ```
 
-The main runner covers pattern, logical, temporal, spatial, memory, adaptation, online and transfer tasks plus resource probes. The separate [knowledge acquisition and retention protocol](docs/KAR.md) tests recall, reasoning, correction, interference and process restart. See the [reference table](docs/DRAFT.md) and [independent audit](audit/PANEL.md). These are public examples, never an official leaderboard. The clipped index can change model ordering relative to raw balanced accuracy.
+Use a fresh destination each time. Two built-in controls each process 1,251,900 events. Open `local-core/index.html` for phase scores and learning curves. [Read the reference results](docs/EXTREME_RESULTS.md) for expected behavior and limits.
 
-## Results and submission
+## What actually runs
 
-[Quickstart](QUICKSTART.md) · [Benchmark guide](BENCHMARK_GUIDE.md) · [Model adapter](MODEL_ADAPTER.md) · [Scoring](SCORING.md) · [Methodology](METHODOLOGY.md) · [Reproduce](REPRODUCIBILITY.md) · [Report template](REPORT_TEMPLATE.md) · [Limitations](LIMITATIONS.md)
+| Suite | Public coverage | Interpretation |
+|---|---|---|
+| [Historical alpha](QUICKSTART.md) | 24 axes × 7 levels × 5 seeds plus 70 width cases, 910 scheduled per default model | 805 tested by a standard reference, 105 mechanism cells unsupported. Only 19 predictive axes enter the partial index. |
+| [X1a core](docs/EXTREME.md) | 4 tracks × 12 levels × 5 paired worlds × 2 controls, 480 cells per feedback treatment | Compare partial, full and absent teaching separately. Three treatments reuse the same worlds. |
+| [CS1](docs/COMPOSITION_SPATIAL.md) | 4 axes, 7 levels, 48 axis–level–condition groups × 20 indices, 960 instances | Shortcuts under changed composition and geometry. Some retrospective upper bounds use labels. |
+| [TS1](docs/CAUSAL_STREAMS.md) | 3 tasks × 7 levels × 20 indices, 420 cells, 40,320 decisions | Ordered events, next-step prediction and asynchronous inputs. |
+| [AX1](docs/ADDRESS_COMPOSITION.md) | 2 variants × 3 address sizes × 20 indices, 120 worlds with 1,024 scored programs each | Addressed overwrite, new operand groups and program transfer. Six controls share the programs. |
+| [BNS13-D1](docs/BNS13_GUIDE.md) | 37 endpoints × 12 levels × 5 replicates, 2,220 required evidence rows | Arithmetic and schema example only. No model has earned a score by generating the fixture. |
+| [RC admission](docs/ADMISSION.md) | 20 to 10,000 independent worlds per registered level, with separate witness | Checks completeness and paired estimates. Repeated development runs cannot satisfy independent adjudication. |
 
-The local runner emits a human-readable report, numerical evidence and checksums. Generate a mandatory [submission bundle](SUBMISSION.md) and validate it against a separately trusted receipt. Inspect the [sample report](examples/submission/REPORT.md). **Leaderboard intake is closed.** A future independent judge must verify artifacts, evidence and track eligibility. No pull request or local command assigns a rank.
+Do not add these row counts into a single benchmark total. The evidence units, prior knowledge, feedback and independence requirements differ.
 
-## What is ready
+## Choose an evaluation
 
-The local CPU runner, example adapters, synthetic probes, descriptive intervals, audit bundle and development checks are runnable. Partial predictive summaries have limited scope. No global score or ranking exists. Unsupported mechanism checks and unaudited resource estimates cannot earn points. Passive features with a classifier do not validate living neurons.
+| Question | Run or read | What the evidence means |
+|---|---|---|
+| Can a model retain addressed values and act after a switch? | [Extreme X1a](docs/EXTREME.md) and [controls](docs/EXTREME_FIXTURES.md) | Four development tracks, 12 levels, five paired worlds, three feedback treatments |
+| Can a rule recombine under new input structure? | [Addressed composition](docs/ADDRESS_COMPOSITION.md) and [spatial controls](docs/COMPOSITION_SPATIAL.md) | Probe memorization and shortcut dependence separately |
+| Does timing carry information? | [Causal streams](docs/CAUSAL_STREAMS.md) and [alignment](docs/AV1.md) | Controlled temporal and multisensory evidence |
+| Does extra computation pay for itself? | [Extra observations](docs/COMPUTE_BUDGET.md) and [fixed input](docs/COMPUTE_FIXED_INPUT.md) | Distinguish gathering data from spending more work on one observation |
+| Can an evidence bundle support a candidate calculation? | [BNS13-D1 guide](docs/BNS13_GUIDE.md) and [weights](docs/BNS13_PROTOCOL.md) | 13 categories, 37 endpoints, 2,220 required rows. Missing evidence blocks the aggregate |
+| How do earlier results reproduce? | [Alpha quickstart](QUICKSTART.md) and [knowledge task](docs/KAR.md) | Historical development protocols retain their own metrics |
 
-The [owner reports that all participants approved RULES.md](ASSENT.md). Formula ratification and independent final audit remain separate. Hidden judge seeds after freeze, external execution controls, matched resource accounting, biological reference validation and an independently supervised replay remain open [release gates](ROADMAP.md). The [container profile](docker/README.md) is a development aid only.
+The package version is `1.0.0rc1`. X1a, BNS13-D1 and the legacy alpha wire identifiers label different protocols. Keep the commit, protocol, adapter, timing and resource declarations alongside any results. A four-track run cannot populate a 13-category report. Synthetic controls can encode operation semantics or use auxiliary storage. Disclose these advantages when comparing models.
 
-Code and original documentation use the [Apache License 2.0](LICENSE). Third-party resources keep their own terms.
+## Evidence and participation
+
+The public Python runner executes in process. Only use trusted implementations. Keep unreleased examples, future inputs, private identifiers and secrets out of public reports. The [gate ledger](docs/EXTREME_GATES.md) separates repeatable arithmetic from work that requires independent review, including physical validity, cost instrumentation, secure execution and hidden evaluation. No public seed is a confidential test.
+
+For a change proposal include a minimal reproducer, expected baseline, test or counterexample, and any licensing restrictions. Read the [contribution guide](CONTRIBUTING.md), [rules](RULES.md), [security policy](SECURITY.md) and [known limitations](LIMITATIONS.md). Historical releases [v0.2.0-alpha.1](https://github.com/mhrsdev/BioNeuron-Bench/releases/tag/v0.2.0-alpha.1) and [v0.1.0-alpha.1](https://github.com/mhrsdev/BioNeuron-Bench/releases/tag/v0.1.0-alpha.1) remain distinct.
+
+Code and original documentation use [Apache License 2.0](LICENSE). Third-party resources retain their own terms.

@@ -1,4 +1,39 @@
-# Scoring and non-award policy
+# Scoring and evidence checks
+
+**No official points or leaderboard are available.** Distinguish three separate questions before choosing a command.
+
+| Question | Tool | Interpretation |
+|---|---|---|
+| How did my model behave? | [Extreme X1a](QUICKSTART.md) | Public model exercise. Four-class signed quality is (4 × phase-mean accuracy − 1) / 3. Inspect raw accuracy, phase details and feedback access. |
+| Can a closed development panel be checked? | [Admission checker](bioneuron_bench/admission.py) | Paired summaries across worlds, subject to the witness and scope rules. No official score. |
+| Is the proposed arithmetic reproducible? | [BNS13-D1](docs/BNS13_PROTOCOL.md) | Requires a fixed reference, a precommit, submission and independent review. A synthetic fixture demonstrates format only. |
+
+## BNS13-D1 candidate
+
+The [allocation and endpoint definitions](docs/BNS13_PROTOCOL.md) cover **13 categories and 37 endpoints**. Every endpoint requires 12 levels and five paired replicates. This gives 2,220 distinct rows for one declared class. Missing evidence yields a null aggregate. A complete measured zero in one category forces a numeric zero. Review coverage, individual domains, signed effects and failures even when the candidate looks strong.
+
+For a classification cell with accuracy p over k choices, compute q = (k p − 1)/(k − 1). Preserve negative results. Discount positive quality for measured costs where required. Physical endpoints have their own definitions. Average signed values within categories before clipping each category to [0,1]. Multiply each clipped value by its assigned points and add these contributions. The proposed candidate equals the smaller of this sum and **200,000 times the lowest clipped category**. This cap can suppress real gains in other categories. Five paired replicate groups give descriptive uncertainty only. Report one declared class and match hardware, prior training, exposure and auxiliary resources.
+
+### Verify a local fixture
+
+```sh
+python -B -m bioneuron_bench.bns13_report reference reference.json
+python -B -m bioneuron_bench.bns13_report fixture sample
+python -B -m bioneuron_bench.bns13_report verify sample --precommit sample/precommit.json --review sample/review.json
+python -B -m bioneuron_bench.bns13_report export replay --submission sample/submission.json --precommit sample/precommit.json --review sample/review.json
+```
+
+Each export contains `submission.json`, `result.json`, `result.csv`, `result.md` and `index.html`. The fixture also includes synthetic review, precommit and sensitivity files. Compare against the [archived synthetic example](docs/bns13/sample/result.md). For independent verification the reviewer must control the trusted inputs separately. Text fields and checksums alone cannot prove the experiments occurred. [Input schemas and coverage rules](docs/BNS13_GUIDE.md) explain the boundary.
+
+### Check closed evidence
+
+```sh
+python -B -m bioneuron_bench.admission panel.json --witness witness.json
+```
+
+Supply a panel of 20 to 10,000 independent worlds per registered level under the [closed-evidence contract](docs/ADMISSION.md). Include the model, baseline, no-learning and shuffled-feedback controls plus required permutations. Provide separately reviewed inputs. This command does not accept an Extreme report, a BNS fixture or a legacy submission as a substitute. An invalid or incomplete bundle must fail. The RC rejects `--official`.
+
+## Legacy alpha scoring and non-award policy
 
 The [frozen draft equations](docs/SCORING.md) are the normative source for the four independent 0–1000 scales. [KAR](docs/KAR.md) is an additional independent index. There is no overall score or global winner. Contract [d44b41c](https://github.com/mhrsdev/BioNeuron-Bench/commit/d44b41c) predates the reference runs. No stable version has been ratified.
 

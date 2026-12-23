@@ -1,4 +1,12 @@
-# BioNeuron-Bench v0.2.0-alpha.1
+# BioNeuron-Bench v1.0.0-rc.1
+
+Try the [small model run](QUICKSTART.md), then compare delayed feedback and memory under the [Extreme development protocol](docs/EXTREME.md). For custom code, inspect the [adapter contract](MODEL_ADAPTER.md) and use an isolated environment for trusted code. The [changelog](CHANGELOG.md) lists distinct new suites and compatibility details.
+
+The release candidate exposes two independent checks. [Candidate arithmetic](SCORING.md) validates a fixed 13-category calculation from complete evidence. [Admission](docs/ADMISSION.md) checks externally witnessed closed development panels. Neither tool assigns official points. The archived five-world examples cannot establish compliance with the independent 20-world minimum.
+
+**Why this is a candidate.** Published controls still expose shortcuts. Synthetic examples cannot establish biological fidelity, independent judging, measured energy fairness or resistance to adversarial submissions. See [acceptance limits](ACCEPTANCE.md) for remaining work. Code and fixtures here are for public review. Never include unreleased participant records or secret keys.
+
+## Previous release · v0.2.0-alpha.1
 
 **Development prerelease. No official scoring or ranking.** This version adds a Linux model boundary, a separate scorer and three synthetic diagnostics. No previously published score changes. The participation rules remain [unchanged](ASSENT.md).
 

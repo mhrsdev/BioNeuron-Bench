@@ -1,4 +1,53 @@
-# Model adapter
+# Connect a trusted model to Extreme X1a
+
+Run this Python example from the installed checkout. It uses a label counter to check the interface. It reads no input features and cannot learn the composition rules. The two chosen tracks avoid long memory workloads.
+
+```python
+from bioneuron_bench.extreme import run
+
+
+class Frequency:
+    def reset(self, seed, input_dim, n_classes):
+        assert (input_dim, n_classes) == (40, 4)
+        self.counts = [0] * n_classes
+
+    def predict(self, x):
+        return self.counts.index(max(self.counts))
+
+    def learn(self, tick, x, label):
+        self.counts[label] += 1
+
+    def resources(self):
+        return {"label_counters": len(self.counts)}
+
+
+report = run(
+    models={"frequency": Frequency},
+    tracks=("composition", "adaptation"),
+    feedback="partial",
+    out="local-frequency",
+)
+assert len(report["rows"]) == 120
+assert report["official"] is False and report["bns"] is None
+print(report["summary"])
+```
+
+## What crosses the boundary
+
+| Method | Contract |
+|---|---|
+| Constructor | A zero-argument factory produces a fresh instance. Each public run is trusted Python code in the host process. |
+| `reset(seed, input_dim, n_classes)` | Initialize every weight, random generator, cache and pending model state. Each level gets a new instance except the twelve Grand levels within a world, which share one lifetime. |
+| `predict(x)` | Consume one copied, read-only, length-40 int16 vector. Return one integer from 0 through 3, including on unscored writes. Boolean, float, vector and out-of-range responses fail. |
+| `learn(tick, x, label)` | Called only for released labels after the current prediction. Tick and copied input identify the original example. |
+| `synchronize()` | If using asynchronous execution, complete queued work before the timer ends. |
+| `resources()` | Optional JSON-compatible declaration. Include auxiliary state, classifier and operation scope. Independent metering is still required. |
+
+Use `learn` for credit to the original observation. A zero-delay delivery still follows the committed prediction. Pending delayed feedback can cross levels within Grand. On a new stream discard all old state. A participant must never inspect the host generator, future observations or unreleased labels. Declare all pretraining, auxiliary stores, learned readouts, preprocessing and problem-specific rules, including operations encoded by hand. The [encoding](docs/EXTREME.md) and [runner](bioneuron_bench/extreme.py) specify permitted information.
+
+The example produces a partial profile only. The supplied core replay checks named built-in controls. For a new adapter save the complete configuration and raw bundle, independently replay input and update order, and compare clean resets and continuous checkpoints. Never import unreviewed participant code into a trusted runtime.
+
+## Historical alpha adapter
 
 The development API instantiates a **trusted** zero-argument factory per run. It is not a sandbox. Do not import arbitrary submissions into this process. The CLI accepts built-in names only.
 

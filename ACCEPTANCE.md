@@ -1,4 +1,20 @@
-# Acceptance report for v0.2.0-alpha.1
+# Release candidate acceptance | v1.0.0-rc.1
+
+The public candidate supports development comparisons, reproducible checks and review of an arithmetic proposal. **Official intake and certification are disabled.** This release does not certify that a model can solve every exercise, or that failures establish an absence of a cognitive ability.
+
+| Check | Evidence available | Outstanding requirement |
+|---|---|---|
+| Public replay | [Extreme control results](docs/EXTREME_RESULTS.md), input digests, timing, checksums and control predictions | Independent deployment, fresh hidden draws and externally witnessed logs. The replay shares generator code. |
+| Shortcut checks | [CS1](docs/COMPOSITION_SPATIAL.md) exposes a sign cancellation and a spatial shortcut. [TS1](docs/CAUSAL_STREAMS.md) exposes short cycles. | Disjoint transformations, new geometry and independently reviewed nuisance variables. High public control scores can follow from encoded prior knowledge. |
+| Capacity and composition | [AX1](docs/ADDRESS_COMPOSITION.md) crosses overwrites and held combinations | Separate learned representations from indexed stores, disclose auxiliary storage, and check transfer outside known families. |
+| Cost | [Fixed inputs](docs/COMPUTE_FIXED_INPUT.md) separate computational work from extra observations | Independent clocks, matched memory and device policies and metered energy. Unavailable evidence cannot be treated as free. |
+| Arithmetic | [Synthetic conformance](docs/BNS13_GUIDE.md) recomputes the proposed category values and coverage | Independent ratification, empirical calibration and a complete reviewed panel. Sensitivity and class breakdowns remain necessary. |
+| Adjudication | [Admission](docs/ADMISSION.md) checks closed evidence for 20 or more worlds per registered level | Judge-controlled commitments, participant isolation, fresh seeds, anti-leakage review and attacks against the execution boundary. A matching self-issued witness is insufficient. |
+| Biology | [Earlier scope](docs/EXTREME_GATES.md) includes numerical comparators | Independent measurements, physical units, disjoint subjects and validated voltage, event and spine endpoints. |
+
+Previous release evidence follows under its original scope.
+
+## Acceptance report for v0.2.0-alpha.1
 
 **Decision on 23 December 2026** · Development prerelease only. Public testing and peer review may proceed. Stable acceptance, official scoring and ranking remain closed.
 

@@ -1,0 +1,9 @@
+# J2 | Causal delivery of the published statistical control
+
+Use the exact Centroid class from the approved synthetic alpha source at d4616e8b330a832df986edcc4073a2f1184e2fde in a fresh, isolated Linux container. Only the trusted reference and a small protocol wrapper enter the image, together with the pinned Python base and NumPy. No alternate model path. This experiment does not authorize unreviewed participants.
+
+Replay the first 19 predictive axes × all seven levels × all five paired development seeds. Preserve all 665 cells and original within-cell order. Shuffle whole cells with an independent private ephemeral seed supplied on a pipe. The fixed reference never uses its initialized RNG in prediction or learning. Reset with a constant and withhold all actual model seeds. The development generator and its public reference table are trusted controller resources only.
+
+On each decision send just x. Observe a valid binary integer. Before any permitted teaching signal, a separate scorer receives the commitment privately, updates the confusion matrix if scored and acknowledges that record. Expose only a single current teacher bit to the model if released by the original exercise. Probe truth, scoring flags, phase, seed, cell identity, cost fields and future inputs must not enter the model stream. Acknowledge reset and feedback explicitly. No arm sees another arm's state.
+
+Require complete prediction hash equality per cell including unscored training events, exact class confusion recomputation, identical raw and clipped values to within 1e−12, no unrecognized messages or malformed feedback and all scheduled outcomes included. Reject the entire run if any gate fails. Preserve CI history including infrastructure failures. Allow one 12-minute transaction window and report any partial trial. This is an engineering parity test with known public examples, without a hidden ranking or hostile-image admission.

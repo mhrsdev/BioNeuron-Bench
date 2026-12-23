@@ -126,7 +126,7 @@ def trajectory(rows,arm,record,world,events):
             for raw in record['stages']]
 
 
-def main(root):
+def main(root, oracle=trajectory):
     assert __debug__
     panel = json.loads((root/'panel.json').read_bytes())
     output = json.loads((root/'summary.json').read_bytes())
@@ -151,7 +151,7 @@ def main(root):
                 assert key==(world,ARMS[j])
                 rows = list(items)
                 ticks += len(rows)
-                cube[i,j] = trajectory(rows, ARMS[j],record,world,events)
+                cube[i,j] = oracle(rows, ARMS[j],record,world,events)
         assert next(groups,None) is None
     assert (cube[:,5]==0).all() and (cube[:,6]==-1).all()
     assert np.array_equal(cube[:,0],cube[:,4])

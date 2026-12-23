@@ -58,3 +58,9 @@ jobs:
           python -I -B -c "from importlib import resources, metadata; assert metadata.version('bioneuron-bench')=='1.0.0rc1+necd1'; assert len(list(resources.files('bioneuron_bench').joinpath('schemas').iterdir()))>=10"
           bioneuron-bench run --model statistical --axes pattern,logical --levels 1 --seeds 5 --out report
           bioneuron-bench verify report
+          python -I -B -m bioneuron_bench.nec_custom init learner.py
+          cmp learner.py "$GITHUB_WORKSPACE/bioneuron_bench/nec_starter.py"
+          timeout 180s python -I -B learner.py --out custom
+          python -I -B -m bioneuron_bench.nec_custom verify custom --source learner.py
+          cd "$GITHUB_WORKSPACE"
+          python -B -m audit.nec_custom "$RUNNER_TEMP/installed/custom" "$RUNNER_TEMP/installed/learner.py"

@@ -6,6 +6,25 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [Run the challenge](docs/NEC_GUIDE.md) · [Results](docs/NEC_RESULTS.md) · [Independent checks](docs/NEC_AUDIT.md) · [Report Studio](docs/STUDIO.md)
 
+### Run a trusted custom learner from the installed package
+
+Use a fresh virtual environment for this branch. After installation, move to an empty directory outside the checkout.
+
+```sh
+python -I -B -m bioneuron_bench.nec_custom init learner.py
+```
+
+Read the exported script before executing it. Edit its learner and memory declaration together. Only run code you trust locally.
+
+```sh
+python -I -B learner.py --out run
+python -I -B -m bioneuron_bench.nec_custom verify run --source learner.py
+```
+
+Open `run/index.html` for the five stages. Preserve the script and the entire run directory, including the compressed trace. Verification reads the source as bytes and checks consistency. It cannot authenticate execution or certify memory isolation. The development diagnostic awards no official points.
+
+[Custom adapter guide](docs/NEC_CUSTOM.md) · [Starter report](docs/nec-custom-example/report.md) · [Repository-only scalar replay of the unchanged starter](audit/nec_custom.py)
+
 **v1.0.0-rc.1 · public release candidate · no official leaderboard**
 
 Test how a learning system responds when feedback arrives late, stored values change and the rules shift during a stream. Start with a public synthetic exercise, compare against the built-in controls and replay the evidence. The scoring tool is a separate conformance check. This candidate cannot award official points.

@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>D2 diagnostic</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:16px/1.5 system-ui;color:#163c39;margin:4% auto;padding:1rem;max-width:75rem}section{overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.5rem;border:1px solid #bdcdc9;text-align:right}th{background:#dfefed}td:first-child{text-align:left}</style><body>
+<h1>BNS13-D2 · Experimental diagnostic</h1>
+<p>Unapproved parallel arithmetic. Official BNS unavailable. No rankings.</p>
+<p>Combined draft candidate = Unavailable. Uncapped = Unavailable. Cap = Unavailable.</p>
+<p>Blocking evidence gaps include public development only, missing D2 commitment or review, missing D1 base, local manifest only, no independent memory commitment.</p>
+<h2>Continuous evidence</h2>
+<p>A is primary. B adds rest, C adds gain and D adds both. S discards its rest update. Z always answers zero and R rejects all. Only A can enter Grand. Intervals resample 20 worlds. Energy and GPU usage unavailable.</p>
+<section><table><thead><tr><th scope="col">Arm</th><th scope="col">Signed [95%]</th><th scope="col">Stage 5 minus 4 recall</th><th scope="col">Final minus initial</th></tr></thead><tbody>
+<tr><td>A</td><td>0.24788 [0.24084, 0.25506]</td><td>0.00000 [0.00000, 0.00000]</td><td>-0.25000 [-0.25000, -0.25000]</td></tr>
+<tr><td>B</td><td>0.27499 [0.26805, 0.28163]</td><td>0.00000 [0.00000, 0.00000]</td><td>0.00000 [0.00000, 0.00000]</td></tr>
+<tr><td>C</td><td>0.24816 [0.24115, 0.25530]</td><td>0.00000 [0.00000, 0.00000]</td><td>-0.25000 [-0.25000, -0.25000]</td></tr>
+<tr><td>D</td><td>0.27394 [0.26703, 0.28063]</td><td>0.00000 [0.00000, 0.00000]</td><td>0.00000 [0.00000, 0.00000]</td></tr>
+<tr><td>S</td><td>0.24788 [0.24084, 0.25506]</td><td>0.00000 [0.00000, 0.00000]</td><td>-0.25000 [-0.25000, -0.25000]</td></tr>
+<tr><td>Z</td><td>0.00000 [0.00000, 0.00000]</td><td>0.00000 [0.00000, 0.00000]</td><td>0.00000 [0.00000, 0.00000]</td></tr>
+<tr><td>R</td><td>-1.00000 [-1.00000, -1.00000]</td><td>0.00000 [0.00000, 0.00000]</td><td>0.00000 [0.00000, 0.00000]</td></tr>
+</tbody></table></section>
+<h2>Paired signed effects</h2>
+<section><table><thead><tr><th scope="col">Contrast</th><th scope="col">Mean [95%]</th></tr></thead><tbody>
+<tr><td>B-A</td><td>0.02711 [0.02406, 0.03042]</td></tr>
+<tr><td>B-S</td><td>0.02711 [0.02406, 0.03042]</td></tr>
+<tr><td>S-A</td><td>0.00000 [0.00000, 0.00000]</td></tr>
+<tr><td>C-A</td><td>0.00029 [-0.00117, 0.00201]</td></tr>
+<tr><td>D-C-B+A</td><td>-0.00133 [-0.00310, 0.00024]</td></tr>
+</tbody></table></section>
+<h2>Primary stage means</h2>
+<section><table><thead><tr><th scope="col">Stage</th><th scope="col">Raw</th><th scope="col">Balanced</th><th scope="col">Coverage</th><th scope="col">Detection</th><th scope="col">Brier</th><th scope="col">Signed</th><th scope="col">Last recall</th><th scope="col">Ops</th><th scope="col">Managed ms</th></tr></thead><tbody>
+<tr><td>Foundation</td><td>0.77718</td><td>0.77198</td><td>0.95588</td><td>0.29679</td><td>0.16351</td><td>0.42360</td><td>1.00000</td><td>1,200.00000</td><td>0.41259</td></tr>
+<tr><td>Cognitive Load</td><td>0.71437</td><td>0.71148</td><td>0.90651</td><td>0.37627</td><td>0.18122</td><td>0.33232</td><td>1.00000</td><td>1,216.00000</td><td>0.45949</td></tr>
+<tr><td>Interference</td><td>0.67697</td><td>0.67402</td><td>0.89850</td><td>0.40360</td><td>0.19977</td><td>0.27481</td><td>1.00000</td><td>1,760.00000</td><td>0.65465</td></tr>
+<tr><td>Extreme Stress</td><td>0.58642</td><td>0.58366</td><td>0.83418</td><td>0.29787</td><td>0.22838</td><td>0.12604</td><td>0.75000</td><td>2,400.00000</td><td>0.88468</td></tr>
+<tr><td>Endurance Limit</td><td>0.55794</td><td>0.55479</td><td>0.86088</td><td>0.33892</td><td>0.24658</td><td>0.08261</td><td>0.75000</td><td>2,912.00000</td><td>1.05194</td></tr>
+</tbody></table></section>
+<h2>Synthetic arithmetic only</h2>
+<p>These sensitivity rows use hypothetical profiles, separate from all observed NEC values. The integrated endpoint equals 0.6. Other categories equal 0.7 except the indicated robustness contrast.</p>
+<section><table><thead><tr><th scope="col">Synthetic NEC</th><th scope="col">Robustness</th><th scope="col">Share</th><th scope="col">Grand signed</th><th scope="col">Uncapped</th><th scope="col">Cap</th><th scope="col">Candidate</th></tr></thead><tbody>
+<tr><td>-1</td><td>0.7</td><td>0</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>-1</td><td>0.7</td><td>0.25</td><td>0.20000</td><td>67,500.00000</td><td>40,000.00000</td><td>40,000.00000</td></tr>
+<tr><td>-1</td><td>0.7</td><td>0.5</td><td>-0.20000</td><td>66,500.00000</td><td>0.00000</td><td>0.00000</td></tr>
+<tr><td>-1</td><td>0.7</td><td>0.75</td><td>-0.60000</td><td>66,500.00000</td><td>0.00000</td><td>0.00000</td></tr>
+<tr><td>-1</td><td>0.7</td><td>1</td><td>-1.00000</td><td>66,500.00000</td><td>0.00000</td><td>0.00000</td></tr>
+<tr><td>0</td><td>0.7</td><td>0</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>0</td><td>0.7</td><td>0.25</td><td>0.45000</td><td>68,750.00000</td><td>90,000.00000</td><td>68,750.00000</td></tr>
+<tr><td>0</td><td>0.7</td><td>0.5</td><td>0.30000</td><td>68,000.00000</td><td>60,000.00000</td><td>60,000.00000</td></tr>
+<tr><td>0</td><td>0.7</td><td>0.75</td><td>0.15000</td><td>67,250.00000</td><td>30,000.00000</td><td>30,000.00000</td></tr>
+<tr><td>0</td><td>0.7</td><td>1</td><td>0.00000</td><td>66,500.00000</td><td>0.00000</td><td>0.00000</td></tr>
+<tr><td>0.6</td><td>0.7</td><td>0</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>0.6</td><td>0.7</td><td>0.25</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>0.6</td><td>0.7</td><td>0.5</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>0.6</td><td>0.7</td><td>0.75</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>0.6</td><td>0.7</td><td>1</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>1</td><td>0.7</td><td>0</td><td>0.60000</td><td>69,500.00000</td><td>120,000.00000</td><td>69,500.00000</td></tr>
+<tr><td>1</td><td>0.7</td><td>0.25</td><td>0.70000</td><td>70,000.00000</td><td>140,000.00000</td><td>70,000.00000</td></tr>
+<tr><td>1</td><td>0.7</td><td>0.5</td><td>0.80000</td><td>70,500.00000</td><td>140,000.00000</td><td>70,500.00000</td></tr>
+<tr><td>1</td><td>0.7</td><td>0.75</td><td>0.90000</td><td>71,000.00000</td><td>140,000.00000</td><td>71,000.00000</td></tr>
+<tr><td>1</td><td>0.7</td><td>1</td><td>1.00000</td><td>71,500.00000</td><td>140,000.00000</td><td>71,500.00000</td></tr>
+<tr><td>1</td><td>0.05</td><td>0</td><td>0.60000</td><td>66,250.00000</td><td>10,000.00000</td><td>10,000.00000</td></tr>
+<tr><td>1</td><td>0.05</td><td>0.25</td><td>0.70000</td><td>66,750.00000</td><td>10,000.00000</td><td>10,000.00000</td></tr>
+<tr><td>1</td><td>0.05</td><td>0.5</td><td>0.80000</td><td>67,250.00000</td><td>10,000.00000</td><td>10,000.00000</td></tr>
+<tr><td>1</td><td>0.05</td><td>0.75</td><td>0.90000</td><td>67,750.00000</td><td>10,000.00000</td><td>10,000.00000</td></tr>
+<tr><td>1</td><td>0.05</td><td>1</td><td>1.00000</td><td>68,250.00000</td><td>10,000.00000</td><td>10,000.00000</td></tr>
+</tbody></table></section>
+<p>CX2 trusted custom adapter SHA256 531676597a2a1d1b98eee864b4426108f767d43074a1cf8d9e063b5036db6390</p><p>Declared internal_lossy / primary_only / rest gain 0.5. Indexed primary and supervised auxiliary arrays, 2,048 bytes each. Trace retention can support replay. No evidence of autonomous recovery.</p><p>Unavailable: energy, GPU accounting, scalar memory attribution, physical operation counts, independent authentication, complete D1 submission, official BNS. Managed operations are adapter estimates.</p></body></html>

@@ -1,5 +1,11 @@
 # BioNeuron-Bench
 
+**Experimental NEC-D1 and Report Studio**
+
+This branch adds a five-stage continuous challenge and local visual reports to the frozen RC. For this development build clone branch `develop/experimental-nec` and run `python -m pip install ".[studio]"` from the checkout. The wheel reports `1.0.0rc1+necd1`. The published RC files below retain their original contents. Neither the challenge nor the reporting extension changes BNS.
+
+[Run the challenge](docs/NEC_GUIDE.md) · [Results](docs/NEC_RESULTS.md) · [Independent checks](docs/NEC_AUDIT.md) · [Report Studio](docs/STUDIO.md)
+
 **v1.0.0-rc.1 · public release candidate · no official leaderboard**
 
 Test how a learning system responds when feedback arrives late, stored values change and the rules shift during a stream. Start with a public synthetic exercise, compare against the built-in controls and replay the evidence. The scoring tool is a separate conformance check. This candidate cannot award official points.

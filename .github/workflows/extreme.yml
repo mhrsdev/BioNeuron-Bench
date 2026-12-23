@@ -1,7 +1,7 @@
 name: Extreme development evidence
 on:
   push:
-    branches: [develop/extreme-v1]
+    branches: [develop/extreme-v1, develop/experimental-nec]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --only-binary=:all: numpy==2.2.6 psutil==7.0.0 jsonschema==4.25.1
-          python -m pip install .
+          python -m pip install ".[studio]"
           python -I -B -m bioneuron_bench.extreme --help
           python -I -B -m bioneuron_bench.alignment "$RUNNER_TEMP/av.json"
           python -B -m unittest discover -s tests -v
@@ -34,11 +34,14 @@ jobs:
           python -I -B audit/compute_fixed_input.py
           python -B -m audit.rc_controls
           python -B -m audit.s1
+          python -m bioneuron_bench.nec --out "$RUNNER_TEMP/nec"
+          python -m audit.nec "$RUNNER_TEMP/nec"
+          python -I -m bioneuron_bench.studio --nec "$RUNNER_TEMP/nec" --out "$RUNNER_TEMP/visual"
           mkdir -p "$RUNNER_TEMP/installed"
           cd "$RUNNER_TEMP/installed"
           bioneuron-bench list
           bioneuron-submit --help
           python -I -B -m bioneuron_bench.admission --help
-          python -I -B -c "from importlib import resources, metadata; assert metadata.version('bioneuron-bench')=='1.0.0rc1'; assert len(list(resources.files('bioneuron_bench').joinpath('schemas').iterdir()))>=10"
+          python -I -B -c "from importlib import resources, metadata; assert metadata.version('bioneuron-bench')=='1.0.0rc1+necd1'; assert len(list(resources.files('bioneuron_bench').joinpath('schemas').iterdir()))>=10"
           bioneuron-bench run --model statistical --axes pattern,logical --levels 1 --seeds 5 --out report
           bioneuron-bench verify report

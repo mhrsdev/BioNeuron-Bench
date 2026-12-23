@@ -4,11 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bioneuron-bench"
-version = "1.0.0rc1"
+version = "1.0.0rc1+necd1"
 description = "Development protocols for streaming learning and resource accounting"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "psutil>=5.9", "jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+studio = ['matplotlib>=3.8,<4']
 
 [project.scripts]
 bioneuron-bench = "bioneuron_bench.__main__:main"

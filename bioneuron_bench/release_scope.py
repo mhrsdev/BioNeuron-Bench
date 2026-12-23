@@ -30,6 +30,7 @@ COMMON = ("coverage","judge","policy","isolation","identity")
 EVIDENCE = {
     "alpha":"paired.csv", "P1":"p1.json", "M1":"m1.json",
     "X1":"extreme-demo/core/report.json", "X2":"extreme-demo/x2.json",
+    "HR2":"extreme-demo/horizon-random.json",
     "CR1":"extreme-demo/causal.json", "HR1":"extreme-demo/horizon.json",
     "X3":"extreme-demo/x3.json", "KX1":"extreme-demo/kx1.json",
     "CX1":"extreme-demo/cx1.json", "SX1":"extreme-demo/sx1.json",
@@ -79,7 +80,7 @@ add("fault","component","X2","Explicitly injected table damage under a limited f
 add("ready update sustained","component","X1 EM1 EM2","Clocks available on other workloads or processes.")
 add("inference learning","component","scale EM1 EM2","Incomplete accounting. No attributable joules.")
 add("width","width","scale","Only isolated widths, no synchronized workload ratio at each level.")
-add("horizon","level","HR1","Auxiliary tables, known schedule, proxy bytes and local timers only.")
+add("horizon","level","HR1 HR2","HR1 table timings only. HR2 adds four random-read loads outside the grid.")
 add("integrated","level","X1 D2","No uninterrupted 12,000-decision Grand receipt. NEC is separate.")
 
 
@@ -100,6 +101,25 @@ def validate(data):
     levels = range(1,13)
     grid("X1", [r for r in data["X1"]["rows"] if r["track"]=="grand"],
          "level","world",levels,range(5),2)
+    random_read = data["HR2"]
+    must(random_read["eligible"] is False and random_read["score"] is None)
+    must([r["k"] for r in random_read["loads"]]==[64,128,256,512])
+    for load in random_read["loads"]:
+        must([c["world"] for c in load["cells"]]==list(range(5)))
+        for c in load["cells"]:
+            must(c["k"]==load["k"] and set(c["trials"])=={"ordered","random"})
+            for kind,trial in c["trials"].items():
+                exp,rows = trial["exposure"],trial["results"]
+                must(exp["schedule"]==kind and exp["k"]==c["k"])
+                must(sum(exp["positions"])==sum(exp["ages"])==sum(exp["slots"])==1000)
+                must(len(rows)==8 and rows["exact"]["hits"]==1000 and rows["blank"]["hits"]==0)
+                must(rows["capped"]["hits"]==sum(exp["positions"][-128:]))
+                for arm,r in rows.items():
+                    must(r["reads"]==2000 and r["writes"]==8*c["k"] and r["n"]==1000)
+                    if arm in ("exact","capped","blank"):
+                        must(r["hits"]+r["correct_defaults"]==r["correct"])
+                    else:
+                        must(r["hits"] is None and r["correct_defaults"] is None)
     horizon = data["HR1"]
     must(horizon["eligible"] is False and horizon["score"] is None)
     must([level["level"] for level in horizon["levels"]]==list(levels))

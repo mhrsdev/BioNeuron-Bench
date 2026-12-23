@@ -1,9 +1,28 @@
 import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+from hashlib import sha256
 
 from bioneuron_bench import horizon_random as h
 
 
 class HorizonRandom(unittest.TestCase):
+    def test_cli_completion(self):
+        # Off-panel stub exercises both receipt writing and terminal telemetry.
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"result.json"
+            stream = StringIO()
+            with patch.object(h,"panel",return_value={"mock":True}), \
+                    patch("sys.argv",["hr2",str(path)]),redirect_stdout(stream):
+                h.main()
+            receipt = path.read_bytes()
+            self.assertEqual(json.loads(receipt),{"mock":True})
+            self.assertEqual(json.loads(stream.getvalue())["sha256"],sha256(receipt).hexdigest())
+
     def test_bad_receipts(self):
         for bad in [(False,None),(0.0,None),(1,False),(1,1.0),(3,-1),
                     (0,4096),(),[1,0],None,(0,1),(1,None),(1,0)]:

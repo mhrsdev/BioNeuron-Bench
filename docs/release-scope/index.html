@@ -66,7 +66,7 @@
 <h2 id="scalability">Scalability</h2><section tabindex="0" aria-label="scalability"><table><caption>Related checks by endpoint and level</caption><thead><tr><th scope="col">Category / endpoint</th><th scope="col">Levels</th><th scope="col">Relation</th><th scope="col">Evidence IDs</th><th scope="col">Coverage gap</th></tr></thead><tbody>
 <tr><th scope="row">scalability / width</th><td>1, 2, 5, 6, 9, 10</td><td>component</td><td>scale</td><td>Only isolated widths, no synchronized workload ratio at each level.</td></tr>
 <tr><th scope="row">scalability / width</th><td>3, 4, 7, 8, 11, 12</td><td>load</td><td>scale</td><td>Only isolated widths, no synchronized workload ratio at each level.</td></tr>
-<tr><th scope="row">scalability / horizon</th><td>1–12</td><td>level</td><td>HR1</td><td>Auxiliary tables, known schedule, proxy bytes and local timers only.</td></tr>
+<tr><th scope="row">scalability / horizon</th><td>1–12</td><td>level</td><td>HR1, HR2</td><td>HR1 table timings only. HR2 adds four random-read loads outside the grid.</td></tr>
 </tbody></table></section>
 <h2>Supplementary D2</h2><p>Five stages, seven arms. D2, MD1, CX2 and CX3 are development examples outside the D1 denominator.</p><h2 id="gates">Release blockers</h2><ul>
 <li><b>coverage</b> · Complete reviewed submission for the exact load and every replicate missing.</li>
@@ -82,6 +82,7 @@
 <li><b>M1</b> · <code>docs/m1.json</code></li>
 <li><b>X1</b> · <code>docs/extreme-demo/core/report.json</code></li>
 <li><b>X2</b> · <code>docs/extreme-demo/x2.json</code></li>
+<li><b>HR2</b> · <code>docs/extreme-demo/horizon-random.json</code></li>
 <li><b>CR1</b> · <code>docs/extreme-demo/causal.json</code></li>
 <li><b>HR1</b> · <code>docs/extreme-demo/horizon.json</code></li>
 <li><b>X3</b> · <code>docs/extreme-demo/x3.json</code></li>
@@ -105,4 +106,4 @@
 <li><b>MD1</b> · <code>docs/nec-disclosure-example/summary.json</code></li>
 <li><b>CX2</b> · <code>docs/nec-custom-example/summary.json</code></li>
 <li><b>CX3</b> · <code>docs/nec-custom-example/repeat.json</code></li>
-</ul><p>SC1 lock <code>8f4eea20bfbf3c56710948e312ad9e8fee86bbe16069e333117bcb7250567d16</code></p></body></html>
+</ul><p>SC1 lock <code>0663463721e36e3a58f5125beb321c0b912feb189d80d5ae9668b97eec816bc8</code></p></body></html>

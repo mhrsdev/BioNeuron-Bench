@@ -43,7 +43,7 @@ class Scope(unittest.TestCase):
             self.assertEqual(c["full_endpoint"],"unsupported")
             h = lookup["horizon",level]
             self.assertEqual(h["relation"],"level")
-            self.assertEqual(h["receipt_refs"],["HR1"])
+            self.assertEqual(h["receipt_refs"],["HR1","HR2"])
             self.assertEqual(h["required"]["size"],100*2**((level+1)//2))
             self.assertEqual(h["full_endpoint"],"unsupported")
         self.assertEqual(lookup["width",1]["relation"],"component")

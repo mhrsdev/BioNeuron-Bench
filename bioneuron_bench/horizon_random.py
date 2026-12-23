@@ -2,6 +2,7 @@
 from array import array
 from collections import OrderedDict
 import argparse
+import json
 from hashlib import sha256
 from pathlib import Path
 from random import Random

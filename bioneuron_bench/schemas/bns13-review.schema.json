@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BNS13-D1 review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reference_sha256",
+    "precommit_sha256",
+    "metadata_sha256",
+    "submission_sha256",
+    "reviewer",
+    "verified"
+  ],
+  "properties": {
+    "reference_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "precommit_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "metadata_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "submission_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S"
+    },
+    "verified": {
+      "type": "object",
+      "maxProperties": 2220,
+      "patternProperties": {
+        "^[0-9a-f]{64}$": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

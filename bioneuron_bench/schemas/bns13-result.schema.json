@@ -1,0 +1,996 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BNS13-D1 arithmetic result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "official",
+    "eligible",
+    "bns",
+    "metadata",
+    "reference_sha256",
+    "submission_sha256",
+    "precommit_sha256",
+    "review_sha256",
+    "blockers",
+    "missing",
+    "coverage",
+    "classes",
+    "domains",
+    "categories",
+    "uncapped",
+    "cap",
+    "candidate",
+    "interval",
+    "reason",
+    "limiting"
+  ],
+  "properties": {
+    "version": {
+      "const": "BNS13-D1"
+    },
+    "official": {
+      "const": false
+    },
+    "eligible": {
+      "const": false
+    },
+    "bns": {
+      "type": "null"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "machine",
+        "profile",
+        "test_date",
+        "benchmark",
+        "measurements",
+        "failed_experiments",
+        "unsupported",
+        "limitations",
+        "review_status"
+      ],
+      "properties": {
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "architecture",
+            "class",
+            "git_commit",
+            "model_sha256",
+            "config_sha256",
+            "neurons",
+            "synapses",
+            "parameters",
+            "learning",
+            "gradient",
+            "external_classifier",
+            "external_memory",
+            "pretraining"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "architecture": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "class": {
+              "enum": [
+                "single_neuron",
+                "network",
+                "biophysical",
+                "general"
+              ]
+            },
+            "git_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "model_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "config_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "neurons": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            "synapses": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            "parameters": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            "learning": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "gradient": {
+              "type": "boolean"
+            },
+            "external_classifier": {
+              "type": "boolean"
+            },
+            "external_memory": {
+              "type": "boolean"
+            },
+            "pretraining": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "machine": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cpu",
+            "gpu",
+            "device_settings",
+            "precision",
+            "os",
+            "software"
+          ],
+          "properties": {
+            "cpu": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "gpu": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "device_settings": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "precision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "os": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "software": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "track",
+            "policy",
+            "feedback",
+            "budget",
+            "overclock_settings"
+          ],
+          "properties": {
+            "track": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "policy": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "feedback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            "budget": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bytes",
+                "seconds",
+                "joules"
+              ],
+              "properties": {
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000
+                },
+                "seconds": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1e+25
+                },
+                "joules": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1e+25
+                }
+              }
+            },
+            "overclock_settings": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "test_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "benchmark": {
+          "const": "BNS13-D1"
+        },
+        "measurements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "learning_curve",
+            "forgetting_curve",
+            "error_rate",
+            "capacity_facts",
+            "latency_ms",
+            "energy_j",
+            "ram_peak_bytes",
+            "vram_peak_bytes",
+            "overclock"
+          ],
+          "properties": {
+            "learning_curve": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 1,
+                  "maxItems": 10000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "forgetting_curve": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 1,
+                  "maxItems": 10000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "error_rate": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "capacity_facts": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "latency_ms": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "p50",
+                    "p95",
+                    "p99"
+                  ],
+                  "properties": {
+                    "p50": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1e+25
+                    },
+                    "p95": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1e+25
+                    },
+                    "p99": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1e+25
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "energy_j": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1e+25
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ram_peak_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "vram_peak_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "overclock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode",
+                  "accuracy",
+                  "wall_s",
+                  "bytes",
+                  "joules"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "eco",
+                      "normal",
+                      "boost",
+                      "turbo",
+                      "extreme",
+                      "adaptive"
+                    ]
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "wall_s": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1e+25
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000000
+                  },
+                  "joules": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1e+25
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "minItems": 0,
+              "maxItems": 6
+            }
+          }
+        },
+        "failed_experiments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "unsupported": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "in_review",
+            "reviewed",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "reference_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "submission_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "precommit_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "review_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4
+      },
+      "minItems": 0,
+      "maxItems": 2220
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000000000
+      }
+    },
+    "classes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "single_neuron",
+        "network",
+        "biophysical",
+        "general"
+      ],
+      "properties": {
+        "single_neuron": {
+          "$ref": "#/$defs/classes"
+        },
+        "network": {
+          "$ref": "#/$defs/classes"
+        },
+        "biophysical": {
+          "$ref": "#/$defs/classes"
+        },
+        "general": {
+          "$ref": "#/$defs/classes"
+        }
+      }
+    },
+    "domains": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cognitive",
+        "biological",
+        "efficiency",
+        "scalability",
+        "knowledge"
+      ],
+      "properties": {
+        "cognitive": {
+          "$ref": "#/$defs/domains"
+        },
+        "biological": {
+          "$ref": "#/$defs/domains"
+        },
+        "efficiency": {
+          "$ref": "#/$defs/domains"
+        },
+        "scalability": {
+          "$ref": "#/$defs/domains"
+        },
+        "knowledge": {
+          "$ref": "#/$defs/domains"
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "online",
+        "continual",
+        "knowledge",
+        "reasoning",
+        "transfer",
+        "multimodal",
+        "adaptability",
+        "biological",
+        "robustness",
+        "speed",
+        "resources",
+        "scalability",
+        "grand"
+      ],
+      "properties": {
+        "online": {
+          "$ref": "#/$defs/categories"
+        },
+        "continual": {
+          "$ref": "#/$defs/categories"
+        },
+        "knowledge": {
+          "$ref": "#/$defs/categories"
+        },
+        "reasoning": {
+          "$ref": "#/$defs/categories"
+        },
+        "transfer": {
+          "$ref": "#/$defs/categories"
+        },
+        "multimodal": {
+          "$ref": "#/$defs/categories"
+        },
+        "adaptability": {
+          "$ref": "#/$defs/categories"
+        },
+        "biological": {
+          "$ref": "#/$defs/categories"
+        },
+        "robustness": {
+          "$ref": "#/$defs/categories"
+        },
+        "speed": {
+          "$ref": "#/$defs/categories"
+        },
+        "resources": {
+          "$ref": "#/$defs/categories"
+        },
+        "scalability": {
+          "$ref": "#/$defs/categories"
+        },
+        "grand": {
+          "$ref": "#/$defs/categories"
+        }
+      }
+    },
+    "uncapped": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cap": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "candidate": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "interval": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason": {
+      "enum": [
+        "weakest_category",
+        "allocation_sum",
+        "blocked"
+      ]
+    },
+    "limiting": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    }
+  },
+  "$defs": {
+    "classes": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "candidate",
+            "domains"
+          ],
+          "properties": {
+            "candidate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "domains": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cognitive",
+                "biological",
+                "efficiency",
+                "scalability",
+                "knowledge"
+              ],
+              "properties": {
+                "cognitive": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "biological": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "efficiency": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "scalability": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "knowledge": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "categories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tested",
+        "required",
+        "levels",
+        "weight",
+        "domain",
+        "points",
+        "normalized",
+        "signed"
+      ],
+      "properties": {
+        "tested": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "required": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "levels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minItems": 12,
+            "maxItems": 12
+          }
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000000
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        },
+        "points": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "normalized": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signed": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "worlds": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "interval": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "chance_compatible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "domains": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "normalized",
+            "per_1000",
+            "signed",
+            "interval"
+          ],
+          "properties": {
+            "normalized": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "per_1000": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "signed": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "interval": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

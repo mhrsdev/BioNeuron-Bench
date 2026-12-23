@@ -169,8 +169,11 @@ def validate_stage(a, arm, index, spec):
 
 
 def validate(panel):
-    must(type(panel) is dict and set(panel) == {
-        "version","model_sha256","trace_sha256","worlds","scope","machine","seconds"})
+    must(type(panel) is dict)
+    expected_fields = {"version","model_sha256","trace_sha256","worlds","scope","machine","seconds"}
+    if panel.get("scope") != "development":
+        expected_fields.add("identity")
+    must(set(panel) == expected_fields)
     must(panel["version"] == VERSION and panel["scope"] in ("development", "review", "fixture"))
     for key in ("model_sha256","trace_sha256"):
         check_hash(panel[key])
@@ -180,6 +183,13 @@ def validate(panel):
     must(all(type(machine[k]) is str and 0 < len(machine[k].strip()) <= 256
              for k in ("cpu","os","python","numpy")))
     must(machine["gpu"] is None and machine["joules"] is None)
+    if panel["scope"] != "development":
+        identity = panel["identity"]
+        must(type(identity) is dict and set(identity) == {"model","machine","profile"})
+        must(all(type(item) is dict and item for item in identity.values()))
+        must(panel["model_sha256"] == identity["model"].get("model_sha256"))
+        must(all(k in identity["machine"] and identity["machine"][k] == machine[k]
+                 for k in ("cpu","os","gpu")))
     must(type(panel["worlds"]) is list and len(panel["worlds"]) == 20)
     values = []
     for world, record in zip(WORLDS, panel["worlds"]):

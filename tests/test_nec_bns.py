@@ -60,7 +60,9 @@ class OffPanel(unittest.TestCase):
         cls.plan = (hash_schedule, specs)
         cls.d1 = fixture()
         cls.synthetic = dict(version=panel.VERSION, scope="fixture", seconds=1,
-                             machine=dict(cpu="fixture",os="fake",python="fixture",numpy="fixture",
+                             identity={k:deepcopy(cls.d1[0]["metadata"][k])
+                                       for k in ("model","machine","profile")},
+                             machine=dict(cpu="synthetic",os="fixture",python="fixture",numpy="fixture",
                                           gpu=None,joules=None),
                              trace_sha256="f"*64, model_sha256="2"*64,
                              worlds=[dict(world=i,schedule=hash_schedule,arms=deepcopy(arms))
@@ -95,6 +97,7 @@ class OffPanel(unittest.TestCase):
         for key in ("unsupported","failed"):
             self.assertIsNone(d2.calculate({key: True})["candidate"])
         self.sample["scope"] = "development"
+        self.sample.pop("identity")
         self.assertIsNone(d2.calculate(self.sample)["candidate"])
         record = self.sample["worlds"][0]
         record["arms"][0]["stages"].pop()
@@ -129,3 +132,20 @@ class OffPanel(unittest.TestCase):
                 self.assertIn("Official BNS unavailable",text)
                 self.assertIn("Synthetic arithmetic only",text)
                 self.assertNotIn("<script",text)
+
+    def test_machine_disagreement(self):
+        for field in ("cpu", "os"):
+            sample = deepcopy(self.synthetic)
+            sample["machine"][field] = "different"
+            with self.assertRaises(ValueError):
+                panel.validate(sample)
+
+    def test_rebound_review_cannot_hide_mismatch(self):
+        raw, pre, review = self.d1
+        for key,field in (("model","class"), ("profile","track"), ("machine","precision")):
+            sample = deepcopy(self.synthetic)
+            sample["identity"][key][field] = "network" if field == "class" else "different"
+            plan = d2.link(pre, sample)
+            proof = d2.receipt(plan, sample, raw, review)
+            with self.assertRaises(ValueError):
+                d2.calculate(sample, self.d1, plan, proof)

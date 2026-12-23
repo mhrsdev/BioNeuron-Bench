@@ -89,7 +89,8 @@ def link(precommit, panel):
     """Expected commitment content. Independent custody is out of scope."""
     return dict(version=VERSION, definition_sha256=base.digest(definition()),
                 d1_plan_sha256=base.digest(precommit), model_sha256=panel["model_sha256"],
-                machine_sha256=base.digest(panel["machine"]), scope=panel["scope"])
+                machine_sha256=base.digest(panel["machine"]), scope=panel["scope"],
+                identity_sha256=base.digest(panel.get("identity")))
 
 
 def receipt(plan, panel, submission, review):
@@ -154,6 +155,8 @@ def calculate(panel=None, d1=None, plan=None, proof=None):
     if reasons:
         return result
     meta = submission["metadata"]
+    base.must(base.canonical(panel["identity"]) ==
+              base.canonical({k:meta[k] for k in ("model", "machine", "profile")}))
     base.must(panel["model_sha256"] == meta["model"]["model_sha256"])
     base.must(meta["machine"]["gpu"] is None)
     base.must(base.canonical(plan) == base.canonical(link(precommit,panel)))

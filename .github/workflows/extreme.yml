@@ -33,6 +33,10 @@ jobs:
           python -I -B audit/compute_budget.py
           python -I -B audit/compute_fixed_input.py
           python -B -m audit.rc_controls
+          python -B -m audit.nec_matching
+          python -B -m audit.nec_certificates
+          python -B -m bioneuron_bench.nec_bns --out "$RUNNER_TEMP/nec-d2"
+          python -B -m audit.nec_bns "$RUNNER_TEMP/nec-d2"
           python -B -m audit.s1
           python -m bioneuron_bench.nec --out "$RUNNER_TEMP/nec"
           python -m audit.nec "$RUNNER_TEMP/nec"

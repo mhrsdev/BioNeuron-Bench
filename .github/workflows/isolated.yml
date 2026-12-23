@@ -1,0 +1,21 @@
+name: Isolated reference channel
+on:
+  push:
+    branches: [develop/post-alpha]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: python3 -I -B -S judge/test_boundary.py -v
+      - name: Exercise the fixed reviewed example only
+        run: |
+          set -eo pipefail
+          docker build --tag local-reference judge
+          image=$(docker image inspect --format '{{.Id}}' local-reference)
+          python3 -I -S -c 'import secrets; print(secrets.token_hex(32))' | python3 -I -S -B judge/control.py "$image"

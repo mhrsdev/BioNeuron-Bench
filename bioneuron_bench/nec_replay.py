@@ -126,9 +126,9 @@ def audit(rows, expanded, model, labels, damaged):
     require(model.lifetime==len(rows)-65 and model.after)
     return dict(probes=summaries, final_weights=[float(model.weights[k]) for k in damaged],
                 trace=hidden, trace_matches_label=sum(v==t for v,t in zip(hidden,actual)),
-                exact_nonzero=sum(model.trace[k]!=0 and model.weights[k]==model.trace[k]
-                                  for k in damaged),
-                exact_zero=sum(model.trace[k]==model.weights[k]==0 for k in damaged),
+                exact_nonzero=int(sum(model.trace[k]!=0 and model.weights[k]==model.trace[k]
+                                  for k in damaged)),
+                exact_zero=int(sum(model.trace[k]==model.weights[k]==0 for k in damaged)),
                 other_final_correct=sum(other), other_final_total=len(other),
                 before_sha256=sha256(json.dumps(before,separators=(",",":")).encode()).hexdigest(),
                 ticks=len(rows), live=model.lifetime, state=storage(model),

@@ -1,3 +1,4 @@
+import json
 import unittest
 
 import numpy as np
@@ -36,6 +37,8 @@ class ReplayTests(unittest.TestCase):
 
     def test_off_panel(self):
         record = world(7777)
+        payload = json.dumps(record,sort_keys=True,separators=(",",":"),allow_nan=False)
+        self.assertEqual(json.loads(payload)["arms"],record["arms"])
         self.assertEqual(set(record["arms"]),set(ARMS))
         self.assertEqual(len(record["damaged"]),8)
         for arm, result in record["arms"].items():

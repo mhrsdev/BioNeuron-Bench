@@ -44,6 +44,8 @@ jobs:
           python -B -m audit.nec_disclosure "$RUNNER_TEMP/nec-d2" "$RUNNER_TEMP/disclosure"
           timeout 180s python -B -m bioneuron_bench.nec_meter --out "$RUNNER_TEMP/em1"
           python -B -m audit.nec_meter "$RUNNER_TEMP/nec-d2" "$RUNNER_TEMP/em1"
+          timeout 180s python -B -m bioneuron_bench.nec_observer --out "$RUNNER_TEMP/em2"
+          python -B -m audit.nec_observer "$RUNNER_TEMP/em2" "$RUNNER_TEMP/em1"
           python -B -m audit.s1
           python -m bioneuron_bench.nec --out "$RUNNER_TEMP/nec"
           python -m audit.nec "$RUNNER_TEMP/nec"

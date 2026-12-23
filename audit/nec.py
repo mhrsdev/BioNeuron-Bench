@@ -68,6 +68,31 @@ def measure(rows, report):
     return total,a
 
 
+def clock(rows, arm):
+    exposures = 0
+    for i in range(1,6):
+        stage = [r for r in rows if int(r["stage"])==i]
+        anchors = [r for r in stage if r["task"]=="anchor"]
+        require(len(anchors)==(32 if i==5 else 64), "probes")
+        require(all(r["feedback"]=="0" for r in anchors), "feedback leakage")
+        meter = 0
+        rest = 0
+        for r in stage:
+            require(int(r["stage"])==i, "stage")
+            live = r["kind"] not in ("fault","rest")
+            dose = .5 if live and arm in "CD" and i>1 and meter<24 else 0
+            close(dose,float(r["modulation"]))
+            if r["kind"]=="rest":
+                require(not r["prediction"] and not r["target"] and r["feedback"]=="0", "rest leak")
+                rest+=1
+            if live:
+                meter+=1
+                exposures+=1
+            require(exposures==int(r["live_index"]), "interruption")
+        require(rest==(16 if i<5 and arm in "BD" else 0), "rest schedule")
+    require([int(r["stage"]) for r in rows]==sorted(int(r["stage"]) for r in rows),"order")
+
+
 def check(root):
     def read(name):
         return json.loads((root/name).read_bytes())
@@ -85,6 +110,7 @@ def check(root):
             rows = list(group)
             require((world,arm) not in results and world in range(20), "replicate")
             require([int(r["tick"]) for r in rows] == list(range(len(rows))), "clock")
+            clock(rows,arm)
             shared = [(r["stage"],r["task"],r["kind"],r["target"],r["feedback"],r["reason"])
                       for r in rows if r["kind"] != "rest"]
             require(originals.setdefault(world,shared) == shared, "schedule drift")

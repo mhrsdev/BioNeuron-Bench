@@ -6,6 +6,20 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [Run the challenge](docs/NEC_GUIDE.md) · [Results](docs/NEC_RESULTS.md) · [Independent checks](docs/NEC_AUDIT.md) · [Report Studio](docs/STUDIO.md)
 
+### Check coverage before comparing results
+
+[Read the scope guide](docs/RELEASE_SCOPE.md) or [inspect the matrix](docs/release-scope/matrix.csv). The inventory covers 37 tests at 12 levels. **Zero of the 2,220 required D1 replicate rows have been adjudicated.** The matrix links related development evidence and records where each comparison falls short. D2 remains a separate experiment.
+
+After installing this branch, run these commands from its checkout. Choose a new directory for the export.
+
+```sh
+python -I -B -m bioneuron_bench.release_scope show
+python -I -B -m bioneuron_bench.release_scope export scope-report
+python -I -B -m bioneuron_bench.release_scope verify docs/release-scope --checkout .
+```
+
+The first two commands use the installed inventory. The third also checks the source tree and evidence files against the inventory.
+
 ### Run a trusted custom learner from the installed package
 
 Use a fresh virtual environment for this branch. After installation, move to an empty directory outside the checkout.

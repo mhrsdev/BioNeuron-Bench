@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public coverage · SC1</title>
+<style>body{font:1rem/1.55 system-ui;color:#153731;max-width:76rem;margin:auto;padding:1rem}a{color:#09559a}table{border-collapse:collapse}th,td{padding:.5rem;border:1px solid #849693;text-align:left;vertical-align:top}caption{font-weight:bold;text-align:left;padding:.5rem 0}section{overflow:auto}h2{margin-top:2rem}code{overflow-wrap:anywhere}</style><body>
+<h1>Public coverage · BNS13-D1</h1>
+<p><strong>Experimental. No official ranking.</strong> All 444 endpoint-level rows have arithmetic support. None has a complete independently judged endpoint. No accepted evidence for the required 2,220 replicate rows is recorded here.</p>
+<p><a href="matrix.json">JSON inventory</a> · <a href="matrix.csv">CSV inventory</a></p>
+<h2>How to read the evidence</h2><dl>
+<dt><b>level</b></dt><dd>Related proxy at the same level number. No equivalence of task, exposure or judge.</dd>
+<dt><b>load</b></dt><dd>Related run at this item count or width. Reused sizes do not add independent runs.</dd>
+<dt><b>component</b></dt><dd>A component ran on a different protocol. No matching level is asserted.</dd>
+<dt><b>legacy</b></dt><dd>Earlier seven-level control. No conversion between difficulty ladders.</dd>
+<dt><b>synthetic</b></dt><dd>Unitless engineering calibration only.</dd>
+<dt><b>stopped</b></dt><dd>Measured attempt ended before held evaluation.</dd>
+<dt><b>unsupported</b></dt><dd>No qualifying implementation identified for this endpoint or type of comparison.</dd>
+</dl><nav aria-label='Domains'>
+<a href="#cognitive">Cognitive</a> ·
+<a href="#knowledge">Knowledge</a> ·
+<a href="#biological">Biological</a> ·
+<a href="#efficiency">Efficiency</a> ·
+<a href="#scalability">Scalability</a> ·
+<a href="#gates">Release blockers</a></nav>
+<h2 id="cognitive">Cognitive</h2><section tabindex="0" aria-label="cognitive"><table><caption>Related checks by endpoint and level</caption><thead><tr><th scope="col">Category / endpoint</th><th scope="col">Levels</th><th scope="col">Relation</th><th scope="col">Evidence IDs</th><th scope="col">Coverage gap</th></tr></thead><tbody>
+<tr><th scope="row">online / cold</th><td>1–12</td><td>component</td><td>CX1, KX1</td><td>First exposure on lookup tasks only.</td></tr>
+<tr><th scope="row">online / online</th><td>1–12</td><td>component</td><td>P1</td><td>Teaching controls on a smaller stream.</td></tr>
+<tr><th scope="row">online / few_shot</th><td>1–12</td><td>legacy</td><td>alpha</td><td>Earlier seven-level task only.</td></tr>
+<tr><th scope="row">online / unlabeled</th><td>1–12</td><td>component</td><td>M1</td><td>Label-free assignment probe, different metric.</td></tr>
+<tr><th scope="row">continual / immediate</th><td>1–12</td><td>load</td><td>CX1</td><td>One task-count experiment reused at three levels.</td></tr>
+<tr><th scope="row">continual / final</th><td>1–12</td><td>load</td><td>CX1</td><td>One task-count experiment reused at three levels.</td></tr>
+<tr><th scope="row">reasoning / rules</th><td>1–12</td><td>component</td><td>X2, GI2</td><td>Known algebra or grammar with restricted hypotheses.</td></tr>
+<tr><th scope="row">reasoning / composition</th><td>1–12</td><td>level</td><td>X3</td><td>96 examples per world with public permutations.</td></tr>
+<tr><th scope="row">reasoning / causal</th><td>1–12</td><td>unsupported</td><td>None</td><td>No separately validated causal-reasoning endpoint.</td></tr>
+<tr><th scope="row">transfer / generalization</th><td>1–12</td><td>level</td><td>GI1, GI2</td><td>GI1 uses an additive prior. GI2 has one setting.</td></tr>
+<tr><th scope="row">transfer / transfer</th><td>1–12</td><td>component</td><td>AX1, KX1</td><td>Limited operand or program transfer with storage priors.</td></tr>
+<tr><th scope="row">multimodal / temporal</th><td>1–12</td><td>legacy</td><td>TS1</td><td>Seven temporal levels only.</td></tr>
+<tr><th scope="row">multimodal / spatial</th><td>1–12</td><td>legacy</td><td>CS1</td><td>Seven geometry levels only.</td></tr>
+<tr><th scope="row">multimodal / joint</th><td>1–12</td><td>level</td><td>AV1</td><td>96 binary trials per prefix and world, overlapping prefixes.</td></tr>
+<tr><th scope="row">multimodal / waveform</th><td>1–12</td><td>component</td><td>SX1</td><td>96 development clips per prefix, no 12-level calibration.</td></tr>
+<tr><th scope="row">adaptability / reversal</th><td>1–12</td><td>level</td><td>GI1, CS1</td><td>Paired shifts on a known algebra, no broad reversal transfer.</td></tr>
+<tr><th scope="row">adaptability / drift</th><td>1–12</td><td>component</td><td>X2</td><td>Within-stream stages are not independent difficulty levels.</td></tr>
+<tr><th scope="row">adaptability / budget</th><td>1–12</td><td>component</td><td>CO2</td><td>Fixed-input compute diagnostic with engineering operation units.</td></tr>
+<tr><th scope="row">robustness / noise</th><td>1–12</td><td>legacy</td><td>alpha</td><td>Earlier noise task only. No dedicated matched D1 noise panel.</td></tr>
+<tr><th scope="row">robustness / fault</th><td>1–12</td><td>component</td><td>X2</td><td>Explicitly injected table damage under a limited fault policy.</td></tr>
+<tr><th scope="row">grand / integrated</th><td>1–12</td><td>level</td><td>X1, D2</td><td>No uninterrupted 12,000-decision Grand receipt. NEC is separate.</td></tr>
+</tbody></table></section>
+<h2 id="knowledge">Knowledge</h2><section tabindex="0" aria-label="knowledge"><table><caption>Related checks by endpoint and level</caption><thead><tr><th scope="col">Category / endpoint</th><th scope="col">Levels</th><th scope="col">Relation</th><th scope="col">Evidence IDs</th><th scope="col">Coverage gap</th></tr></thead><tbody>
+<tr><th scope="row">knowledge / acquisition</th><td>1–12</td><td>load</td><td>KX1</td><td>Explicit indexed memory. A repeated size is not a new level or replicate.</td></tr>
+<tr><th scope="row">knowledge / direct</th><td>1–12</td><td>load</td><td>KX1</td><td>Explicit indexed memory. A repeated size is not a new level or replicate.</td></tr>
+<tr><th scope="row">knowledge / delayed</th><td>1–12</td><td>load</td><td>KX1</td><td>Explicit indexed memory. A repeated size is not a new level or replicate.</td></tr>
+<tr><th scope="row">knowledge / interference</th><td>1–12</td><td>load</td><td>KX1</td><td>Explicit indexed memory. A repeated size is not a new level or replicate.</td></tr>
+<tr><th scope="row">knowledge / correction</th><td>1–12</td><td>load</td><td>KX1</td><td>Explicit indexed memory. A repeated size is not a new level or replicate.</td></tr>
+<tr><th scope="row">knowledge / persistence</th><td>1–12</td><td>load</td><td>KX1</td><td>Explicit indexed memory. A repeated size is not a new level or replicate.</td></tr>
+</tbody></table></section>
+<h2 id="biological">Biological</h2><section tabindex="0" aria-label="biological"><table><caption>Related checks by endpoint and level</caption><thead><tr><th scope="col">Category / endpoint</th><th scope="col">Levels</th><th scope="col">Relation</th><th scope="col">Evidence IDs</th><th scope="col">Coverage gap</th></tr></thead><tbody>
+<tr><th scope="row">biological / voltage</th><td>1–12</td><td>stopped</td><td>DB2, DB3</td><td>Measured pilots stopped before any held voltage metric.</td></tr>
+<tr><th scope="row">biological / events</th><td>1–12</td><td>stopped</td><td>DB2, DB3</td><td>Measured pilots stopped before any held voltage metric.</td></tr>
+<tr><th scope="row">biological / spines</th><td>1–12</td><td>synthetic</td><td>DB1</td><td>Artificial amplitudes. No paired measured spine voltages.</td></tr>
+</tbody></table></section>
+<h2 id="efficiency">Efficiency</h2><section tabindex="0" aria-label="efficiency"><table><caption>Related checks by endpoint and level</caption><thead><tr><th scope="col">Category / endpoint</th><th scope="col">Levels</th><th scope="col">Relation</th><th scope="col">Evidence IDs</th><th scope="col">Coverage gap</th></tr></thead><tbody>
+<tr><th scope="row">speed / ready</th><td>1–12</td><td>component</td><td>X1, EM1, EM2</td><td>Clocks available on other workloads or processes.</td></tr>
+<tr><th scope="row">speed / update</th><td>1–12</td><td>component</td><td>X1, EM1, EM2</td><td>Clocks available on other workloads or processes.</td></tr>
+<tr><th scope="row">speed / sustained</th><td>1–12</td><td>component</td><td>X1, EM1, EM2</td><td>Clocks available on other workloads or processes.</td></tr>
+<tr><th scope="row">resources / inference</th><td>1–12</td><td>component</td><td>scale, EM1, EM2</td><td>Incomplete accounting. No attributable joules.</td></tr>
+<tr><th scope="row">resources / learning</th><td>1–12</td><td>component</td><td>scale, EM1, EM2</td><td>Incomplete accounting. No attributable joules.</td></tr>
+</tbody></table></section>
+<h2 id="scalability">Scalability</h2><section tabindex="0" aria-label="scalability"><table><caption>Related checks by endpoint and level</caption><thead><tr><th scope="col">Category / endpoint</th><th scope="col">Levels</th><th scope="col">Relation</th><th scope="col">Evidence IDs</th><th scope="col">Coverage gap</th></tr></thead><tbody>
+<tr><th scope="row">scalability / width</th><td>1, 2, 5, 6, 9, 10</td><td>component</td><td>scale</td><td>Only isolated widths, no synchronized workload ratio at each level.</td></tr>
+<tr><th scope="row">scalability / width</th><td>3, 4, 7, 8, 11, 12</td><td>load</td><td>scale</td><td>Only isolated widths, no synchronized workload ratio at each level.</td></tr>
+<tr><th scope="row">scalability / horizon</th><td>1–12</td><td>unsupported</td><td>X1</td><td>A memory gap does not establish scaling throughput and cost.</td></tr>
+</tbody></table></section>
+<h2>Supplementary D2</h2><p>Five stages, seven arms. D2, MD1, CX2 and CX3 are development examples outside the D1 denominator.</p><h2 id="gates">Release blockers</h2><ul>
+<li><b>coverage</b> · Complete reviewed submission for the exact load and every replicate missing.</li>
+<li><b>judge</b> · Independent post-freeze challenge, evidence custody and reproducible adjudication required.</li>
+<li><b>policy</b> · Scoring, penalties, class, comparison and appeal policy not ratified.</li>
+<li><b>isolation</b> · Trusted-process checks do not validate the proposed isolation boundary.</li>
+<li><b>meter</b> · Matched independent operation, memory, clock and energy accounting required.</li>
+<li><b>biology</b> · Empirical units, disjoint specimens and accepted measured references required.</li>
+<li><b>identity</b> · Source, hardware, declared learning and memory regimes need independent verification.</li>
+</ul><h2>Evidence IDs and checkout paths</h2><ul>
+<li><b>alpha</b> · <code>docs/paired.csv</code></li>
+<li><b>P1</b> · <code>docs/p1.json</code></li>
+<li><b>M1</b> · <code>docs/m1.json</code></li>
+<li><b>X1</b> · <code>docs/extreme-demo/core/report.json</code></li>
+<li><b>X2</b> · <code>docs/extreme-demo/x2.json</code></li>
+<li><b>X3</b> · <code>docs/extreme-demo/x3.json</code></li>
+<li><b>KX1</b> · <code>docs/extreme-demo/kx1.json</code></li>
+<li><b>CX1</b> · <code>docs/extreme-demo/cx1.json</code></li>
+<li><b>SX1</b> · <code>docs/extreme-demo/sx1.json</code></li>
+<li><b>GI1</b> · <code>docs/extreme-demo/gi1.json</code></li>
+<li><b>GI2</b> · <code>docs/extreme-demo/gi2.json</code></li>
+<li><b>DB1</b> · <code>docs/extreme-demo/db1.json</code></li>
+<li><b>DB2</b> · <code>docs/extreme-demo/db2-fit.json</code></li>
+<li><b>DB3</b> · <code>docs/extreme-demo/db3-census.json</code></li>
+<li><b>AX1</b> · <code>docs/address-composition.json</code></li>
+<li><b>CO2</b> · <code>docs/compute-fixed-input.json</code></li>
+<li><b>CS1</b> · <code>docs/composition-spatial.json</code></li>
+<li><b>TS1</b> · <code>docs/causal-streams.json</code></li>
+<li><b>AV1</b> · <code>docs/av1.json</code></li>
+<li><b>scale</b> · <code>docs/frontier-scale.json</code></li>
+<li><b>EM1</b> · <code>docs/nec-meter-example/meter.json</code></li>
+<li><b>EM2</b> · <code>docs/nec-observer-example/pairs.json</code></li>
+<li><b>D2</b> · <code>docs/nec-bns-example/summary.json</code></li>
+<li><b>MD1</b> · <code>docs/nec-disclosure-example/summary.json</code></li>
+<li><b>CX2</b> · <code>docs/nec-custom-example/summary.json</code></li>
+<li><b>CX3</b> · <code>docs/nec-custom-example/repeat.json</code></li>
+</ul><p>SC1 lock <code>fc75c21d9d2297479ccf294de4a0b91c73df5826f54cd2bc22e59ca83dcabb71</code></p></body></html>

@@ -25,6 +25,11 @@ jobs:
           python -m pip install --only-binary=:all: numpy==2.2.6 psutil==7.0.0 jsonschema==4.25.1
           python -m pip install ".[studio,gate,measured]"
           python -I -B -m bioneuron_bench.extreme --help
+          python -I -B -m bioneuron_bench.release_scope show
+          python -I -B -m bioneuron_bench.release_scope verify docs/release-scope --checkout .
+          python -I -B -m bioneuron_bench.release_scope export "$RUNNER_TEMP/scope"
+          python -I -B -m bioneuron_bench.release_scope verify "$RUNNER_TEMP/scope" --checkout .
+          python -I -B audit/scope.py
           python -I -B -m bioneuron_bench.alignment "$RUNNER_TEMP/av.json"
           python -B -m unittest discover -s tests -v
           python -I -c "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey"

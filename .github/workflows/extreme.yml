@@ -1,0 +1,32 @@
+name: Extreme development evidence
+on:
+  push:
+    branches: [develop/extreme-v1]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Install and run trusted development fixtures
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.2.6 psutil==7.0.0 jsonschema==4.25.1
+          python -m pip install .
+          python -I -B -m bioneuron_bench.extreme --help
+          python -I -B -m bioneuron_bench.alignment "$RUNNER_TEMP/av.json"
+          python -B -m unittest discover -s tests -v
+          python -B -m audit.frontier_scale "$RUNNER_TEMP/scale.json"
+          python -B -m audit.knowledge docs/extreme-demo/kx1.json
+          python -B -m audit.extreme_archive

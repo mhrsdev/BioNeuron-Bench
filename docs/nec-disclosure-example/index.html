@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MD1 disclosure</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:3% auto;padding:1em;max-width:72em;font:16px/1.5 system-ui;color:#163c39}section{overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.5em;border:1px solid #c3d5d1}th{background:#e6f3ef}</style><body><h1>Memory disclosure · MD1</h1>
+<p>Unapproved. No official score or ranking.</p>
+<p>Comparison = within_panel_descriptive.</p>
+<p>Blockers include public development only, missing D2 commitment or review, missing D1 base, missing independent memory precommit or review, unknown hardware_id, unknown timing, unknown scalar_bytes, no independent custody, unmetered NEC energy, non-review scope.</p>
+<p>Regime = internal_exact. Auxiliary source = last_supervised_sign.</p>
+<p>Location = internal. Slots = 256. Bits per slot = 64.</p>
+<p>Access = indexed. Retention = across_five_stages. Gain = 0.25.</p>
+<p>Primary 2048 bytes, auxiliary 2048 bytes.</p>
+<p>Total model bytes = unknown.</p>
+<p>Fault = primary_only. Custody = local_retained.</p>
+<p>No energy or authenticated retention guarantee.</p>
+<p>Pre and post refer to stage 4. End refers to stage 5. Counts use 160 affected and 480 spared probes at each time. Rest time is part of managed time. S discards its computed update.</p>
+<section><table>
+<tr><th>Arm</th><th>Backup access</th><th>Affected pre / post / end</th><th>Spared pre / post / end</th><th>Ops</th><th>Rest ops</th><th>Managed ms</th><th>Rest ms</th></tr>
+<tr><td>A</td><td>write_only</td><td>0 / 0 / 0</td><td>480 / 480 / 480</td><td>202136</td><td>0</td><td>62.477</td><td>0.000</td></tr>
+<tr><td>B</td><td>restore</td><td>0 / 160 / 160</td><td>480 / 480 / 480</td><td>284506</td><td>81920</td><td>73.454</td><td>8.773</td></tr>
+<tr><td>C</td><td>write_only</td><td>0 / 0 / 0</td><td>480 / 480 / 480</td><td>202136</td><td>0</td><td>61.953</td><td>0.000</td></tr>
+<tr><td>D</td><td>restore</td><td>0 / 160 / 160</td><td>480 / 480 / 480</td><td>284506</td><td>81920</td><td>71.487</td><td>8.242</td></tr>
+<tr><td>S</td><td>discard</td><td>0 / 0 / 0</td><td>480 / 480 / 480</td><td>284056</td><td>81920</td><td>74.027</td><td>7.241</td></tr>
+<tr><td>Z</td><td>idle</td><td>81 / 81 / 81</td><td>235 / 235 / 235</td><td>36200</td><td>0</td><td>29.229</td><td>0.000</td></tr>
+<tr><td>R</td><td>idle</td><td>0 / 0 / 0</td><td>0 / 0 / 0</td><td>36200</td><td>0</td><td>31.129</td><td>0.000</td></tr>
+</table></section>
+<p>Affected post-rest differences over 20 paired worlds</p>
+<p>* B-S = 1.0000 [1.0000, 1.0000]</p>
+<p>* B-A = 1.0000 [1.0000, 1.0000]</p>
+<p>* D-C = 1.0000 [1.0000, 1.0000]</p>
+<p>* S-A = 0.0000 [0.0000, 0.0000]</p></body></html>

@@ -33,6 +33,9 @@ jobs:
         run: |
           lock=$(bioneuron-submit sample --commit "$GITHUB_SHA" --out submission)
           bioneuron-submit validate submission --expect "$lock"
+      - run: python -I -B audit/freeze.py
+      - run: python -I -B audit/kar_check.py docs/kar-example
+      - run: bioneuron-submit validate examples/submission --expect b9f7b9b723794cb785b4011bb5aa0aefe01e73db2eaae53f9d66ee412edd3cfa
   container-smoke:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04

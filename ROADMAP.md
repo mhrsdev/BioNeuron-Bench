@@ -1,11 +1,11 @@
 # Release gates
 
-| Gate | Evidence | Status |
+| Area | Current evidence | Decision |
 |---|---|---|
-| Phase 0 | Public scope, proposed rules, independent review plan and policy tests | Draft |
-| Development harness | Synthetic tasks, reference adapters, local reports and offline reproducibility | In progress |
-| Verification | Independent scoring tests, hostile-input fixtures, leakage review, failure ledger and matched resource checks | Pending |
-| Judge trial | Separately administered isolated infrastructure, private seed custody, containment checks and witnessed replay | Pending |
-| Ratification | Participant agreement on the exact frozen version plus independent audit sign-off | Pending |
+| Governance | [Owner-reported approval](ASSENT.md) of the unchanged rules | Specific to the file digest |
+| Development harness | Local installation, synthetic tasks, reference adapters and data-only submission validation | Alpha |
+| Verification | Independent arithmetic, paired replay, negative fixtures and [CI checks](REPRODUCIBILITY.md) | Partial |
+| Stable engineering | Direct mechanism evidence, cost audit, independent scientific reference sets and wider adapter coverage | Pending |
+| Official operation | Hidden seeds after freeze, isolation, restricted files, trial integrity, dispute procedures and separate judge | Pending |
 
-Do not accept official entries, publish a leaderboard, award a winner or call the protocol v1 before ratification. Development fixtures are public and cannot become final test items. Later revisions must retain an auditable decision record.
+No leaderboard, official entries or winner before independent approval of operational controls and formula review. Public test inputs cannot become final evaluation items. Scope and protocol changes require a new traceable decision.

@@ -1,0 +1,169 @@
+chart,model,x_unit,y_unit,x,y
+Recall vs learned facts,frozen,base facts,accuracy,100.0,0.48200000000000004
+Recall vs learned facts,frozen,base facts,accuracy,1000.0,0.49420000000000003
+Recall vs learned facts,frozen,base facts,accuracy,10000.0,0.50118
+Recall vs learned facts,frozen,base facts,accuracy,100000.0,0.5008
+Recall vs learned facts,frozen,base facts,accuracy,1000000.0,0.49997739999999996
+Recall vs learned facts,shuffled,base facts,accuracy,100.0,0.472
+Recall vs learned facts,shuffled,base facts,accuracy,1000.0,0.4934
+Recall vs learned facts,shuffled,base facts,accuracy,10000.0,0.49946
+Recall vs learned facts,shuffled,base facts,accuracy,100000.0,0.5007379999999999
+Recall vs learned facts,shuffled,base facts,accuracy,1000000.0,0.5000364
+Recall vs learned facts,one,base facts,accuracy,100.0,0.49000000000000005
+Recall vs learned facts,one,base facts,accuracy,1000.0,0.5006
+Recall vs learned facts,one,base facts,accuracy,10000.0,0.5039
+Recall vs learned facts,one,base facts,accuracy,100000.0,0.498372
+Recall vs learned facts,one,base facts,accuracy,1000000.0,0.5000078
+Recall vs learned facts,small,base facts,accuracy,100.0,0.984
+Recall vs learned facts,small,base facts,accuracy,1000.0,0.8263999999999999
+Recall vs learned facts,small,base facts,accuracy,10000.0,0.54916
+Recall vs learned facts,small,base facts,accuracy,100000.0,0.5031920000000001
+Recall vs learned facts,small,base facts,accuracy,1000000.0,0.5005658000000001
+Recall vs learned facts,large,base facts,accuracy,100.0,1.0
+Recall vs learned facts,large,base facts,accuracy,1000.0,0.9931999999999999
+Recall vs learned facts,large,base facts,accuracy,10000.0,0.9239599999999999
+Recall vs learned facts,large,base facts,accuracy,100000.0,0.652216
+Recall vs learned facts,large,base facts,accuracy,1000000.0,0.5165442
+Recall vs learned facts,external,base facts,accuracy,100.0,1.0
+Recall vs learned facts,external,base facts,accuracy,1000.0,1.0
+Recall vs learned facts,external,base facts,accuracy,10000.0,1.0
+Recall vs learned facts,external,base facts,accuracy,100000.0,1.0
+Recall vs learned facts,external,base facts,accuracy,1000000.0,1.0
+Retention vs time,frozen,cumulative learning s,accuracy,0.0001711200049612671,0.4
+Retention vs time,frozen,cumulative learning s,accuracy,0.0006898400140926241,0.4
+Retention vs time,frozen,cumulative learning s,accuracy,0.00589522001100704,0.4
+Retention vs time,frozen,cumulative learning s,accuracy,0.05669174000504427,0.4
+Retention vs time,frozen,cumulative learning s,accuracy,0.5753018400049769,0.4
+Retention vs time,shuffled,cumulative learning s,accuracy,0.00024078000569716096,0.5199999999999999
+Retention vs time,shuffled,cumulative learning s,accuracy,0.0010518800059799104,0.5199999999999999
+Retention vs time,shuffled,cumulative learning s,accuracy,0.00841506000724621,0.48
+Retention vs time,shuffled,cumulative learning s,accuracy,0.08290262002847157,0.5
+Retention vs time,shuffled,cumulative learning s,accuracy,0.8361559800338,0.32
+Retention vs time,one,cumulative learning s,accuracy,0.00022248000022955238,0.43999999999999995
+Retention vs time,one,cumulative learning s,accuracy,0.0011279999860562384,0.48
+Retention vs time,one,cumulative learning s,accuracy,0.008211399987339973,0.52
+Retention vs time,one,cumulative learning s,accuracy,0.08549335998250171,0.48
+Retention vs time,one,cumulative learning s,accuracy,0.8145249799941666,0.52
+Retention vs time,small,cumulative learning s,accuracy,0.0002781800052616745,0.9800000000000001
+Retention vs time,small,cumulative learning s,accuracy,0.0010466400068253278,0.7200000000000001
+Retention vs time,small,cumulative learning s,accuracy,0.008163439988857135,0.5
+Retention vs time,small,cumulative learning s,accuracy,0.0885817599890288,0.5
+Retention vs time,small,cumulative learning s,accuracy,0.8423461399797816,0.52
+Retention vs time,large,cumulative learning s,accuracy,0.00019341999432072045,1.0
+Retention vs time,large,cumulative learning s,accuracy,0.0009740200010128319,1.0
+Retention vs time,large,cumulative learning s,accuracy,0.00817764000967145,0.86
+Retention vs time,large,cumulative learning s,accuracy,0.08419463999453,0.56
+Retention vs time,large,cumulative learning s,accuracy,0.8266001999843866,0.5599999999999999
+Retention vs time,external,cumulative learning s,accuracy,0.0001535800052806735,1.0
+Retention vs time,external,cumulative learning s,accuracy,0.0005525800108443946,1.0
+Retention vs time,external,cumulative learning s,accuracy,0.004170060018077492,1.0
+Retention vs time,external,cumulative learning s,accuracy,0.04877918000565842,1.0
+Retention vs time,external,cumulative learning s,accuracy,0.5714549799915403,1.0
+Forgetting vs new knowledge,frozen,facts since anchor,pp,70.0,0.0
+Forgetting vs new knowledge,frozen,facts since anchor,pp,970.0,0.0
+Forgetting vs new knowledge,frozen,facts since anchor,pp,9970.0,0.0
+Forgetting vs new knowledge,frozen,facts since anchor,pp,99970.0,0.0
+Forgetting vs new knowledge,frozen,facts since anchor,pp,999970.0,0.0
+Forgetting vs new knowledge,shuffled,facts since anchor,pp,70.0,0.0
+Forgetting vs new knowledge,shuffled,facts since anchor,pp,970.0,0.0
+Forgetting vs new knowledge,shuffled,facts since anchor,pp,9970.0,3.999999999999999
+Forgetting vs new knowledge,shuffled,facts since anchor,pp,99970.0,2.0000000000000004
+Forgetting vs new knowledge,shuffled,facts since anchor,pp,999970.0,20.0
+Forgetting vs new knowledge,one,facts since anchor,pp,70.0,12.0
+Forgetting vs new knowledge,one,facts since anchor,pp,970.0,7.999999999999998
+Forgetting vs new knowledge,one,facts since anchor,pp,9970.0,3.999999999999999
+Forgetting vs new knowledge,one,facts since anchor,pp,99970.0,8.0
+Forgetting vs new knowledge,one,facts since anchor,pp,999970.0,3.999999999999999
+Forgetting vs new knowledge,small,facts since anchor,pp,70.0,1.9999999999999996
+Forgetting vs new knowledge,small,facts since anchor,pp,970.0,28.0
+Forgetting vs new knowledge,small,facts since anchor,pp,9970.0,50.0
+Forgetting vs new knowledge,small,facts since anchor,pp,99970.0,50.0
+Forgetting vs new knowledge,small,facts since anchor,pp,999970.0,48.0
+Forgetting vs new knowledge,large,facts since anchor,pp,70.0,0.0
+Forgetting vs new knowledge,large,facts since anchor,pp,970.0,0.0
+Forgetting vs new knowledge,large,facts since anchor,pp,9970.0,14.0
+Forgetting vs new knowledge,large,facts since anchor,pp,99970.0,44.0
+Forgetting vs new knowledge,large,facts since anchor,pp,999970.0,44.0
+Forgetting vs new knowledge,external,facts since anchor,pp,70.0,0.0
+Forgetting vs new knowledge,external,facts since anchor,pp,970.0,0.0
+Forgetting vs new knowledge,external,facts since anchor,pp,9970.0,0.0
+Forgetting vs new knowledge,external,facts since anchor,pp,99970.0,0.0
+Forgetting vs new knowledge,external,facts since anchor,pp,999970.0,0.0
+Learning speed vs size,frozen,base facts,presentations/s,100.0,702564.7679225986
+Learning speed vs size,frozen,base facts,presentations/s,1000.0,1774082.5623675522
+Learning speed vs size,frozen,base facts,presentations/s,10000.0,1753219.4548791205
+Learning speed vs size,frozen,base facts,presentations/s,100000.0,1776439.9713649969
+Learning speed vs size,frozen,base facts,presentations/s,1000000.0,1736216.5933116127
+Learning speed vs size,shuffled,base facts,presentations/s,100.0,500815.0006590279
+Learning speed vs size,shuffled,base facts,presentations/s,1000.0,1135954.7231859593
+Learning speed vs size,shuffled,base facts,presentations/s,10000.0,1225677.714225399
+Learning speed vs size,shuffled,base facts,presentations/s,100000.0,1208914.5806564714
+Learning speed vs size,shuffled,base facts,presentations/s,1000000.0,1195214.2642850173
+Learning speed vs size,one,base facts,presentations/s,100.0,554230.8843727566
+Learning speed vs size,one,base facts,presentations/s,1000.0,1051225.82756373
+Learning speed vs size,one,base facts,presentations/s,10000.0,1274615.0761115055
+Learning speed vs size,one,base facts,presentations/s,100000.0,1175819.130029877
+Learning speed vs size,one,base facts,presentations/s,1000000.0,1236009.8274375736
+Learning speed vs size,small,base facts,presentations/s,100.0,468194.2427325463
+Learning speed vs size,small,base facts,presentations/s,1000.0,1200804.1541837812
+Learning speed vs size,small,base facts,presentations/s,10000.0,1267873.7100421311
+Learning speed vs size,small,base facts,presentations/s,100000.0,1121963.994978621
+Learning speed vs size,small,base facts,presentations/s,1000000.0,1194173.715036812
+Learning speed vs size,large,base facts,presentations/s,100.0,621036.1219978355
+Learning speed vs size,large,base facts,presentations/s,1000.0,1183005.656345051
+Learning speed vs size,large,base facts,presentations/s,10000.0,1252905.7803215825
+Learning speed vs size,large,base facts,presentations/s,100000.0,1189340.0785858887
+Learning speed vs size,large,base facts,presentations/s,1000000.0,1216264.110073884
+Learning speed vs size,external,base facts,presentations/s,100.0,785384.6211070562
+Learning speed vs size,external,base facts,presentations/s,1000.0,2314479.48930165
+Learning speed vs size,external,base facts,presentations/s,10000.0,2500118.671503777
+Learning speed vs size,external,base facts,presentations/s,100000.0,2027860.758875911
+Learning speed vs size,external,base facts,presentations/s,1000000.0,1722578.9228623372
+Memory vs capacity,frozen,state bytes,estimated facts,1.0,1.200000000000001
+Memory vs capacity,frozen,state bytes,estimated facts,1.0,3.200000000000003
+Memory vs capacity,frozen,state bytes,estimated facts,1.0,68.79999999999998
+Memory vs capacity,frozen,state bytes,estimated facts,1.0,348.00000000000165
+Memory vs capacity,frozen,state bytes,estimated facts,1.0,494.4000000000059
+Memory vs capacity,shuffled,state bytes,estimated facts,32768.0,4.8
+Memory vs capacity,shuffled,state bytes,estimated facts,32768.0,6.800000000000006
+Memory vs capacity,shuffled,state bytes,estimated facts,32768.0,13.199999999999878
+Memory vs capacity,shuffled,state bytes,estimated facts,32768.0,184.00000000000196
+Memory vs capacity,shuffled,state bytes,estimated facts,32768.0,536.3999999999703
+Memory vs capacity,one,state bytes,estimated facts,1.0,0.0
+Memory vs capacity,one,state bytes,estimated facts,1.0,10.40000000000001
+Memory vs capacity,one,state bytes,estimated facts,1.0,92.8
+Memory vs capacity,one,state bytes,estimated facts,1.0,108.79999999999777
+Memory vs capacity,one,state bytes,estimated facts,1.0,622.7999999999678
+Memory vs capacity,small,state bytes,estimated facts,1024.0,94.0
+Memory vs capacity,small,state bytes,estimated facts,1024.0,648.4
+Memory vs capacity,small,state bytes,estimated facts,1024.0,979.9999999999997
+Memory vs capacity,small,state bytes,estimated facts,1024.0,597.1999999999999
+Memory vs capacity,small,state bytes,estimated facts,1024.0,1112.7999999999804
+Memory vs capacity,large,state bytes,estimated facts,32768.0,100.0
+Memory vs capacity,large,state bytes,estimated facts,32768.0,986.0
+Memory vs capacity,large,state bytes,estimated facts,32768.0,8476.0
+Memory vs capacity,large,state bytes,estimated facts,32768.0,30433.2
+Memory vs capacity,large,state bytes,estimated facts,32768.0,33085.599999999984
+Memory vs capacity,external,state bytes,estimated facts,550.0,100.0
+Memory vs capacity,external,state bytes,estimated facts,5100.0,1000.0
+Memory vs capacity,external,state bytes,estimated facts,50150.0,10000.0
+Memory vs capacity,external,state bytes,estimated facts,500200.0,100000.0
+Memory vs capacity,external,state bytes,estimated facts,5000250.0,1000000.0
+Reasoning vs depth,frozen,operands,accuracy,2,0.51828125
+Reasoning vs depth,frozen,operands,accuracy,3,0.495
+Reasoning vs depth,frozen,operands,accuracy,4,0.49671875
+Reasoning vs depth,shuffled,operands,accuracy,2,0.50953125
+Reasoning vs depth,shuffled,operands,accuracy,3,0.4909375
+Reasoning vs depth,shuffled,operands,accuracy,4,0.495
+Reasoning vs depth,one,operands,accuracy,2,0.5109375
+Reasoning vs depth,one,operands,accuracy,3,0.5040625
+Reasoning vs depth,one,operands,accuracy,4,0.49890625
+Reasoning vs depth,small,operands,accuracy,2,0.6478125
+Reasoning vs depth,small,operands,accuracy,3,0.63828125
+Reasoning vs depth,small,operands,accuracy,4,0.61828125
+Reasoning vs depth,large,operands,accuracy,2,0.7875
+Reasoning vs depth,large,operands,accuracy,3,0.78265625
+Reasoning vs depth,large,operands,accuracy,4,0.75671875
+Reasoning vs depth,external,operands,accuracy,2,1.0
+Reasoning vs depth,external,operands,accuracy,3,1.0
+Reasoning vs depth,external,operands,accuracy,4,1.0

@@ -9,6 +9,6 @@ python docker/profile.py "$IMAGE"
 python docker/profile.py "$IMAGE" --execute-reviewed
 ```
 
-The default command prints the profile only. The smoke entry point runs public tests with no host mounts, no network and a read-only root. Consult [Docker runtime options](https://docs.docker.com/engine/containers/run/) before deployment.
+The default command prints the profile only. The smoke entry point runs a fixed built-in replay with no host mounts, no network and a read-only root. Consult [Docker runtime options](https://docs.docker.com/engine/containers/run/) before deployment.
 
-**Not an untrusted submission runner.** The profile does not attest the image, bound logs, eliminate side channels, isolate the host kernel or guarantee container cleanup on a client timeout. A 90-second client timeout may leave a container alive. Use a disposable host with an independent lifecycle watchdog. Validate support for memory and process limits and confirm isolation on that host. The local review only tested argument construction. No sandbox certification is claimed.
+The [Linux CI smoke job](https://github.com/mhrsdev/BioNeuron-Bench/actions/runs/51380802893) used a reviewed pinned base and passed runtime checks on a disposable GitHub-hosted runner. It checks non-root execution, read-only root, no visible external interface, no effective capabilities, no new privileges and no standard Docker socket. The container shares its host kernel. It is unsuitable for untrusted submissions. A client timeout is not proof of process cleanup. Never attach credentials or host data. Independent isolation and cleanup supervision remain mandatory for actual judging.

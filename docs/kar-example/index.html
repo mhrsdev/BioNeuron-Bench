@@ -1,0 +1,266 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<title>KAR development report</title><style>body{font:16px system-ui;color:#223942;max-width:62rem;margin:3rem auto}
+td,th{padding:.5rem 1rem;border-bottom:1px solid #ddd}svg{width:95%;max-width:55rem}text{font-size:13px}</style>
+<h1>Knowledge acquisition and retention</h1><p>Development signals · No official score.
+Uniform chance is 50%. The circuit knows the grammar. External memory is a separate control.
+Per-cell clipping inflates chance results. Curves average five worlds. Overlapping points may hide each other.</p>
+<p><a href="runs.jsonl">Detailed measurements</a> · <a href="summary.json">Seed summaries</a>
+ · <a href="series.csv">Chart data</a></p>
+<p>All stages</p>
+<table><tr><th>Control</th><th>Draft index</th><th>SD</th><th>95% interval</th></tr>
+<tr><th>frozen</th><td>37.6</td><td>23.3</td><td>20.0–55.9</td></tr>
+<tr><th>shuffled</th><td>45.0</td><td>26.8</td><td>26.0–67.4</td></tr>
+<tr><th>one</th><td>41.6</td><td>18.7</td><td>25.2–54.9</td></tr>
+<tr><th>small</th><td>392.2</td><td>9.5</td><td>385.0–399.5</td></tr>
+<tr><th>large</th><td>648.3</td><td>3.4</td><td>645.6–651.1</td></tr>
+<tr><th>external</th><td>997.9</td><td>0.0</td><td>997.9–997.9</td></tr>
+</table>
+<h2>Recall vs learned facts</h2>
+<p><span style="color:#424242">frozen</span> · <span style="color:#765186">shuffled</span> · <span style="color:#027263">one</span> · <span style="color:#b04f00">small</span> · <span style="color:#044b9e">large</span> · <span style="color:#a5144e">external</span></p><svg viewBox="0 0 790 268" role="img" aria-label="Recall vs learned facts">
+<path d="M96 20V213H701" stroke="#506672" fill="none"/>
+<text x="4" y="15">accuracy</text><text x="8" y="34">1</text>
+<text x="8" y="212">0</text><text x="96" y="236">100</text>
+<text x="675" y="236">1e+06</text><text x="280" y="254">base facts (log scale)</text>
+<polyline points="96.0,121.42 247.25,119.1 398.5,117.78 549.75,117.85 701.0,118.0" fill="none" stroke="#424242" stroke-width="2"/>
+<circle cx="96.0" cy="121.42" r="3" fill="#424242"><title>frozen · 100, 0.482</title></circle>
+<circle cx="247.25" cy="119.1" r="3" fill="#424242"><title>frozen · 1000, 0.4942</title></circle>
+<circle cx="398.5" cy="117.78" r="3" fill="#424242"><title>frozen · 10000, 0.50118</title></circle>
+<circle cx="549.75" cy="117.85" r="3" fill="#424242"><title>frozen · 100000, 0.5008</title></circle>
+<circle cx="701.0" cy="118.0" r="3" fill="#424242"><title>frozen · 1e+06, 0.499977</title></circle>
+<polyline points="96.0,123.32 247.25,119.25 398.5,118.1 549.75,117.86 701.0,117.99" fill="none" stroke="#765186" stroke-width="2"/>
+<circle cx="96.0" cy="123.32" r="3" fill="#765186"><title>shuffled · 100, 0.472</title></circle>
+<circle cx="247.25" cy="119.25" r="3" fill="#765186"><title>shuffled · 1000, 0.4934</title></circle>
+<circle cx="398.5" cy="118.1" r="3" fill="#765186"><title>shuffled · 10000, 0.49946</title></circle>
+<circle cx="549.75" cy="117.86" r="3" fill="#765186"><title>shuffled · 100000, 0.500738</title></circle>
+<circle cx="701.0" cy="117.99" r="3" fill="#765186"><title>shuffled · 1e+06, 0.500036</title></circle>
+<polyline points="96.0,119.9 247.25,117.89 398.5,117.26 549.75,118.31 701.0,118.0" fill="none" stroke="#027263" stroke-width="2"/>
+<circle cx="96.0" cy="119.9" r="3" fill="#027263"><title>one · 100, 0.49</title></circle>
+<circle cx="247.25" cy="117.89" r="3" fill="#027263"><title>one · 1000, 0.5006</title></circle>
+<circle cx="398.5" cy="117.26" r="3" fill="#027263"><title>one · 10000, 0.5039</title></circle>
+<circle cx="549.75" cy="118.31" r="3" fill="#027263"><title>one · 100000, 0.498372</title></circle>
+<circle cx="701.0" cy="118.0" r="3" fill="#027263"><title>one · 1e+06, 0.500008</title></circle>
+<polyline points="96.0,26.04 247.25,55.98 398.5,108.66 549.75,117.39 701.0,117.89" fill="none" stroke="#b04f00" stroke-width="2"/>
+<circle cx="96.0" cy="26.04" r="3" fill="#b04f00"><title>small · 100, 0.984</title></circle>
+<circle cx="247.25" cy="55.98" r="3" fill="#b04f00"><title>small · 1000, 0.8264</title></circle>
+<circle cx="398.5" cy="108.66" r="3" fill="#b04f00"><title>small · 10000, 0.54916</title></circle>
+<circle cx="549.75" cy="117.39" r="3" fill="#b04f00"><title>small · 100000, 0.503192</title></circle>
+<circle cx="701.0" cy="117.89" r="3" fill="#b04f00"><title>small · 1e+06, 0.500566</title></circle>
+<polyline points="96.0,23.0 247.25,24.29 398.5,37.45 549.75,89.08 701.0,114.86" fill="none" stroke="#044b9e" stroke-width="2"/>
+<circle cx="96.0" cy="23.0" r="3" fill="#044b9e"><title>large · 100, 1</title></circle>
+<circle cx="247.25" cy="24.29" r="3" fill="#044b9e"><title>large · 1000, 0.9932</title></circle>
+<circle cx="398.5" cy="37.45" r="3" fill="#044b9e"><title>large · 10000, 0.92396</title></circle>
+<circle cx="549.75" cy="89.08" r="3" fill="#044b9e"><title>large · 100000, 0.652216</title></circle>
+<circle cx="701.0" cy="114.86" r="3" fill="#044b9e"><title>large · 1e+06, 0.516544</title></circle>
+<polyline points="96.0,23.0 247.25,23.0 398.5,23.0 549.75,23.0 701.0,23.0" fill="none" stroke="#a5144e" stroke-width="2"/>
+<circle cx="96.0" cy="23.0" r="3" fill="#a5144e"><title>external · 100, 1</title></circle>
+<circle cx="247.25" cy="23.0" r="3" fill="#a5144e"><title>external · 1000, 1</title></circle>
+<circle cx="398.5" cy="23.0" r="3" fill="#a5144e"><title>external · 10000, 1</title></circle>
+<circle cx="549.75" cy="23.0" r="3" fill="#a5144e"><title>external · 100000, 1</title></circle>
+<circle cx="701.0" cy="23.0" r="3" fill="#a5144e"><title>external · 1e+06, 1</title></circle>
+</svg>
+<h2>Retention vs time</h2>
+<p><span style="color:#424242">frozen</span> · <span style="color:#765186">shuffled</span> · <span style="color:#027263">one</span> · <span style="color:#b04f00">small</span> · <span style="color:#044b9e">large</span> · <span style="color:#a5144e">external</span></p><svg viewBox="0 0 790 268" role="img" aria-label="Retention vs time">
+<path d="M96 20V213H701" stroke="#506672" fill="none"/>
+<text x="4" y="15">accuracy</text><text x="8" y="34">1</text>
+<text x="8" y="212">0</text><text x="96" y="236">0.000154</text>
+<text x="675" y="236">0.842</text><text x="280" y="254">cumulative learning s (log scale)</text>
+<polyline points="103.6,137.0 201.56,137.0 352.32,137.0 511.37,137.0 674.21,137.0" fill="none" stroke="#424242" stroke-width="2"/>
+<circle cx="103.6" cy="137.0" r="3" fill="#424242"><title>frozen · 0.00017112, 0.4</title></circle>
+<circle cx="201.56" cy="137.0" r="3" fill="#424242"><title>frozen · 0.00068984, 0.4</title></circle>
+<circle cx="352.32" cy="137.0" r="3" fill="#424242"><title>frozen · 0.00589522, 0.4</title></circle>
+<circle cx="511.37" cy="137.0" r="3" fill="#424242"><title>frozen · 0.0566917, 0.4</title></circle>
+<circle cx="674.21" cy="137.0" r="3" fill="#424242"><title>frozen · 0.575302, 0.4</title></circle>
+<polyline points="127.6,114.2 231.21,114.2 377.33,121.8 538.08,118.0 700.48,152.2" fill="none" stroke="#765186" stroke-width="2"/>
+<circle cx="127.6" cy="114.2" r="3" fill="#765186"><title>shuffled · 0.00024078, 0.52</title></circle>
+<circle cx="231.21" cy="114.2" r="3" fill="#765186"><title>shuffled · 0.00105188, 0.52</title></circle>
+<circle cx="377.33" cy="121.8" r="3" fill="#765186"><title>shuffled · 0.00841506, 0.48</title></circle>
+<circle cx="538.08" cy="118.0" r="3" fill="#765186"><title>shuffled · 0.0829026, 0.5</title></circle>
+<circle cx="700.48" cy="152.2" r="3" fill="#765186"><title>shuffled · 0.836156, 0.32</title></circle>
+<polyline points="122.04,129.4 236.12,121.8 375.61,114.2 540.24,121.8 698.64,114.2" fill="none" stroke="#027263" stroke-width="2"/>
+<circle cx="122.04" cy="129.4" r="3" fill="#027263"><title>one · 0.00022248, 0.44</title></circle>
+<circle cx="236.12" cy="121.8" r="3" fill="#027263"><title>one · 0.001128, 0.48</title></circle>
+<circle cx="375.61" cy="114.2" r="3" fill="#027263"><title>one · 0.0082114, 0.52</title></circle>
+<circle cx="540.24" cy="121.8" r="3" fill="#027263"><title>one · 0.0854934, 0.48</title></circle>
+<circle cx="698.64" cy="114.2" r="3" fill="#027263"><title>one · 0.814525, 0.52</title></circle>
+<polyline points="137.74,26.8 230.86,76.2 375.19,118.0 542.73,118.0 701.0,114.2" fill="none" stroke="#b04f00" stroke-width="2"/>
+<circle cx="137.74" cy="26.8" r="3" fill="#b04f00"><title>small · 0.00027818, 0.98</title></circle>
+<circle cx="230.86" cy="76.2" r="3" fill="#b04f00"><title>small · 0.00104664, 0.72</title></circle>
+<circle cx="375.19" cy="118.0" r="3" fill="#b04f00"><title>small · 0.00816344, 0.5</title></circle>
+<circle cx="542.73" cy="118.0" r="3" fill="#b04f00"><title>small · 0.0885818, 0.5</title></circle>
+<circle cx="701.0" cy="114.2" r="3" fill="#b04f00"><title>small · 0.842346, 0.52</title></circle>
+<polyline points="112.21,23.0 225.8,23.0 375.32,49.6 539.17,106.6 699.67,106.6" fill="none" stroke="#044b9e" stroke-width="2"/>
+<circle cx="112.21" cy="23.0" r="3" fill="#044b9e"><title>large · 0.00019342, 1</title></circle>
+<circle cx="225.8" cy="23.0" r="3" fill="#044b9e"><title>large · 0.00097402, 1</title></circle>
+<circle cx="375.32" cy="49.6" r="3" fill="#044b9e"><title>large · 0.00817764, 0.86</title></circle>
+<circle cx="539.17" cy="106.6" r="3" fill="#044b9e"><title>large · 0.0841946, 0.56</title></circle>
+<circle cx="699.67" cy="106.6" r="3" fill="#044b9e"><title>large · 0.8266, 0.56</title></circle>
+<polyline points="96.0,23.0 185.97,23.0 327.99,23.0 500.81,23.0 673.74,23.0" fill="none" stroke="#a5144e" stroke-width="2"/>
+<circle cx="96.0" cy="23.0" r="3" fill="#a5144e"><title>external · 0.00015358, 1</title></circle>
+<circle cx="185.97" cy="23.0" r="3" fill="#a5144e"><title>external · 0.00055258, 1</title></circle>
+<circle cx="327.99" cy="23.0" r="3" fill="#a5144e"><title>external · 0.00417006, 1</title></circle>
+<circle cx="500.81" cy="23.0" r="3" fill="#a5144e"><title>external · 0.0487792, 1</title></circle>
+<circle cx="673.74" cy="23.0" r="3" fill="#a5144e"><title>external · 0.571455, 1</title></circle>
+</svg>
+<h2>Forgetting vs new knowledge</h2>
+<p><span style="color:#424242">frozen</span> · <span style="color:#765186">shuffled</span> · <span style="color:#027263">one</span> · <span style="color:#b04f00">small</span> · <span style="color:#044b9e">large</span> · <span style="color:#a5144e">external</span></p><svg viewBox="0 0 790 268" role="img" aria-label="Forgetting vs new knowledge">
+<path d="M96 20V213H701" stroke="#506672" fill="none"/>
+<text x="4" y="15">pp</text><text x="8" y="34">50</text>
+<text x="8" y="212">0</text><text x="96" y="236">70</text>
+<text x="675" y="236">1e+06</text><text x="280" y="254">facts since anchor (log scale)</text>
+<polyline points="96.0,213.0 262.24,213.0 409.59,213.0 555.37,213.0 701.0,213.0" fill="none" stroke="#424242" stroke-width="2"/>
+<circle cx="96.0" cy="213.0" r="3" fill="#424242"><title>frozen · 70, 0</title></circle>
+<circle cx="262.24" cy="213.0" r="3" fill="#424242"><title>frozen · 970, 0</title></circle>
+<circle cx="409.59" cy="213.0" r="3" fill="#424242"><title>frozen · 9970, 0</title></circle>
+<circle cx="555.37" cy="213.0" r="3" fill="#424242"><title>frozen · 99970, 0</title></circle>
+<circle cx="701.0" cy="213.0" r="3" fill="#424242"><title>frozen · 999970, 0</title></circle>
+<polyline points="96.0,213.0 262.24,213.0 409.59,197.8 555.37,205.4 701.0,137.0" fill="none" stroke="#765186" stroke-width="2"/>
+<circle cx="96.0" cy="213.0" r="3" fill="#765186"><title>shuffled · 70, 0</title></circle>
+<circle cx="262.24" cy="213.0" r="3" fill="#765186"><title>shuffled · 970, 0</title></circle>
+<circle cx="409.59" cy="197.8" r="3" fill="#765186"><title>shuffled · 9970, 4</title></circle>
+<circle cx="555.37" cy="205.4" r="3" fill="#765186"><title>shuffled · 99970, 2</title></circle>
+<circle cx="701.0" cy="137.0" r="3" fill="#765186"><title>shuffled · 999970, 20</title></circle>
+<polyline points="96.0,167.4 262.24,182.6 409.59,197.8 555.37,182.6 701.0,197.8" fill="none" stroke="#027263" stroke-width="2"/>
+<circle cx="96.0" cy="167.4" r="3" fill="#027263"><title>one · 70, 12</title></circle>
+<circle cx="262.24" cy="182.6" r="3" fill="#027263"><title>one · 970, 8</title></circle>
+<circle cx="409.59" cy="197.8" r="3" fill="#027263"><title>one · 9970, 4</title></circle>
+<circle cx="555.37" cy="182.6" r="3" fill="#027263"><title>one · 99970, 8</title></circle>
+<circle cx="701.0" cy="197.8" r="3" fill="#027263"><title>one · 999970, 4</title></circle>
+<polyline points="96.0,205.4 262.24,106.6 409.59,23.0 555.37,23.0 701.0,30.6" fill="none" stroke="#b04f00" stroke-width="2"/>
+<circle cx="96.0" cy="205.4" r="3" fill="#b04f00"><title>small · 70, 2</title></circle>
+<circle cx="262.24" cy="106.6" r="3" fill="#b04f00"><title>small · 970, 28</title></circle>
+<circle cx="409.59" cy="23.0" r="3" fill="#b04f00"><title>small · 9970, 50</title></circle>
+<circle cx="555.37" cy="23.0" r="3" fill="#b04f00"><title>small · 99970, 50</title></circle>
+<circle cx="701.0" cy="30.6" r="3" fill="#b04f00"><title>small · 999970, 48</title></circle>
+<polyline points="96.0,213.0 262.24,213.0 409.59,159.8 555.37,45.8 701.0,45.8" fill="none" stroke="#044b9e" stroke-width="2"/>
+<circle cx="96.0" cy="213.0" r="3" fill="#044b9e"><title>large · 70, 0</title></circle>
+<circle cx="262.24" cy="213.0" r="3" fill="#044b9e"><title>large · 970, 0</title></circle>
+<circle cx="409.59" cy="159.8" r="3" fill="#044b9e"><title>large · 9970, 14</title></circle>
+<circle cx="555.37" cy="45.8" r="3" fill="#044b9e"><title>large · 99970, 44</title></circle>
+<circle cx="701.0" cy="45.8" r="3" fill="#044b9e"><title>large · 999970, 44</title></circle>
+<polyline points="96.0,213.0 262.24,213.0 409.59,213.0 555.37,213.0 701.0,213.0" fill="none" stroke="#a5144e" stroke-width="2"/>
+<circle cx="96.0" cy="213.0" r="3" fill="#a5144e"><title>external · 70, 0</title></circle>
+<circle cx="262.24" cy="213.0" r="3" fill="#a5144e"><title>external · 970, 0</title></circle>
+<circle cx="409.59" cy="213.0" r="3" fill="#a5144e"><title>external · 9970, 0</title></circle>
+<circle cx="555.37" cy="213.0" r="3" fill="#a5144e"><title>external · 99970, 0</title></circle>
+<circle cx="701.0" cy="213.0" r="3" fill="#a5144e"><title>external · 999970, 0</title></circle>
+</svg>
+<h2>Learning speed vs size</h2>
+<p><span style="color:#424242">frozen</span> · <span style="color:#765186">shuffled</span> · <span style="color:#027263">one</span> · <span style="color:#b04f00">small</span> · <span style="color:#044b9e">large</span> · <span style="color:#a5144e">external</span></p><svg viewBox="0 0 790 268" role="img" aria-label="Learning speed vs size">
+<path d="M96 20V213H701" stroke="#506672" fill="none"/>
+<text x="4" y="15">presentations/s</text><text x="8" y="34">2.5e+06</text>
+<text x="8" y="212">0</text><text x="96" y="236">100</text>
+<text x="675" y="236">1e+06</text><text x="280" y="254">base facts (log scale)</text>
+<polyline points="96.0,159.61 247.25,78.18 398.5,79.76 549.75,78.0 701.0,81.05" fill="none" stroke="#424242" stroke-width="2"/>
+<circle cx="96.0" cy="159.61" r="3" fill="#424242"><title>frozen · 100, 702565</title></circle>
+<circle cx="247.25" cy="78.18" r="3" fill="#424242"><title>frozen · 1000, 1.77408e+06</title></circle>
+<circle cx="398.5" cy="79.76" r="3" fill="#424242"><title>frozen · 10000, 1.75322e+06</title></circle>
+<circle cx="549.75" cy="78.0" r="3" fill="#424242"><title>frozen · 100000, 1.77644e+06</title></circle>
+<circle cx="701.0" cy="81.05" r="3" fill="#424242"><title>frozen · 1e+06, 1.73622e+06</title></circle>
+<polyline points="96.0,174.94 247.25,126.67 398.5,119.85 549.75,121.13 701.0,122.17" fill="none" stroke="#765186" stroke-width="2"/>
+<circle cx="96.0" cy="174.94" r="3" fill="#765186"><title>shuffled · 100, 500815</title></circle>
+<circle cx="247.25" cy="126.67" r="3" fill="#765186"><title>shuffled · 1000, 1.13595e+06</title></circle>
+<circle cx="398.5" cy="119.85" r="3" fill="#765186"><title>shuffled · 10000, 1.22568e+06</title></circle>
+<circle cx="549.75" cy="121.13" r="3" fill="#765186"><title>shuffled · 100000, 1.20891e+06</title></circle>
+<circle cx="701.0" cy="122.17" r="3" fill="#765186"><title>shuffled · 1e+06, 1.19521e+06</title></circle>
+<polyline points="96.0,170.88 247.25,133.11 398.5,116.13 549.75,123.64 701.0,119.07" fill="none" stroke="#027263" stroke-width="2"/>
+<circle cx="96.0" cy="170.88" r="3" fill="#027263"><title>one · 100, 554231</title></circle>
+<circle cx="247.25" cy="133.11" r="3" fill="#027263"><title>one · 1000, 1.05123e+06</title></circle>
+<circle cx="398.5" cy="116.13" r="3" fill="#027263"><title>one · 10000, 1.27462e+06</title></circle>
+<circle cx="549.75" cy="123.64" r="3" fill="#027263"><title>one · 100000, 1.17582e+06</title></circle>
+<circle cx="701.0" cy="119.07" r="3" fill="#027263"><title>one · 1e+06, 1.23601e+06</title></circle>
+<polyline points="96.0,177.42 247.25,121.74 398.5,116.65 549.75,127.73 701.0,122.25" fill="none" stroke="#b04f00" stroke-width="2"/>
+<circle cx="96.0" cy="177.42" r="3" fill="#b04f00"><title>small · 100, 468194</title></circle>
+<circle cx="247.25" cy="121.74" r="3" fill="#b04f00"><title>small · 1000, 1.2008e+06</title></circle>
+<circle cx="398.5" cy="116.65" r="3" fill="#b04f00"><title>small · 10000, 1.26787e+06</title></circle>
+<circle cx="549.75" cy="127.73" r="3" fill="#b04f00"><title>small · 100000, 1.12196e+06</title></circle>
+<circle cx="701.0" cy="122.25" r="3" fill="#b04f00"><title>small · 1e+06, 1.19417e+06</title></circle>
+<polyline points="96.0,165.8 247.25,123.1 398.5,117.78 549.75,122.61 701.0,120.57" fill="none" stroke="#044b9e" stroke-width="2"/>
+<circle cx="96.0" cy="165.8" r="3" fill="#044b9e"><title>large · 100, 621036</title></circle>
+<circle cx="247.25" cy="123.1" r="3" fill="#044b9e"><title>large · 1000, 1.18301e+06</title></circle>
+<circle cx="398.5" cy="117.78" r="3" fill="#044b9e"><title>large · 10000, 1.25291e+06</title></circle>
+<circle cx="549.75" cy="122.61" r="3" fill="#044b9e"><title>large · 100000, 1.18934e+06</title></circle>
+<circle cx="701.0" cy="120.57" r="3" fill="#044b9e"><title>large · 1e+06, 1.21626e+06</title></circle>
+<polyline points="96.0,153.31 247.25,37.11 398.5,23.0 549.75,58.89 701.0,82.09" fill="none" stroke="#a5144e" stroke-width="2"/>
+<circle cx="96.0" cy="153.31" r="3" fill="#a5144e"><title>external · 100, 785385</title></circle>
+<circle cx="247.25" cy="37.11" r="3" fill="#a5144e"><title>external · 1000, 2.31448e+06</title></circle>
+<circle cx="398.5" cy="23.0" r="3" fill="#a5144e"><title>external · 10000, 2.50012e+06</title></circle>
+<circle cx="549.75" cy="58.89" r="3" fill="#a5144e"><title>external · 100000, 2.02786e+06</title></circle>
+<circle cx="701.0" cy="82.09" r="3" fill="#a5144e"><title>external · 1e+06, 1.72258e+06</title></circle>
+</svg>
+<h2>Memory vs capacity</h2>
+<p><span style="color:#424242">frozen</span> · <span style="color:#765186">shuffled</span> · <span style="color:#027263">one</span> · <span style="color:#b04f00">small</span> · <span style="color:#044b9e">large</span> · <span style="color:#a5144e">external</span></p><svg viewBox="0 0 790 268" role="img" aria-label="Memory vs capacity">
+<path d="M96 20V213H701" stroke="#506672" fill="none"/>
+<text x="4" y="15">estimated facts</text><text x="8" y="34">1e+06</text>
+<text x="8" y="212">0</text><text x="96" y="236">1</text>
+<text x="675" y="236">5e+06</text><text x="280" y="254">state bytes (log scale)</text>
+<polyline points="96.0,213.0 96.0,213.0 96.0,212.99 96.0,212.93 96.0,212.91" fill="none" stroke="#424242" stroke-width="2"/>
+<circle cx="96.0" cy="213.0" r="3" fill="#424242"><title>frozen · 1, 1.2</title></circle>
+<circle cx="96.0" cy="213.0" r="3" fill="#424242"><title>frozen · 1, 3.2</title></circle>
+<circle cx="96.0" cy="212.99" r="3" fill="#424242"><title>frozen · 1, 68.8</title></circle>
+<circle cx="96.0" cy="212.93" r="3" fill="#424242"><title>frozen · 1, 348</title></circle>
+<circle cx="96.0" cy="212.91" r="3" fill="#424242"><title>frozen · 1, 494.4</title></circle>
+<polyline points="503.8,213.0 503.8,213.0 503.8,213.0 503.8,212.97 503.8,212.9" fill="none" stroke="#765186" stroke-width="2"/>
+<circle cx="503.8" cy="213.0" r="3" fill="#765186"><title>shuffled · 32768, 4.8</title></circle>
+<circle cx="503.8" cy="213.0" r="3" fill="#765186"><title>shuffled · 32768, 6.8</title></circle>
+<circle cx="503.8" cy="213.0" r="3" fill="#765186"><title>shuffled · 32768, 13.2</title></circle>
+<circle cx="503.8" cy="212.97" r="3" fill="#765186"><title>shuffled · 32768, 184</title></circle>
+<circle cx="503.8" cy="212.9" r="3" fill="#765186"><title>shuffled · 32768, 536.4</title></circle>
+<polyline points="96.0,213.0 96.0,213.0 96.0,212.98 96.0,212.98 96.0,212.88" fill="none" stroke="#027263" stroke-width="2"/>
+<circle cx="96.0" cy="213.0" r="3" fill="#027263"><title>one · 1, 0</title></circle>
+<circle cx="96.0" cy="213.0" r="3" fill="#027263"><title>one · 1, 10.4</title></circle>
+<circle cx="96.0" cy="212.98" r="3" fill="#027263"><title>one · 1, 92.8</title></circle>
+<circle cx="96.0" cy="212.98" r="3" fill="#027263"><title>one · 1, 108.8</title></circle>
+<circle cx="96.0" cy="212.88" r="3" fill="#027263"><title>one · 1, 622.8</title></circle>
+<polyline points="367.87,212.98 367.87,212.88 367.87,212.81 367.87,212.89 367.87,212.79" fill="none" stroke="#b04f00" stroke-width="2"/>
+<circle cx="367.87" cy="212.98" r="3" fill="#b04f00"><title>small · 1024, 94</title></circle>
+<circle cx="367.87" cy="212.88" r="3" fill="#b04f00"><title>small · 1024, 648.4</title></circle>
+<circle cx="367.87" cy="212.81" r="3" fill="#b04f00"><title>small · 1024, 980</title></circle>
+<circle cx="367.87" cy="212.89" r="3" fill="#b04f00"><title>small · 1024, 597.2</title></circle>
+<circle cx="367.87" cy="212.79" r="3" fill="#b04f00"><title>small · 1024, 1112.8</title></circle>
+<polyline points="503.8,212.98 503.8,212.81 503.8,211.39 503.8,207.22 503.8,206.71" fill="none" stroke="#044b9e" stroke-width="2"/>
+<circle cx="503.8" cy="212.98" r="3" fill="#044b9e"><title>large · 32768, 100</title></circle>
+<circle cx="503.8" cy="212.81" r="3" fill="#044b9e"><title>large · 32768, 986</title></circle>
+<circle cx="503.8" cy="211.39" r="3" fill="#044b9e"><title>large · 32768, 8476</title></circle>
+<circle cx="503.8" cy="207.22" r="3" fill="#044b9e"><title>large · 32768, 30433.2</title></circle>
+<circle cx="503.8" cy="206.71" r="3" fill="#044b9e"><title>large · 32768, 33085.6</title></circle>
+<polyline points="343.49,212.98 430.84,212.81 520.49,211.1 610.7,194.0 701.0,23.0" fill="none" stroke="#a5144e" stroke-width="2"/>
+<circle cx="343.49" cy="212.98" r="3" fill="#a5144e"><title>external · 550, 100</title></circle>
+<circle cx="430.84" cy="212.81" r="3" fill="#a5144e"><title>external · 5100, 1000</title></circle>
+<circle cx="520.49" cy="211.1" r="3" fill="#a5144e"><title>external · 50150, 10000</title></circle>
+<circle cx="610.7" cy="194.0" r="3" fill="#a5144e"><title>external · 500200, 100000</title></circle>
+<circle cx="701.0" cy="23.0" r="3" fill="#a5144e"><title>external · 5.00025e+06, 1e+06</title></circle>
+</svg>
+<h2>Reasoning vs depth</h2>
+<p><span style="color:#424242">frozen</span> · <span style="color:#765186">shuffled</span> · <span style="color:#027263">one</span> · <span style="color:#b04f00">small</span> · <span style="color:#044b9e">large</span> · <span style="color:#a5144e">external</span></p><svg viewBox="0 0 790 268" role="img" aria-label="Reasoning vs depth">
+<path d="M96 20V213H701" stroke="#506672" fill="none"/>
+<text x="4" y="15">accuracy</text><text x="8" y="34">1</text>
+<text x="8" y="212">0</text><text x="96" y="236">2</text>
+<text x="675" y="236">4</text><text x="280" y="254">operands (log scale)</text>
+<polyline points="96.0,114.53 449.9,118.95 701.0,118.62" fill="none" stroke="#424242" stroke-width="2"/>
+<circle cx="96.0" cy="114.53" r="3" fill="#424242"><title>frozen · 2, 0.518281</title></circle>
+<circle cx="449.9" cy="118.95" r="3" fill="#424242"><title>frozen · 3, 0.495</title></circle>
+<circle cx="701.0" cy="118.62" r="3" fill="#424242"><title>frozen · 4, 0.496719</title></circle>
+<polyline points="96.0,116.19 449.9,119.72 701.0,118.95" fill="none" stroke="#765186" stroke-width="2"/>
+<circle cx="96.0" cy="116.19" r="3" fill="#765186"><title>shuffled · 2, 0.509531</title></circle>
+<circle cx="449.9" cy="119.72" r="3" fill="#765186"><title>shuffled · 3, 0.490938</title></circle>
+<circle cx="701.0" cy="118.95" r="3" fill="#765186"><title>shuffled · 4, 0.495</title></circle>
+<polyline points="96.0,115.92 449.9,117.23 701.0,118.21" fill="none" stroke="#027263" stroke-width="2"/>
+<circle cx="96.0" cy="115.92" r="3" fill="#027263"><title>one · 2, 0.510938</title></circle>
+<circle cx="449.9" cy="117.23" r="3" fill="#027263"><title>one · 3, 0.504062</title></circle>
+<circle cx="701.0" cy="118.21" r="3" fill="#027263"><title>one · 4, 0.498906</title></circle>
+<polyline points="96.0,89.92 449.9,91.73 701.0,95.53" fill="none" stroke="#b04f00" stroke-width="2"/>
+<circle cx="96.0" cy="89.92" r="3" fill="#b04f00"><title>small · 2, 0.647813</title></circle>
+<circle cx="449.9" cy="91.73" r="3" fill="#b04f00"><title>small · 3, 0.638281</title></circle>
+<circle cx="701.0" cy="95.53" r="3" fill="#b04f00"><title>small · 4, 0.618281</title></circle>
+<polyline points="96.0,63.38 449.9,64.3 701.0,69.22" fill="none" stroke="#044b9e" stroke-width="2"/>
+<circle cx="96.0" cy="63.38" r="3" fill="#044b9e"><title>large · 2, 0.7875</title></circle>
+<circle cx="449.9" cy="64.3" r="3" fill="#044b9e"><title>large · 3, 0.782656</title></circle>
+<circle cx="701.0" cy="69.22" r="3" fill="#044b9e"><title>large · 4, 0.756719</title></circle>
+<polyline points="96.0,23.0 449.9,23.0 701.0,23.0" fill="none" stroke="#a5144e" stroke-width="2"/>
+<circle cx="96.0" cy="23.0" r="3" fill="#a5144e"><title>external · 2, 1</title></circle>
+<circle cx="449.9" cy="23.0" r="3" fill="#a5144e"><title>external · 3, 1</title></circle>
+<circle cx="701.0" cy="23.0" r="3" fill="#a5144e"><title>external · 4, 1</title></circle>
+</svg>
+<h2>Energy vs learning performance</h2>
+<p>Unavailable. No energy meter attached. No zero values assumed.</p>
+</html>

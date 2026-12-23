@@ -1,0 +1,23 @@
+# Research candidate R1 | Identity, interference and signed diagnostics
+
+This optional development protocol adds evidence alongside the archived alpha. It changes no released score, participant rule or model standing. Do not use development seeds or receipts for adjudication.
+
+## Question and controls
+
+Can an adapter retain independent binary facts after similar items, and does the effect depend on input coordinates? An earlier open exercise assigned even identifiers to base examples and odd identifiers to interference examples. This candidate exposes **vectors only**. It deliberately removes constant-bit role tags, chronology-only role labels and predictable links between the world and model seeds. It cannot rule out every nonlinear or historical shortcut.
+
+Use 31 binary attributes. Form 64 independent random words and their bitwise complements, giving 128 anchors. Each anchor has one partner. In one condition flip one uniformly selected bit, in another flip 15 distinct uniformly selected bits. Apply the same flip mask within each complement pair. Reject any collision among all generated words and restart generation before sampling labels. Each role now has exactly equal counts of both values in every coordinate. Since 31 is odd, complement pairs also balance whole-word parity. Complement pairs are dependent and must never be counted as independent worlds.
+
+Assign independent fair bits to the 256 events from a separate RNG after the inputs are fixed. Use the same labels on paired near and far runs. Randomize all positions, orienting each partner pair so a fair coin shared across each complement pair determines which construction role appears first. Use identical positions across arms. This deliberately prevents a sharp base-then-interference phase marker. For each pair define the **earlier** item by its appearance in that order. The endpoint is recall of those 128 earlier items after both items have been taught. The earlier item can belong to either construction role. This shared orientation also preserves the coordinate and parity balance in the earlier and later subsets. The number of intervening updates varies and is paired by design.
+
+Use two view arms. Present the normalized signed vector directly or apply an independent 31 × 31 orthogonal rotation from Gaussian QR with diagonal signs canonicalized. This preserves pairwise distances to floating-point tolerance. Train and probe in the same view with a fresh model for each arm. A model need not guess a secret inverse. The runner never sends packed keys, metadata, projection matrices, labels of unpresented trials, task order, probe membership or the world seed.
+
+## Ownership and separation
+
+The evaluator owns the world, label, ordering and projection randomness. The model initializer receives only independently specified initialization material. For a blind deployment obtain each random input separately from an external judge. Commit to them before any trial. Do not derive the world from a model seed, an offset, a public digest, a participant name or an identifier. Keep the underlying materials outside any model-visible environment. A local in-process Python run is trusted and provides no containment. The public schedule uses five explicit development rows in the module for reproducibility. The table itself exposes those worlds. It is not a supply of secret seeds.
+
+## Frozen candidate analysis
+
+Run all seven existing references, each on all five rows. Cross similarity (one versus 15 flips), view (direct versus rotated) and current-label release (teacher versus disabled). No timing comparison. Predict before each teaching call. Probe the earlier subset on independent fresh copies before any exposure and after the stream, withholding labels throughout probes. Record predictions for every prequential decision and both probes. Report actual accuracy and the signed binary excess 2p−1. Uniform guessing has expectation zero under this signed metric. Accuracy p ranges from 0 to 1. No clipping is used here.
+
+Primary difference in percentage points is 100 times mean taught post-stream accuracy on near pairs minus that on far pairs, averaging the two views within each world. Report both view strata, initial and unlabeled controls and all five contrasts. Estimate central 95% intervals by 10,000 bootstrap draws of whole world rows using NumPy seed 271828. Results are exploratory and paired. No result changes an alpha index. A nonresponse, invalid bit, missing arm, mismatched stream or fewer than five worlds invalidates the comparison. A disabled-teacher arm still permits unsupervised activity in predict, which must be disclosed.

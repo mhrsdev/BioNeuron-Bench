@@ -12,6 +12,8 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [CR1 intervention controls](docs/CAUSAL_WORLDS.md) illustrate this distinction. Knowing the intervention rule solves every case. The two hidden directions remain ambiguous with passive observations. Higher levels add pairs to track while graph depth stays fixed.
 
+[HR1 horizon controls](docs/HORIZON_STREAM.md) separate elapsed time from the number of competing writes. A 128-entry store retains an idle target across all tested delays, yet loses every target when 100 intervening writes introduce 200 new addresses. The report separates actual address hits from correct guesses.
+
 After installing this branch, run these commands from its checkout. Choose a new directory for the export.
 
 ```sh

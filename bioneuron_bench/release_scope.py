@@ -30,7 +30,7 @@ COMMON = ("coverage","judge","policy","isolation","identity")
 EVIDENCE = {
     "alpha":"paired.csv", "P1":"p1.json", "M1":"m1.json",
     "X1":"extreme-demo/core/report.json", "X2":"extreme-demo/x2.json",
-    "CR1":"extreme-demo/causal.json",
+    "CR1":"extreme-demo/causal.json", "HR1":"extreme-demo/horizon.json",
     "X3":"extreme-demo/x3.json", "KX1":"extreme-demo/kx1.json",
     "CX1":"extreme-demo/cx1.json", "SX1":"extreme-demo/sx1.json",
     "GI1":"extreme-demo/gi1.json", "GI2":"extreme-demo/gi2.json",
@@ -79,7 +79,7 @@ add("fault","component","X2","Explicitly injected table damage under a limited f
 add("ready update sustained","component","X1 EM1 EM2","Clocks available on other workloads or processes.")
 add("inference learning","component","scale EM1 EM2","Incomplete accounting. No attributable joules.")
 add("width","width","scale","Only isolated widths, no synchronized workload ratio at each level.")
-add("horizon","unsupported","X1","A memory gap does not establish scaling throughput and cost.")
+add("horizon","level","HR1","Auxiliary tables, known schedule, proxy bytes and local timers only.")
 add("integrated","level","X1 D2","No uninterrupted 12,000-decision Grand receipt. NEC is separate.")
 
 
@@ -100,6 +100,27 @@ def validate(data):
     levels = range(1,13)
     grid("X1", [r for r in data["X1"]["rows"] if r["track"]=="grand"],
          "level","world",levels,range(5),2)
+    horizon = data["HR1"]
+    must(horizon["eligible"] is False and horizon["score"] is None)
+    must([level["level"] for level in horizon["levels"]]==list(levels))
+    for level in horizon["levels"]:
+        must(level["sha256"]==digest({k:v for k,v in level.items() if k!="sha256"}))
+        must([c["world"] for c in level["cells"]]==list(range(5)))
+        for c in level["cells"]:
+            must(c["level"]==level["level"] and c["idle"]==[True,True])
+            must(c["horizons"]==[100,100*2**((c["level"]+1)//2)])
+            must(c["sha256"]==digest({k:v for k,v in c.items() if k!="sha256"}))
+            must(len({r["targets"] for r in c["rows"]})==1)
+            grid("HR1",c["rows"],"h","regime",c["horizons"],["unique","overwrite"],5)
+            for h in c["horizons"]:
+                for condition in ("unique","overwrite"):
+                    runs = [r for r in c["rows"] if r["h"]==h and r["regime"]==condition]
+                    must(len({r["inputs"] for r in runs})==1)
+                    must({r["arm"] for r in runs}=={"bounded","sized","counter","lag","latest"})
+                    for r in runs:
+                        must(r["events"]==2000+h and r["n"]==1000)
+                        must(r["peak_bytes"]>0 and r["wall_ns"]>r["ready_ns"]>0)
+                        must(sum(map(sum,r["confusion"]))==r["n"])
     causal = data["CR1"]
     grid("CR1",causal["rows"],"level","world",levels,range(5),1)
     must(causal["eligible"] is False and causal["score"] is None)

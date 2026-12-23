@@ -59,3 +59,29 @@ class Arithmetic(unittest.TestCase):
         for row in np.random.default_rng(177).random((128,5)):
             d = dict(zip(DOMAINS,row.tolist()))
             self.assertAlmostEqual(candidate.score(d),combine(d),places=8)
+
+    def test_four_formats(self):
+        from audit.bns_exports import verify
+        from bioneuron_bench.extreme_arithmetic import export_arithmetic
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        scope,rows,manifest = panel()
+        report = candidate.calculate(scope,rows,manifest)
+        with TemporaryDirectory() as root:
+            out = Path(root)/"panel"
+            export_arithmetic(report,out)
+            verify(out,scope,rows,manifest)
+            for file in sorted(out.iterdir()):
+                original = file.read_bytes()
+                if file.suffix==".json":
+                    altered = original.replace(b'"eligible": false',b'"eligible": true')
+                elif file.suffix==".csv":
+                    altered = original.replace(b",False",b",True")
+                else:
+                    altered = original+b"false positive"
+                self.assertNotEqual(original,altered)
+                file.write_bytes(altered)
+                with self.assertRaises(ValueError):
+                    verify(out,scope,rows,manifest)
+                file.write_bytes(original)

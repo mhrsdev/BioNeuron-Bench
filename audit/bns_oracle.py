@@ -70,7 +70,7 @@ def component(domain,test,level,m):
     if domain=="efficiency":
         units = dict(ms=1,mj=1,operations=100000,bytes=2**20)
         expected.update(units)
-        need(all(m[k]>0 for k in units) and type(m["bytes"]) is int)
+        need(all(m[k]>0 for k in units) and type(m["bytes"]) is int and type(m["operations"]) is int)
         d = math.exp(-fmean(math.log1p(m[k]/v) for k,v in units.items()))
     if domain=="scalability":
         keys = "rate base_rate base_bytes bytes size base_size".split()
@@ -89,8 +89,10 @@ def canonical(x):
 def oracle(scope,rows,review):
     need(set(scope)==set("revision policy hardware precision model track".split()))
     need(scope["revision"]=="X1a" and all(type(v) is str and v.strip() for v in scope.values()))
+    need(all(type(x) is tuple and all(type(n) is int for n in x[2:]) for x in review))
     need(set(review)==GRID and len(rows)==len(GRID))
     pool = defaultdict(list)
+    classes = {}
     keys,digests = set(),set()
     for r in rows:
         need(set(r)==set("scope domain test level replicate digest status value raw".split()))
@@ -102,6 +104,9 @@ def oracle(scope,rows,review):
         keys.add(key)
         digests.add(r["digest"])
         val = component(*key[:3],r["raw"])
+        if key[0]!="biological":
+            k = r["raw"]["classes"]
+            need(classes.setdefault(key[:3],k)==k)
         need(abs(number(r["value"])-val)<=1e-12)
         pool[r["domain"]].append(val)
     scores = {k:max(0.,min(1.,fmean(v))) for k,v in pool.items()}

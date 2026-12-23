@@ -72,9 +72,45 @@ def work(name, fixture):
     return dict(digest=digest(fingerprints),ticks=ticks,live=live,operations=operations)
 
 
+def interpreter():
+    """Avoid the Windows venv process redirector. No import paths from CLI or environment."""
+    if os.name != "nt" or sys.prefix == sys.base_prefix:
+        return [sys.executable,"-I","-B"]
+    import sysconfig
+    active = Path(sys.prefix).resolve(strict=True)
+    expected = (active/"Lib"/"site-packages").resolve(strict=True)
+    must(expected.is_relative_to(active) and (active/"pyvenv.cfg").is_file())
+    must(Path(sys.executable).resolve(strict=True).is_relative_to(active))
+    must(all(Path(sysconfig.get_path(k)).resolve(strict=True)==expected for k in ("purelib","platlib")))
+    base = Path(sys._base_executable).resolve(strict=True)
+    must(base.is_relative_to(Path(sys.base_prefix).resolve(strict=True)))
+    must(all(Path(m.__file__).resolve(strict=True).is_relative_to(expected) for m in (np,psutil)))
+    return [str(base),"-I","-B","-S","-c",
+            "import runpy,sys;sys.path.append("+repr(str(expected))+");"
+            "runpy.run_path(sys.argv.pop(1),run_name='__main__')"]
+
+
+def launch(folder):
+    return [*interpreter(),str(Path(__file__).resolve()),"--worker",str(folder)]
+
+
+def handshake(pid):
+    return canonical([pid,platform.python_implementation(),sys.version,sys.platform,
+                      np.__version__,psutil.__version__,identity()])
+
+
 def child(folder):
     name, fixture = loads((folder/"request").read_bytes())
-    (folder/"ready").touch()
+    if name=="identity_only":
+        (folder/"init").write_bytes(handshake(os.getpid()))
+        (folder/"init").rename(folder/"ready")
+        for _ in range(1000):
+            if (folder/"release").exists():
+                return
+            time.sleep(.01)
+        raise RuntimeError("probe timeout")
+    (folder/"init").write_bytes(handshake(os.getpid()))
+    (folder/"init").rename(folder/"ready")
     for key in ("start","release"):
         end = time.monotonic()+90
         while not (folder/key).exists():
@@ -165,7 +201,7 @@ def trial(name, index, fixture, deadline):
     with tempfile.TemporaryDirectory(prefix="em1-") as location:
         folder = Path(location)
         (folder/"request").write_bytes(canonical([name,fixture if name=="rg1" else None]))
-        command = [sys.executable,"-I","-B",str(Path(__file__).resolve()),"--worker",location]
+        command = launch(folder)
         before = time.process_time()
         start = CLOCK()
         process = subprocess.Popen(command, cwd=folder, env=env, stdin=subprocess.DEVNULL,
@@ -181,6 +217,7 @@ def trial(name, index, fixture, deadline):
                     time.sleep(PERIOD)
                 must(time.monotonic()<deadline)
                 if key=="ready":
+                    must((folder/"ready").read_bytes()==handshake(process.pid),"identity")
                     ready = snapshot(probe,True)
                     release = CLOCK()
                     (folder/"start").touch()

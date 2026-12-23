@@ -2,6 +2,8 @@ from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import subprocess
+import time
 from unittest.mock import Mock
 
 from bioneuron_bench import nec_meter as m
@@ -58,3 +60,20 @@ class MeterTests(unittest.TestCase):
                          ("resident",dict(touched=0)),("idle",{}),
                          ("nec",dict(live=0,ticks=100)),("rg1",dict(ticks=1))):
             self.assertRaises(ValueError,m.check_work,name,bad)
+
+    def test_single_process_identity(self):
+        with TemporaryDirectory() as location:
+            folder = Path(location)
+            (folder/"request").write_bytes(m.canonical(["identity_only",None]))
+            with subprocess.Popen(m.launch(folder),cwd=folder) as worker:
+                try:
+                    end = time.monotonic()+30
+                    while not (folder/"ready").exists():
+                        self.assertIsNone(worker.poll())
+                        self.assertLess(time.monotonic(),end)
+                        time.sleep(.01)
+                    self.assertEqual((folder/"ready").read_bytes(),m.handshake(worker.pid))
+                    self.assertEqual(m.psutil.Process(worker.pid).children(),[])
+                finally:
+                    (folder/"release").touch()
+                self.assertEqual(worker.wait(timeout=5),0)

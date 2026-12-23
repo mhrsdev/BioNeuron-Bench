@@ -1,5 +1,13 @@
 # BioNeuron-Bench
 
+## Extreme X1a · v1 development candidate
+
+**No stable v1 or official score.** This branch extends the earlier alpha with continuous, compositional and delayed evaluation, independent audit scripts and a [proposed score](docs/EXTREME_BNS.md) corrected in [X1a](docs/EXTREME_BNS_UPDATE.md). The package still reports the inherited version 0.2.0a1. Clone this exact branch in a new environment. A release archive or package version alone will not identify these sources.
+
+[Get started and connect a model](docs/EXTREME_START.md) · [Core results](docs/EXTREME_RESULTS.md) · [Evidence and acceptance gates](docs/EXTREME_GATES.md) · [Participation rules](RULES.md)
+
+### Earlier alpha overview
+
 **v0.2.0-alpha.1 · public development draft · No official ranking**
 
 Compare how learning systems respond to the same synthetic stream. Inspect predictions before feedback, replay paired seeds and check reported outcomes. Start with the seven [built-in models](docs/BASELINES.md) or implement the [Python adapter](bioneuron_bench/api.py) for your own reviewed code.

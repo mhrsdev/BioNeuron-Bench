@@ -21,3 +21,49 @@ Reject missing required samples, malformed results, negative counter deltas, chi
 The [initial source](https://github.com/mhrsdev/BioNeuron-Bench/blob/e53e1dd8f72ddc3a074dcb6db3355df8c1ba721e/bioneuron_bench/nec_meter.py) rejected the first Windows idle launch before the ready barrier. The registered no-descendant guard detected a separate process. A PID-only check confirmed that the virtual-environment launcher spawned the actual interpreter while the base interpreter executed directly. No workload was released, no timings were retained and no verifier ran in this attempt. The failed invocation took about five seconds including generation of the temporary RG1 fixture.
 
 The correction uses the same base Python executable on Windows virtual environments with isolated mode, bytecode writes disabled and automatic site loading disabled. Only the active environment's verified package directory and the same trusted project are added. It refuses divergent environment paths. A ready receipt must match the launched PID, interpreter identity and version, platform, package versions and evaluator source digest. The descendant guard remains in effect. A separate inert process fixture verifies the identity and absence of descendants. The same registered workloads and acceptance criteria apply after this correction.
+
+## Results on one Windows host
+
+[Registration 38ec927](https://github.com/mhrsdev/BioNeuron-Bench/blob/38ec927a5a1aca63cac3faf25e8f250d0c797584/docs/NEC_METER.md) and the [corrected source 93f610f](https://github.com/mhrsdev/BioNeuron-Bench/blob/93f610fde0d2824ccb5da5c3106cdcea19d2886d/bioneuron_bench/nec_meter.py) preceded the completed run. All five off-panel tests passed including the isolated child identity check. The [report](nec-meter-example/report.md), [HTML source](nec-meter-example/index.html), [trial rows](nec-meter-example/trials.csv) and [JSON receipts](nec-meter-example/meter.json) retain the full result.
+
+Both coarse controls passed. The median CPU increase against idle was 0.125 seconds. The resident growth increase was 33,558,528 bytes, 4,096 bytes above the intended 32 MiB allocation. These deltas are checks of sensitivity in this session, not a correction to subtract from other workloads.
+
+All five NEC repetitions had the same behavior digest, 18,430 ticks including 18,100 live observations and 121,842 modeled operations per repetition. Median work duration was 466.22 ms (453.39–491.60 ms), with 0.4375 CPU seconds. Median setup time to release was 509.48 ms and median spawn-to-exit duration 1,023.06 ms. Separate medians need not sum. Median ready RSS was 41,902,080 bytes and median sampled process peak was 50,155,520 bytes. These include the runtime, solver, schedule and judge. The measurements cannot establish the standalone latency or memory size of a submitted model.
+
+**Sampling missed an important peak.** One separate synthetic verifier processed 257,380 rows. Work took 10.56 s, child CPU was 10.50 s, and release remained blocked. Sampled peak RSS was 106,643,456 bytes, compared with the OS lifetime high-water of 125,251,584 bytes at completion. The difference was 18,608,128 bytes (14.9% of the latter). A sampled peak alone is unsuitable for certifying hard limits. A high-water value covers the process lifetime and cannot identify which work phase produced a spike.
+
+The observer was expensive. Median parent CPU time over an NEC launch was 0.750 s and it used 8.422 s for the separate verifier. This is independent of the child CPU measurement and includes polling and descendant checks. There was no uninstrumented matched trial to identify the timing distortion. Median maximum sample gap on NEC was 23.31 ms, reaching 27.14 ms, and the verifier's maximum gap was 40.23 ms. A requested 5 ms sleep thus did not deliver 5 ms sampling. The worker and observer can run concurrently even with one numerical thread. The observed RSS limit and sampled child list cannot enforce containment between samples.
+
+No process-attributed energy meter was available in this protocol. CPU time, machine-wide power counters and wall time cannot supply that measurement. Hardware energy, learner attribution, external custody and isolation remain [release blockers](NEC_RELEASE_GATE.md). No result enters the BNS calculation or replaces a signed resource receipt.
+
+## Reproduction
+
+Use the trusted package in an isolated current environment. Set numeric thread limits to one and apply an outer 180-second timeout. For the default registered NEC and controls only:
+
+```sh
+python -B -m unittest discover -s tests -p test_nec_meter.py
+python -B -m bioneuron_bench.nec_meter --out em1-local
+```
+
+To run all five blocks plus the optional verifier in a single invocation, use the gate extra and the [synthetic test fixture](../tests/nec_release_fixture.py) from the same checkout. This example constructs local throwaway test identities. They never represent independent production approval.
+
+```python
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, "tests")
+from nec_release_fixture import build, save
+
+with tempfile.TemporaryDirectory() as temporary:
+    root = Path(temporary)
+    folder, policy, pin = save(root, *build(root))
+    subprocess.run([
+        sys.executable, "-B", "-m", "bioneuron_bench.nec_meter",
+        "--out", "em1-with-verifier", "--bundle", str(folder),
+        "--trust", str(policy), "--pin", pin,
+    ], timeout=180, check=True)
+```
+
+The launch identity covers the interpreter implementation, exact version, platform, NumPy and psutil versions and the declared source digest. It does not attest the full machine or package supply chain. The digest of a newly created verifier fixture will differ because the test keys and signatures are fresh. Compare NEC behavior within and across matched runs separately from costs. CSV empty cells represent unavailable counters. A failed sensitivity check writes a flagged report and exits nonzero. Other hard failures can stop before export. Retain their diagnostics and never treat a missing report as a successful check.

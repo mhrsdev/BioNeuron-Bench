@@ -4,7 +4,7 @@
 
 Test how a learning system responds when feedback arrives late, stored values change and the rules shift during a stream. Start with a public synthetic exercise, compare against the built-in controls and replay the evidence. The scoring tool is a separate conformance check. This candidate cannot award official points.
 
-[Install](INSTALLATION.md) · [Quickstart](QUICKSTART.md) · [Connect a model](MODEL_ADAPTER.md) · [Scoring](SCORING.md) · [Acceptance](ACCEPTANCE.md) · [Changes](CHANGELOG.md)
+[Downloads and checksums](docs/RC_VALIDATION.md) · [Install](INSTALLATION.md) · [Quickstart](QUICKSTART.md) · [Connect a model](MODEL_ADAPTER.md) · [Scoring](SCORING.md) · [Acceptance](ACCEPTANCE.md) · [Changes](CHANGELOG.md)
 
 ## One-line model run
 

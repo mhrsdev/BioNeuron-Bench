@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "status": {
+      "const": "development"
+    },
+    "official": {
+      "const": false
+    },
+    "mean": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "std": {
+      "type": "number",
+      "minimum": 0
+    },
+    "interval": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "per_seed": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 1
+    },
+    "failures": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cell": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accuracy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "balanced_accuracy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quality": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "scored": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "cell",
+          "accuracy",
+          "balanced_accuracy",
+          "quality",
+          "scored"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "status",
+    "official",
+    "mean",
+    "std",
+    "interval",
+    "per_seed",
+    "failures",
+    "raw"
+  ],
+  "additionalProperties": false
+}

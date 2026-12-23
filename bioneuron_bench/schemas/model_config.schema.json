@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\u0000-\\u001f]+$"
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\u0000-\\u001f]+$"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\u0000-\\u001f]+$"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 24
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 7
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 7
+    },
+    "seed_count": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 100
+    },
+    "feedback": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "parameters",
+    "axes",
+    "levels",
+    "seed_count",
+    "feedback"
+  ],
+  "additionalProperties": false
+}

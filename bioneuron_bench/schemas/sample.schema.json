@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "cell": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "prediction": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "target": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scored": {
+      "type": "boolean"
+    },
+    "feedback": {
+      "type": "boolean"
+    },
+    "predict_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "learn_ns": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "cell",
+    "index",
+    "phase",
+    "prediction",
+    "target",
+    "scored",
+    "feedback",
+    "predict_ns",
+    "end_ns",
+    "learn_ns"
+  ],
+  "additionalProperties": false
+}

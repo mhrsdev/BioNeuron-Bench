@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "seeds_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "axis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\u0000-\\u001f]+$"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "data_seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "model_seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stream_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ram_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "vram_bytes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "energy_joules": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "axis",
+          "level",
+          "index",
+          "width",
+          "data_seed",
+          "model_seed",
+          "stream_hash",
+          "rows",
+          "ram_bytes",
+          "vram_bytes",
+          "energy_joules"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 18200
+    },
+    "source_report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "seeds_sha256",
+    "cells",
+    "source_report_sha256"
+  ],
+  "additionalProperties": false
+}

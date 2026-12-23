@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "architecture": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "developer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "benchmark_version": {
+      "const": "0.1.0a1"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "neuron_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "neurons": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "synapses": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "trainable_parameters": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state_variables": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "learning": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "pretrained": {
+      "type": "boolean"
+    },
+    "training_data": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "preprocessing": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "precision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "track": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "memory": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\u0000-\\u001f]+$"
+      },
+      "minItems": 1
+    },
+    "failed_attempts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\u0000-\\u001f]+$"
+      },
+      "maxItems": 1000
+    },
+    "official": {
+      "const": false
+    }
+  },
+  "required": [
+    "name",
+    "architecture",
+    "developer",
+    "model_version",
+    "benchmark_version",
+    "commit",
+    "model_sha256",
+    "neuron_type",
+    "neurons",
+    "synapses",
+    "trainable_parameters",
+    "state_variables",
+    "learning",
+    "pretrained",
+    "training_data",
+    "preprocessing",
+    "precision",
+    "track",
+    "memory",
+    "limitations",
+    "failed_attempts",
+    "official"
+  ],
+  "additionalProperties": false
+}

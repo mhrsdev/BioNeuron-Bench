@@ -30,6 +30,7 @@ COMMON = ("coverage","judge","policy","isolation","identity")
 EVIDENCE = {
     "alpha":"paired.csv", "P1":"p1.json", "M1":"m1.json",
     "X1":"extreme-demo/core/report.json", "X2":"extreme-demo/x2.json",
+    "TS2":"extreme-demo/temporal-stream.json",
     "HR2":"extreme-demo/horizon-random.json",
     "CR1":"extreme-demo/causal.json", "HR1":"extreme-demo/horizon.json",
     "X3":"extreme-demo/x3.json", "KX1":"extreme-demo/kx1.json",
@@ -66,7 +67,7 @@ add("composition","level","X3","96 examples per world with public permutations."
 add("causal","level","CR1","Known invertible binary pairs. Binding load varies, graph depth stays fixed.")
 add("generalization","level","GI1 GI2","GI1 uses an additive prior. GI2 has one setting.")
 add("transfer","component","AX1 KX1","Limited operand or program transfer with storage priors.")
-add("temporal","legacy","TS1","Seven temporal levels only.")
+add("temporal","level","TS2 TS1","Known difference rule. Driven sequence is supplementary. TS1 used seven levels.")
 add("spatial","legacy","CS1","Seven geometry levels only.")
 add("joint","level","AV1","96 binary trials per prefix and world, overlapping prefixes.")
 add("waveform","component","SX1","96 development clips per prefix, no 12-level calibration.")
@@ -120,6 +121,19 @@ def validate(data):
                         must(r["hits"]+r["correct_defaults"]==r["correct"])
                     else:
                         must(r["hits"] is None and r["correct_defaults"] is None)
+    timed = data["TS2"]
+    grid("TS2",timed["cells"],"level","world",levels,range(5),1)
+    must(timed["eligible"] is False and timed["score"] is None)
+    must(timed["symmetry"]["best_unordered"]==48)
+    for c in timed["cells"]:
+        must(set(c["tracks"])=={"temporal","sequence"})
+        must(len({r["symbols"] for track in c["tracks"].values() for r in track.values()})==1)
+        for name,track in c["tracks"].items():
+            must(len(track)==8 and track["ring"]["correct"]==1000)
+            for r in track.values():
+                must(r["level"]==c["level"] and r["world"]==c["world"] and r["track"]==name)
+                must(r["n"]==1000 and r["calls"]==r["lag"]+1001)
+                must(r["status"]=="tested" and r["eligible"] is False)
     horizon = data["HR1"]
     must(horizon["eligible"] is False and horizon["score"] is None)
     must([level["level"] for level in horizon["levels"]]==list(levels))

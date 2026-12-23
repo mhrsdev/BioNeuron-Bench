@@ -27,7 +27,7 @@ def verify():
     assert sha256(canonical).hexdigest()==lock['reference_sha256']==m['reference_sha256']
     assert {p.relative_to(PACKAGE).as_posix():fingerprint(p)
             for glob in ('*.py','schemas/*.schema.json') for p in PACKAGE.glob(glob)}==lock['package']
-    assert len(lock['receipts'])==len(m['evidence'])==29
+    assert len(lock['receipts'])==len(m['evidence'])==30
     for k,v in m['evidence'].items():
         p=ROOT/v['path']
         assert p.resolve().is_relative_to(DOC)

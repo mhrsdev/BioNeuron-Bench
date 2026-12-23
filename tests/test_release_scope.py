@@ -37,6 +37,9 @@ class Scope(unittest.TestCase):
             self.assertEqual(lookup[test,12]["relation"],"stopped")
         self.assertEqual(lookup["spines",2]["relation"],"synthetic")
         for level in range(1,13):
+            self.assertEqual(lookup["temporal",level]["relation"],"level")
+            self.assertEqual(lookup["temporal",level]["receipt_refs"],["TS2","TS1"])
+            self.assertNotIn(("sequence",level),lookup)
             c = lookup["causal",level]
             self.assertEqual(c["relation"],"level")
             self.assertEqual(c["receipt_refs"],["CR1"])

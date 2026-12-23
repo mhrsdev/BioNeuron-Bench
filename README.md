@@ -12,6 +12,8 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [CR1 intervention controls](docs/CAUSAL_WORLDS.md) illustrate this distinction. Knowing the intervention rule solves every case. The two hidden directions remain ambiguous with passive observations. Higher levels add pairs to track while graph depth stays fixed.
 
+[TS2 delayed order](docs/TEMPORAL_STREAM.md) tests 12 lags. An exact history buffer using the known rule solved every case. Ignoring order still gave 74.82% accuracy, close to the 75% ceiling for an unordered pair. The sequence task supplies an extra input on every scored step, so these results describe prediction with an external signal.
+
 [HR1 horizon controls](docs/HORIZON_STREAM.md) separate elapsed time from the number of competing writes. A 128-entry store retains an idle target across all tested delays, yet loses every target when 100 intervening writes introduce 200 new addresses. The report separates actual address hits from correct guesses. [HR2](docs/HORIZON_RANDOM.md) randomizes read order at fixed occupancy. Its clock control goes from 100% on ordered probes to 24.02–26.22% on randomized probes.
 
 After installing this branch, run these commands from its checkout. Choose a new directory for the export.

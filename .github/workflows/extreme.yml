@@ -64,3 +64,13 @@ jobs:
           python -I -B -m bioneuron_bench.nec_custom verify custom --source learner.py
           cd "$GITHUB_WORKSPACE"
           python -B -m audit.nec_custom "$RUNNER_TEMP/installed/custom" "$RUNNER_TEMP/installed/learner.py"
+          mkdir "$RUNNER_TEMP/edited"
+          cd "$RUNNER_TEMP/edited"
+          python -I -B -m bioneuron_bench.nec_custom init learner.py
+          cmp learner.py "$GITHUB_WORKSPACE/bioneuron_bench/nec_starter.py"
+          sed -i 's@float((1 + abs(value))/2)@0.75@' learner.py
+          timeout 240s python -I -B learner.py --out first
+          timeout 240s python -I -B learner.py --out second
+          timeout 240s python -I -B -m bioneuron_bench.nec_repeat first second --source learner.py --out repeat.json
+          cd "$GITHUB_WORKSPACE"
+          python -B -m audit.nec_repeat "$RUNNER_TEMP/edited"

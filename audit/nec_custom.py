@@ -11,7 +11,7 @@ from .nec_bns import check_stage, close, digest, main
 from bioneuron_bench.nec_world import LIMITS
 
 
-def replay(rows, arm, record, world, events):
+def replay(rows, arm, record, world, events, fixed_confidence=None):
     weights = [0.] * 256
     memory = [0.] * 256
     controls = arm in 'ZR'
@@ -47,6 +47,8 @@ def replay(rows, arm, record, world, events):
                     else:
                         ops = 4
                         pred, conf = (None, 0.) if abs(v) < 1/8 else (int(v > 0), .5 + abs(v)*.5)
+                    if not controls and pred is not None and fixed_confidence is not None:
+                        conf = fixed_confidence
                     if feedback and not controls:
                         gain = (1+dose)/2
                         label = 2*e.target - 1

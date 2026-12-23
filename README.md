@@ -23,7 +23,7 @@ python -I -B -m bioneuron_bench.nec_custom verify run --source learner.py
 
 Open `run/index.html` for the five stages. Preserve the script and the entire run directory, including the compressed trace. Verification reads the source as bytes and checks consistency. It cannot authenticate execution or certify memory isolation. The development diagnostic awards no official points.
 
-[Custom adapter guide](docs/NEC_CUSTOM.md) · [Starter report](docs/nec-custom-example/report.md) · [Repository-only scalar replay of the unchanged starter](audit/nec_custom.py)
+[Custom adapter guide](docs/NEC_CUSTOM.md) · [Compare two edited runs](docs/NEC_REPEAT.md) · [Starter report](docs/nec-custom-example/report.md) · [Repository-only scalar replay of the unchanged starter](audit/nec_custom.py)
 
 **v1.0.0-rc.1 · public release candidate · no official leaderboard**
 

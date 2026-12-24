@@ -25,3 +25,32 @@ Primary paired contrast is early minus late accuracy with both masks. Report all
 For 95% percentile intervals average cell correctness across fixed mask draws first. Use 5,000 crossed bootstrap replicates over speech keys and images independently within each class via AV2 resample (one default_rng(744000), speech first), shared across routes and interventions. Account for dependence of all 576 cells on just 24+24 source items. Draws are repeated perturbations, not independent datasets. Intervals condition on fitted models, items as sampling units, masks and this public development design. No multiplicity claims or tuning.
 
 One single-thread CPU execution, 120 s timeout after source and synthetic unit-test checks. Stop on any failed gate. Record elapsed seconds for the input and evaluation path, no metered energy. Archive aggregate receipts only. No official score.
+
+## Development outcome
+
+With both channels masked, the model trained on agreement alone got **62.53%** correct. Separate classifiers followed by equality got **66.68%**. The paired early minus late difference was **−4.16 percentage points** (95% crossed interval −8.60 to −0.34). This comparison favors the late procedure on these reused items. That procedure had separate category labels and a known rule. The comparison cannot isolate the effect of fusion timing.
+
+| Visible information | Repeated pairs | Early correct | Late correct | Similarity | Early minus late, pp (95% interval) |
+|---|---:|---:|---:|---:|---:|
+| Clean | 576 | 511 (88.72%) | 528 (91.67%) | 91.67% | −2.95 [−8.16, 0.00] |
+| Audio quarter | 11,520 | 8,005 (69.49%) | 8,448 (73.33%) | 57.08% | −3.85 [−7.63, −0.86] |
+| Image quadrant | 11,520 | 8,560 (74.31%) | 9,160 (79.51%) | 87.50% | −5.21 [−12.67, +1.02] |
+| Both restricted | 11,520 | 7,203 (62.53%) | 7,682 (66.68%) | 56.28% | −4.16 [−8.60, −0.34] |
+
+* With both restricted, both component classifiers made errors on **all 20 draws**. The speech classifier got 352/480 right, including 14 silent inputs in the denominator. The image classifier got 410/480 right, with zero blank inputs. Clean component counts were 22/24 and 24/24. All conditions reused the same 24 speech keys and 24 images.
+* In 7,225 cases both masked components were classified correctly. In another 457, both classifications were wrong and equality was still correct. The late score includes both groups. Recovering agreement does not require recovering the individual categories.
+* The early procedure disagreed with late on 2,411 doubly masked pairs. Its signed outputs violated 1,625 anchored rectangle checks across these same pairs, with at least one violation in every draw. A hard equality decoder cannot reproduce all these decisions. This additional flexibility brought no observed accuracy gain.
+* Additive and single-channel ablation controls gave 50% throughout. Shuffling audio on doubly masked inputs gave 50.89% early and 51.30% late. On clean input the one shuffle yielded 58.16% and 58.33%. Treat these as finite controls. Even clean shuffled pairings can agree by chance.
+* The maximum product-system residual was 2.66 × 10⁻¹² or less. Input checks and evaluation took 0.738 s on one run, excluding interpreter startup and receipt writing. This timing does not measure deployment latency or power.
+
+Protocol `ab02a58bdae0397ccb8ed95b4909bff6fdba28f6`, implementation `8022bc7483733ccf8b5cd0250fabac60aaa7301d`, original receipt SHA-256 `2ba74988f28ec42e214730016fd39718442d0da0f8db0be3470b0275a16ca711`. No new score or formal coverage credit.
+
+## Reproduction
+
+Install this development revision in an isolated environment. Follow [AV2 source attribution, data terms and acquisition](AGREEMENT.md) for the exact public training and development inputs. Retain the approved JSON locally. The `digits` directory contains the two uncompressed inputs that AV2 verifies. No network access is needed during the run. Set OpenBLAS, MKL and OMP thread counts to one in the process environment. Choose an output file that does not exist.
+
+```sh
+python -I -B -m bioneuron_bench.interaction mini.zip digits agreement-input.json local-av3.json
+```
+
+The [aggregate receipt](extreme-demo/interaction.json) records the measured run. Execution time and floating-point residuals can vary between machines. Per-draw count tables and signed contrasts are in the receipt. The confusion axes are truth by prediction, in disagreement then agreement order for paired tasks.

@@ -16,7 +16,7 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [AS1 next-symbol forecasting](docs/AUTONOMOUS_SEQUENCE.md) supplies only symbols. The control that eliminates inconsistent rules scored 15,144 of 15,360 response forecasts under a fixed rule and 3,798 with fresh random responses. The block length, alignment and possible rules are known. The report separates response accuracy from easier predictions inside permutations.
 
-[AV2 paired agreement](docs/AGREEMENT.md) crosses 24 speech clips with 24 digit images. The image classifier got all digits right, so agreement accuracy equaled speech accuracy. The 576 pairs reuse the same 48 items.
+[AV2 paired agreement](docs/AGREEMENT.md) crosses 24 speech clips with 24 digit images. The image classifier got all digits right, so agreement accuracy equaled speech accuracy. The 576 pairs reuse the same 48 items. [AV3](docs/INTERACTION.md) masks three quarters of each input. Across 20 masks on these same items, comparing two separate classifications scored 66.68% versus 62.53% for joint prediction.
 
 [HR1 horizon controls](docs/HORIZON_STREAM.md) separate elapsed time from the number of competing writes. A 128-entry store retains an idle target across all tested delays, yet loses every target when 100 intervening writes introduce 200 new addresses. The report separates actual address hits from correct guesses. [HR2](docs/HORIZON_RANDOM.md) randomizes read order at fixed occupancy. Its clock control goes from 100% on ordered probes to 24.02–26.22% on randomized probes.
 

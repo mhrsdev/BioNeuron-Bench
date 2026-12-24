@@ -167,6 +167,7 @@ jobs:
           sha256sum "${wheels[0]}"
           "$py" -I -B -m pip install --only-binary=:all: numpy==2.2.6 psutil==7.0.0 jsonschema==4.25.1 "${wheels[0]}[studio,gate,measured]"
           "$py" -I -B -m pip check
+          timeout 60s "$py" -I -B audit/build_identity.py --checkout .
           timeout 240s "$py" -I -B audit/compatibility_tests.py 2>&1 | tee "$RUNNER_TEMP/installed.log"
           grep -Fx 'OK' "$RUNNER_TEMP/installed.log"
           timeout 120s "$py" -I -B audit/participant_commands.py --check

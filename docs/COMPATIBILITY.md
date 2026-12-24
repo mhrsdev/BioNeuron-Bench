@@ -31,3 +31,46 @@ Both legacy readers accepted both reports and recomputed 20 cells per report. Th
 ## Installed-suite amendment
 
 The first isolated `python -I -B -m unittest discover -s tests -v` encountered a checkout-only import error in `test_alpha_memory`. The result was 294 passes, ten skips and one loader error among 305 entries. The source-only `audit` helpers were unavailable under isolation. A later test inserts the checkout into the module search path, potentially obscuring whether subsequent imports came from the reviewed wheel. Preserve this first failure. Before repeating discovery, explicitly load the installed package, bind the audit namespace to the reviewed checkout helpers, remove the checkout root inserted during discovery, and check all imported package paths at discovery and completion. Keep every test unchanged and run only the amended regression. Do not regenerate either panel. Run the four previously blocked checks first, once within the complete suite.
+
+The [amended launcher](../audit/compatibility_tests.py) ran 308 tests in 25.597 seconds. **298 passed, ten skipped and none failed.** Six gate tests, two measured-data tests and one graphics test required optional packages. The host disallowed creating a test symlink. The four blocked memory checks ran first and passed. The installed package was loaded before discovery. During discovery `test_audit_integrity.py` temporarily added the checkout to the search path. The launcher removed that entry before executing tests and checked all loaded benchmark modules against the active installation after discovery and completion. These checks cover the suite interpreter. They do not monitor imports in separate processes. The [separate Linux integration job](https://github.com/mhrsdev/BioNeuron-Bench/actions/runs/51497112578) exercised the development branch with extras.
+
+## How to check the reviewed versions
+
+From the reviewed development checkout use two fresh Python 3.12 virtual environments. `RC_PY` and `DEV_PY` are absolute interpreter paths. `RC_WHEEL` and `DEV_WHEEL` identify the exact local wheels above. `OUT` is a fresh directory outside the checkout. These commands use POSIX quoting and an offline wheel directory `DEPS` with the packages and their dependencies.
+
+```sh
+set -eu
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for p in "$RC_PY" "$DEV_PY"; do
+    wheel="$RC_WHEEL"
+    if [ "$p" = "$DEV_PY" ]; then wheel="$DEV_WHEEL"; fi
+    uv pip install --offline --no-index --find-links "$DEPS" --link-mode copy --python "$p" \
+      "$wheel" numpy==2.2.6 psutil==7.0.0 jsonschema==4.25.1
+    uv pip check --offline --python "$p"
+done
+"$RC_PY"  -I -B audit/compatibility.py "$OUT" rc  --capture "$RC_WHEEL"
+"$DEV_PY" -I -B audit/compatibility.py "$OUT" dev --capture "$DEV_WHEEL"
+"$RC_PY"  -I -B audit/compatibility.py "$OUT" rc
+"$DEV_PY" -I -B audit/compatibility.py "$OUT" dev
+"$DEV_PY" -I -B audit/compatibility_tests.py
+```
+
+Only capture executes the panels. Verification recomputes legacy report consistency and compares saved receipts in a trusted workspace. It does not authenticate the receipts or regenerate X1a events. The development wheel was built locally. A rebuild may change its archive bytes, and CP1 rejects unreviewed hashes. For other reviewed development builds, the installed test launcher works without either CP1 wheel pin. See the [independent reproduction checklist](REPRODUCIBILITY_CHECKLIST.md).
+
+## Which installation participants need
+
+The published RC supports the legacy panel and X1a controls above. The participant modules require a development installation. Root participant help lists the original three actions. Use these additional commands to discover the nested routes without running a learner.
+
+```sh
+"$DEV_PY" -I -B -m bioneuron_bench.participant --help
+"$DEV_PY" -I -B -m bioneuron_bench.participant streams --help
+"$DEV_PY" -I -B -m bioneuron_bench.participant pairs --help
+"$DEV_PY" -I -B -m bioneuron_bench.participant continual --help
+"$DEV_PY" -I -B -m bioneuron_bench.participant summary --help
+```
+
+See the guides for [interventions and recall](PARTICIPANT.md), [streams](PARTICIPANT_STREAMS.md), [paired inputs](PARTICIPANT_PAIRS.md), [continual learning](PARTICIPANT_CONTINUAL.md) and the [coverage summary](PARTICIPANT_SUMMARY.md).
+
+## Integration boundary
+
+The [historic workflow](../.github/workflows/test.yml) calls the [alpha inventory guard](../audit/freeze.py) on pull requests and main. Its scope includes source, tests, workflows and documentation from v0.2.0-alpha.1. The development tree differs by design. Branch CI passing does not resolve this merge gate. Maintainers need a release-specific policy preserving historical verification before integration. No frozen inventory was regenerated. The [release gates](EXTREME_GATES.md) remain in force.

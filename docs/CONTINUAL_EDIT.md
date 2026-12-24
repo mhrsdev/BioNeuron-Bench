@@ -19,3 +19,52 @@ All five controls update on the same calls with no access to evaluator state. Bl
 Primary estimate per size is family minus frozen **change versus sham difference in differences** in accuracy on affected far combinations. Also report raw accuracy and old value intrusions on unseen affected probes, direct retention on the same anchor, collateral accuracy, direct forgetting conditional on near correctness (null if no eligible events), and event lags counted by intervening predictions. Near and far involve different unseen combinations, so avoid treating their difference as exact item forgetting. Report initial teaching predictions separately from revision and retrieval. Uninformed reference accuracy 1/8. Bootstrap whole paired worlds 5,000 times using default_rng([851032,N]) integers(20,size=(5000,20)) and central percentile intervals for raw stage accuracies and the primary contrast. No clipping, selection or multiple-comparison claims. Include per-world counts, stream and reply digests, payload bytes excluding Python overhead, one-run elapsed time and unmetered energy. No powered efficiency comparison.
 
 Expose a trusted Python factory for prediction, feedback and memory declaration, with separate unavailable status. Validate small off-panel cases and independently reconstruct schedules, causal ordering and control predictions. One single-thread CPU panel after source lock, 120 s timeout. No fresh participants, external data or tuning.
+
+## Reproduction and trusted participants
+
+Install this development revision into a local environment. Use one numerical thread and a new output path.
+
+```sh
+python -I -B -m bioneuron_bench.continual_edit local-results.json
+```
+
+The command runs the five reference procedures. The Python API also accepts a participant factory taking the fixed seed and returning an object with `predict(x)`, `learn(x, label)` and `payload_bytes()`. The current x is a tuple of three built-in integers (opaque key, row, column). Predict one integer in 0…7. Learning receives only released labels, after the prediction. Report a nonnegative built-in integer byte count after each event. This is a declaration. A factory may raise `bioneuron_bench.api.Unsupported` to decline before testing. Invalid answers or malformed byte counts fail the run.
+
+```python
+from bioneuron_bench.continual_edit import evaluate, Reference
+
+def factory(seed):
+    return Reference("bounded")  # replace with a trusted participant
+
+for changed in (True, False):
+    record = evaluate(factory, 100, 0, changed)
+    print(record["status"], record["hits"])
+```
+
+Run only inspected local code. The trusted participant gets no schedule iterator or generator object, but is in the evaluator process. Seed isolation, lack of concealed memory and honest resource usage cannot be enforced here.
+
+### Reading the record
+
+The [aggregate receipt](extreme-demo/continual-edit.json) retains every world. Hit counts divide by N except the initial training phase, which divides by 15N. A stage interval is an array of mean, lower and upper endpoints. The lag triple is minimum, sum and maximum intervening prediction count from revision to the far direct probe. The stream digest uses little-endian uint32 key followed by uint8 row and column. The release digest uses one uint8 per event with 255 for withheld feedback. The unseen digest covers answers where both coordinates are nonzero. A byte encodes each predicted class.
+
+Memory numbers are a compact logical payload estimate. A family record consists of a four-byte key and 15 one-byte values, including the empty marker 255. The capped table reserves all 32 records. The exact dictionary charges four bytes for the key plus one byte each for row, column and value. Python object headers, dictionary allocation, fixed code and evaluator storage are outside this estimate. The evaluator retains a task set for duplicate rejection and a delayed probe schedule. Only the model interface is strictly incremental.
+
+## Outcome
+
+**Correcting a stored item and applying its revision to another query separated sharply.** At 1,000 tasks the exact dictionary answered all 20,000 delayed direct probes correctly. It got 2,446 of the 20,000 unseen affected probes right (12.23%, chance 12.50%). Its unseen predictions were identical to the blind control. The dictionary's memory budget was sufficient for every taught key. Its decision rule had no way to propagate corrections beyond those keys.
+
+| Tasks | Changed far probes | Exact or blind | 32-slot family, far affected (95% interval) | 32-slot family, far collateral | Direct initially correct then wrong | Mean direct lag |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 200 | 12.50% | 86.50% [83.50, 89.50] | 86.00% | 28/200 | 112.0 |
+| 100 | 2,000 | 12.25% | 38.90% [37.75, 40.15] | 38.95% | 1,212/2,000 | 1,192.0 |
+| 1,000 | 20,000 | 12.23% | 15.085% [14.68, 15.52] | 15.485% | 16,918/20,000 | 11,992.0 |
+
+The bounded model scored 100% on immediate affected combinations at every size. It reserved 608 payload bytes. Collisions overwrite entire tasks. Even after eviction, a default zero can be correct. The long delays and competing writes increase together, so the decline cannot be attributed to elapsed time alone. The uncapped family used 19,000 payload bytes for 1,000 tasks and the exact dictionary 105,000.
+
+The constructive family scored 100% on the unseen affected far probes in both arms. Frozen did so after sham updates, yet always answered with the earlier value after changes. Both preserved every collateral answer. The primary contrast was +1.00 [1.00, 1.00] at all sizes. The degenerate interval follows from the algebra and matched controls. It validates the evaluation design and offers no empirical evidence that a generic learner discovers the rule. In the initial teaching phase at 1,000 tasks every control was near chance at 12.49%.
+
+One CPU panel made 5,328,000 predictions and 3,552,000 feedback calls in 16.97 s, including generation and bootstrap, excluding interpreter startup and output encoding. The arms share task worlds and labels, so these counts are work totals. The independent unit for intervals is the world. Energy was unavailable.
+
+Protocol `ed41d54815c6d54923976d9c81ad483ef1a887bb`, source `614bfa03ee1fba409dddde3e03f51ead1cf57a79`, original receipt SHA-256 `84abce6ed53862e742db4fcc69bd41248bca27c141299c6ae4c3438f1f41fa0a`.
+
+Run [the independent check](../audit/continual.py) with `python -I -B audit/continual.py`. It derives replies from the matrix entries and the last writer at each cache address. It verifies all stream, teacher and answer hashes, conditional forgetting counts and intervals without importing the evaluated policies.

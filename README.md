@@ -1,8 +1,8 @@
-# BioNeuron-Bench 1.0.0
+# BioNeuron-Bench 1.1.0
 
 **Stable software · provisional scientific scoring · no official ranking**
 
-Install from the reviewed v1.0.0 checkout in a fresh Python 3.12 virtual environment. The reports work offline and require no downloaded datasets.
+Install from the reviewed v1.1.0 checkout in a fresh Python 3.12 virtual environment. The reports work offline and require no downloaded datasets.
 
 ```sh
 python -m pip install ".[gate]"
@@ -12,6 +12,10 @@ bioneuron-bench replay suite
 ```
 
 Open `suite/index.html` for the charts or use `summary.json`, `scores.csv` and `report.md`. Keep the full directory. The reference run executes all [five NEC stages](docs/NEC_BNS.md) across 20 worlds and seven arms, including sham, zero and abstention controls. It also runs [causal interventions and randomized recall](docs/PARTICIPANT.md), [four-way temporal order and autonomous forecasting](docs/PARTICIPANT_STREAMS.md) and [continual edits and induction](docs/PARTICIPANT_CONTINUAL.md). Each linked report identifies its own reference procedure. Their results cannot be pooled as one participant or substituted for missing category scores. Replay validates recorded evidence without executing the saved learner.
+
+### New in 1.1.0
+
+Open `suite/stress/index.html` for 20 paired worlds with memory, generalization, transfer, reasoning and shortcut controls. The [Allen and public challenges guide](docs/ALLEN_PUBLIC.md) documents the adapters, source comparison, and local `allen-export` and `allen-score` commands for trusted current-clamp files. Install `.[measured]` for that optional path. Credit to Yasin for contributing the research fork that motivated these checks. The package includes no recordings or external model binaries.
 
 ### Score a complete reviewed submission
 

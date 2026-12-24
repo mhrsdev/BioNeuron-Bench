@@ -113,6 +113,8 @@ def features(wire, tick):
 
 
 def validate(cases):
+    for wire,target in cases:
+        check(target==solve(wire))
     n = len(cases) // 384
     check(n > 0 and len(set(w for w, _ in cases)) == 384*n)
     check(Counter(len(y) for _, y in cases) == {0:96*n, 1:192*n, 2:96*n})
@@ -143,6 +145,11 @@ def block(frame):
 
 
 def stats(prediction, lengths, inverse):
+    check(prediction.ndim==lengths.ndim==inverse.ndim==1)
+    check(prediction.size==lengths.size==inverse.size and inverse.size>0 and inverse.size%384==0)
+    check(prediction.dtype.kind=="b" and lengths.dtype.kind in "iu" and inverse.dtype.kind in "iu")
+    check(np.array_equal(np.arange(inverse.size),np.sort(inverse)))
+    check(np.isin(lengths,[0,1,2]).all())
     accepted = int((~prediction[lengths == 1]).sum())
     zero = int(prediction[lengths == 0].sum())
     two = int(prediction[lengths == 2].sum())

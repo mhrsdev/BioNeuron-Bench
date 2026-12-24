@@ -48,11 +48,20 @@ def evaluate(events, arm, world, factory=Adapter):
     require(source == digest(schedule(world)), "noncanonical or incomplete schedule")
     proc = psutil.Process()
     state = (id(model),id(model.weights),id(model.trace))
+    def inspect_state():
+        declared = model.buffers()
+        required = sum(x.nbytes for x in (model.weights,model.trace))
+        require(type(declared) is int and required<=declared<=4096,"buffer accounting")
+        require(type(model.lifetime) is int and model.lifetime==active and
+                state==(id(model),id(model.weights),id(model.trace)), "model discontinuity")
+        return declared
+
     rows = []
     recent = deque(maxlen=32)
     active = correct_count = elapsed = anchors = recalled = stage_count = 0
     seen = stage = 0
     observed_retention = None
+    inspect_state()
     for tick,e in enumerate(expand(events,arm)):
         if tick%64==0:
             rss = proc.memory_info().rss
@@ -88,9 +97,12 @@ def evaluate(events, arm, world, factory=Adapter):
                     anchors += 1
                     if anchors%32==0:
                         observed_retention = recalled/32
+            inspect_state()
+            require(type(ops) is int and 0<=ops<=budget,"invalid prediction cost")
             if e.feedback:
                 require(e.target in (0,1),"feedback outside knowledge")
                 extra,effect = model.update(e.op,e.args,e.target,dose)
+                require(type(extra) is int and extra>=0,'invalid update cost')
                 ops += extra
         else:
             ops,effect = model.internal(e.kind,e.args)
@@ -110,7 +122,7 @@ def evaluate(events, arm, world, factory=Adapter):
                          retention=observed_retention,ram_bytes=rss,vram_bytes=None,
                          energy_j=None,ops=ops,latency_ms=dt,budget=budget,
                          modulation=dose,marker=e.marker,reason=e.reason,action=action,
-                         weight_l1=float(effect),state_bytes=model.buffers(),prediction=pred,
+                         weight_l1=float(effect),state_bytes=inspect_state(),prediction=pred,
                          target=e.target,feedback=int(e.feedback),answerable_seen=seen,
                          duration_ms=elapsed,live_index=active))
     require(stage==5 and anchors==288 and len(rows)==len(events)-4+

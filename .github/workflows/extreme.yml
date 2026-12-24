@@ -120,7 +120,7 @@ jobs:
           bioneuron-bench list
           bioneuron-submit --help
           python -I -B -m bioneuron_bench.admission --help
-          python -I -B -c "from importlib import resources, metadata; assert metadata.version('bioneuron-bench')=='1.0.0'; assert len(list(resources.files('bioneuron_bench').joinpath('schemas').iterdir()))>=10"
+          python -I -B -c "from importlib import resources, metadata; assert metadata.version('bioneuron-bench')=='1.1.0'; assert len(list(resources.files('bioneuron_bench').joinpath('schemas').iterdir()))>=10"
           bioneuron-bench run --model statistical --axes pattern,logical --levels 1 --seeds 5 --out report
           bioneuron-bench verify report
           python -I -B -m bioneuron_bench.nec_custom init learner.py
@@ -177,10 +177,11 @@ jobs:
           set -euo pipefail
           bench="$RUNNER_TEMP/reviewed-install/bin/bioneuron-bench"
           py="$RUNNER_TEMP/reviewed-install/bin/python"
-          "$bench" --version | grep -Fx 'bioneuron-bench 1.0.0'
+          "$bench" --version | grep -Fx 'bioneuron-bench 1.1.0'
           timeout 300s "$py" -I -B -c 'from bioneuron_bench import stable; stable.evaluate(stable.Path("suite"))'
           timeout 240s "$bench" replay suite
           "$py" -I -B -c 'import json; r=json.load(open("suite/summary.json")); c=r["controls"]; assert len(r["stages"])==5 and c["S"]==c["A"]>0 and c["Z"]==0 and c["R"]==-1 and r["provisional"] is None and not r["official"]'
+          "$py" -I -B -c 'import json; d=json.load(open("suite/stress/results.json")); assert len(d["results"])==440 and d["stages"][0]["range"]["n"]==18 and all(s["natural"]==s["renamed"] for s in d["stages"])'
           echo tamper >> suite/index.html
           status=0
           timeout 240s "$bench" replay suite || status=$?

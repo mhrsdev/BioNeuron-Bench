@@ -10,7 +10,7 @@ from .tasks import AXES, LEVELS
 
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="bioneuron-bench")
-    cli.add_argument("--version", action="version", version="%(prog)s 1.0.0")
+    cli.add_argument("--version", action="version", version="%(prog)s 1.1.0")
     commands = cli.add_subparsers(dest="command",required=True)
     commands.add_parser("evaluate",help="Run integrated reference tracks including NEC").add_argument("--out",type=Path,required=True)
     commands.add_parser("replay",help="Verify an integrated reference run").add_argument("directory",type=Path)
@@ -18,6 +18,12 @@ def main(argv=None):
     for name in ("bundle","trust","out"):
         score.add_argument("--"+name,type=Path,required=True)
     score.add_argument("--pin",required=True)
+    for name in ("allen-export","allen-score"):
+        sub = commands.add_parser(name,help="Local current-clamp NWB "+name.split("-")[1])
+        for option in ("nwb","manifest","out"):
+            sub.add_argument("--"+option,type=Path,required=True)
+        if name=="allen-score":
+            sub.add_argument("--prediction",type=Path,required=True)
     commands.add_parser("list")
     commands.add_parser("env")
     commands.add_parser("verify").add_argument("directory")
@@ -29,6 +35,17 @@ def main(argv=None):
     exercise.add_argument("--out",required=True)
     exercise.add_argument("--no-feedback",action="store_true")
     args = cli.parse_args(argv)
+    if args.command in ("allen-export","allen-score"):
+        from . import allen
+        try:
+            if args.command=="allen-export":
+                result = allen.commands(args.nwb,args.manifest,args.out)
+            else:
+                result = allen.compare(args.nwb,args.manifest,args.prediction,args.out)
+        except Exception as exc:
+            cli.error(f"Check the measured extra, paired sweeps and fresh output ({type(exc).__name__})")
+        print(json.dumps(result,allow_nan=False))
+        return 0
     if args.command in ("evaluate","replay","score"):
         from . import stable
         try:

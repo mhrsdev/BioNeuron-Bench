@@ -63,6 +63,9 @@ Missing mechanisms and audited costs do not receive a score.</p>
 def verify(directory):
     """Check public artifact hashes and recompute trial metrics. No code loading."""
     from .engine import outcome, seed_pair
+    from .tasks import AXES
+    import numpy as np
+    from tempfile import TemporaryDirectory
     from .tasks import generate
     root = Path(directory)
     manifest = json.loads((root/"manifest.json").read_bytes())
@@ -97,9 +100,16 @@ def verify(directory):
         rows = m["rows"]
         if len(source)!=len(rows):
             raise ValueError("missing trials")
+        stream = hashlib.sha256()
         for j,(t,row) in enumerate(zip(source,rows)):
+            if len(row)!=9 or type(row[2]) is not int or row[2] not in (0,1):
+                raise ValueError("invalid decision")
+            stream.update(np.asarray(t.x,dtype="<f8").tobytes())
+            stream.update(f"/{t.target}/{t.phase}/{int(t.feedback)}/{int(t.score)}".encode())
             if row[:2]!=[j,t.phase] or row[3:6]!=[t.target,int(t.score),int(c["feedback"] and t.feedback)]:
                 raise ValueError("trial mismatch")
+        if m["stream_hash"]!=stream.hexdigest():
+            raise ValueError("different input stream")
         labels = [t.target for t in source if t.score]
         pred = [row[2] for row in rows if row[4]]
         if any(m[k]!=v for k,v in outcome(labels,pred,2).items()):
@@ -107,4 +117,17 @@ def verify(directory):
         tested += 1
     if hashlib.sha256(json.dumps(pairs).encode()).hexdigest()!=r["seed_commitment"]:
         raise ValueError("seed commitment mismatch")
+    selected = [x for x in r["results"] if x["axis"] in AXES[:19]]
+    estimate = None
+    if selected and all(x["status"]=="tested" for x in selected):
+        estimate = interval([1000*np.mean([x["quality"] for x in selected if x["index"]==i])
+                             for i in range(c["seeds"])])
+    if r["partial_predictive_index"]!=estimate:
+        raise ValueError("incorrect predictive index")
+    with TemporaryDirectory() as tmp:
+        check = Path(tmp)/"expected"
+        write(r,check)
+        for f in ("runs.csv","observations.csv","index.html"):
+            if (check/f).read_bytes()!=(root/f).read_bytes():
+                raise ValueError("inconsistent derived report")
     return dict(checked_cells=len(expected),recomputed=tested,official=False)

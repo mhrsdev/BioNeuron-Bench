@@ -65,7 +65,7 @@ def main():
     if args.check:
         if not sys.flags.isolated or sys.prefix == sys.base_prefix:
             p.error("use python -I inside the trusted development virtual environment")
-        if meta.version("bioneuron-bench") != "1.0.0":
+        if meta.version("bioneuron-bench") != "1.1.0":
             p.error("expected the development wheel, see docs/PARTICIPANT_COMMANDS.md")
     print("Development only. Mode describes use after help. Data commands may write reports.")
     with tempfile.TemporaryDirectory() if args.check else nullcontext() as folder:

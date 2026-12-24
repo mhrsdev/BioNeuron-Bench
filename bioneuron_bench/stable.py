@@ -10,11 +10,12 @@ import tempfile
 from . import bns13 as base, nec_bns as d2, nec_disclosure as memory
 from . import participant as tasks, participant_streams as streams, participant_continual as edits
 from .nec_bns_report import export
+from . import challenges
 from .nec_world import STAGES
 from .nec_release import regular, safe_path
 
-VERSION = "1.0.0"
-TRACKS = {"nec": "Five-stage NEC", "reason": "Intervention and variable horizon",
+VERSION = "1.1.0"
+TRACKS = {"stress":"Transfer, reasoning and shortcut controls", "nec": "Five-stage NEC", "reason": "Intervention and variable horizon",
           "time": "Temporal order and autonomous sequence", "edit": "Continual learning and revision"}
 REPORTS = {"index.html", "report.md", "summary.json", "scores.csv"}
 
@@ -71,9 +72,11 @@ def render(data):
     table("NEC · calibrated signed excess",[(s["name"],s["signed"],-1,1) for s in data["stages"]])
     table("NEC · balanced accuracy",[(s["name"],s["balanced"],0,1) for s in data["stages"]])
     table("NEC · arms",[(k,v,-1,1) for k,v in data["controls"].items()])
+    table("Overall NEC", [("Five-stage mean",data["nec_signed"],-1,1)])
     table("Domains",[(k,v,0,1000) for k,v in data["domains"].items()])
     table("Category points",[(k,v["points"],0,v["maximum"]) for k,v in data["categories"].items()])
-    table("Total",[("Provisional D2",data["provisional"],0,100000)])
+    table("Total",[("Uncapped",data["uncapped"],0,100000),("Weakest-category cap",data["cap"],0,200000),
+                   ("Provisional D2",data["provisional"],0,100000)])
     notes = ["A is primary. Z always answers zero. R always abstains. S discards the rest update.",
              "Grand uses equal shares of the original 12-level result and the five-stage NEC result.",
              "The weakest category limits the total. Reference tracks do not fill missing D1 measurements."]
@@ -107,7 +110,7 @@ def evaluate(out):
     export(result,out/"nec")
     script = out/"continual.py"
     script.write_bytes(edits.STARTER)
-    receipts = dict(nec=base.digest(panel),
+    receipts = dict(nec=base.digest(panel),stress=challenges.export(out/"stress",challenges.evaluate()),
                     reason=tasks.run(out/"reason",tasks.Passive,tasks.hr.Signed,source=None),
                     time=streams.run(out/"time",streams.Driven,streams.Autonomous,source=None),
                     edit=edits.run(out/"edit",lambda protocol,seed: edits.Admitted(protocol),script))
@@ -131,7 +134,7 @@ def verify(out):
         base.must({p.name for p in (root/"nec").iterdir()}==set(expected)|{"panel.json","trace.jsonl.gz"})
         for key,value in expected.items():
             base.must(regular(safe_path(root/"nec"/key),8*2**20)==value)
-    receipts = dict(nec=base.digest(panel),reason=tasks.verify(root/"reason"),
+    receipts = dict(nec=base.digest(panel),stress=challenges.replay(root/"stress"),reason=tasks.verify(root/"reason"),
                     time=streams.verify(root/"time"),edit=edits.verify(root/"edit",script))
     data = package(result,receipts)
     for key,raw in render(data).items():

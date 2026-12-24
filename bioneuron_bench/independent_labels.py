@@ -61,6 +61,11 @@ def paired(world,level):
 
 
 def play(factory,seed,x,y):
+    x,y = np.asarray(x),np.asarray(y)
+    if (y.ndim!=1 or not y.size or y.dtype.kind not in "iu" or
+            not np.isin(y,(0,1)).all() or x.shape!=(len(y),16) or
+            x.dtype.kind not in "iuf" or not np.isfinite(x).all()):
+        raise ValueError("invalid observations or targets")
     model = factory()
     model.reset(seed,16,2)
     counts = np.zeros((2,2),dtype=np.int64)
@@ -74,7 +79,9 @@ def play(factory,seed,x,y):
         target = int(y[t])
         counts[target,p] += 1
         events.append(p)
-        model.learn(obs,target)
+        credit = x[t].copy()
+        credit.flags.writeable = False
+        model.learn(credit,target)
     sizes = counts.sum(axis=1)
     ba = float(np.mean(counts.diagonal()/sizes)) if sizes.min()>0 else None
     return dict(raw=float(np.trace(counts)/len(y)),balanced=ba,matrix=counts.tolist(),

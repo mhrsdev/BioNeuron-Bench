@@ -55,6 +55,12 @@ def _invalid(_):
 def verify(rows, payload):
     """Return parsed status, valid positive witnesses, and complete certificate."""
     invalid = (None, False, False)
+    if not isinstance(rows,(list,tuple)) or len(rows)!=3:
+        return invalid
+    for row in rows:
+        if (not isinstance(row,(tuple,list)) or len(row)>len(IDS) or
+                any(type(i)!=int or i not in IDS for i in row) or sorted(set(row))!=list(row)):
+            return invalid
     if type(payload) is not bytes or len(payload) > 512 or not payload.isascii():
         return invalid
     try:

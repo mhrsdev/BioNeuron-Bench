@@ -139,3 +139,33 @@ jobs:
           timeout 240s python -I -B -m bioneuron_bench.nec_repeat first second --source learner.py --out repeat.json
           cd "$GITHUB_WORKSPACE"
           python -B -m audit.nec_repeat "$RUNNER_TEMP/edited"
+  installed-wheel:
+    if: github.ref == 'refs/heads/develop/experimental-nec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      RG1_FULL_FIXTURE: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Check the installed wheel with all extras
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/reviewed-install"
+          py="$RUNNER_TEMP/reviewed-install/bin/python"
+          "$py" -I -B -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheel" .
+          wheels=("$RUNNER_TEMP"/wheel/bioneuron_bench-*.whl)
+          test "${#wheels[@]}" -eq 1 && test -f "${wheels[0]}" || exit 1
+          sha256sum "${wheels[0]}"
+          "$py" -I -B -m pip install --only-binary=:all: numpy==2.2.6 psutil==7.0.0 jsonschema==4.25.1 "${wheels[0]}[studio,gate,measured]"
+          "$py" -I -B -m pip check
+          timeout 240s "$py" -I -B audit/compatibility_tests.py 2>&1 | tee "$RUNNER_TEMP/installed.log"
+          grep -Fx 'OK' "$RUNNER_TEMP/installed.log"

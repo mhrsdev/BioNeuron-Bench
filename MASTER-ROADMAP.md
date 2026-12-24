@@ -1,8 +1,21 @@
 # BioNeuron-Bench | Master roadmap
 
-**23 December 2026 · Candidate work only.** This register covers the public benchmark. No entrant or external research project sets these rules or supplies its own final approval. A tested fixture is evidence about that implementation and scope alone. The next stable target is v1.0.0, contingent on the [acceptance ledger](docs/EXTREME_GATES.md), independent review, agreement on the new formula and an operable judge. No official BNS, ranking or comparative claim is issued.
+**24 December 2026 · Candidate work only.** This register covers the public benchmark. No entrant or external research project sets these rules or supplies its own final approval. A tested fixture is evidence about that implementation and scope alone. The next stable target is v1.0.0, contingent on the [acceptance ledger](docs/EXTREME_GATES.md), independent review, agreement on the new formula and an operable judge. No official BNS, ranking or comparative claim is issued.
 
-## Revision map
+## 24 December 2026 · Development checkpoint
+
+The [release candidate](https://github.com/mhrsdev/BioNeuron-Bench/releases/tag/v1.0.0-rc.1) points to `6b920a3` on `develop/extreme-v1`. The [subsequent work reviewed here](https://github.com/mhrsdev/BioNeuron-Bench/tree/fb1c56ac5ac64db02da40280671b32deb3941055) is on `develop/experimental-nec`. Its [Linux integration check](https://github.com/mhrsdev/BioNeuron-Bench/actions/runs/51481602821) passed. The original [rules](RULES.md) remain unchanged. Assent to those rules leaves approval of new formulas, datasets, measurement limits and judging procedures open.
+
+**Stable release remains blocked.** The [D1 inventory](docs/RELEASE_SCOPE.md) has 37 endpoints, 12 levels and five replicate indices per panel. Zero of the required 2,220 rows have verified adjudication. The [D2 proposal](docs/NEC_BNS.md) adds continuous performance within the Grand category. The proposals require separate review. Their counts and the earlier [X1a gates](docs/EXTREME_GATES.md) are not interchangeable. Missing evidence stays unavailable.
+
+| Decision | Verified development evidence | Remaining acceptance work |
+|---|---|---|
+| Participant workflow | [Evidence index](docs/PARTICIPANT_SUMMARY.md) checks the original offline formats, separates absent tracks, and binds declared sources. The [stream](docs/PARTICIPANT_STREAMS.md) and [paired-input](docs/PARTICIPANT_PAIRS.md) checks preserve distinct denominators. | Demonstrate shared model state and weights under independent execution. Separate reference controls and aggregate receipts cannot establish that identity. |
+| Learning and shortcuts | [Delayed order](docs/TEMPORAL_STREAM.md), [autonomous forecasting](docs/AUTONOMOUS_SEQUENCE.md), [randomized retrieval](docs/HORIZON_RANDOM.md) and [interventions](docs/CAUSAL_WORLDS.md) expose dependence on input order, coverage, task-specific rules and memory. | Validate new withheld structures, identify ambiguous cases, and distinguish retrieval from learning under matched access budgets. |
+| Sensory and biological evidence | [Paired speech and handwriting](docs/AGREEMENT.md) and [masked interaction](docs/INTERACTION.md) reuse the same development items. [Synthetic pulses](docs/DENDRITIC_CONTROLS.md) test mechanisms. Both measured pilots stopped at their [calibration](docs/MEASURED_VOLTAGE.md) or [census](docs/MEASURED_COHORT.md) gates. | Establish natural alignment and independent validation sets. Resolve biological eligibility and reference quality before collecting scores. |
+| Measurement and trust | [Meter checks](docs/NEC_METER.md) and [observer impact](docs/NEC_OBSERVER.md) characterize sampling. The [receipt validator](docs/NEC_RELEASE_GATE.md) preserves the blocked state even on a successful synthetic verification. | Calibrate energy and hardware limits, isolate untrusted code, and obtain independent attestations. Freeze the approved protocol and submission before a judge draws fresh worlds. |
+
+## Historical revision map · 23 December 2026
 
 Reviewed the public ancestry through `af4fdde`, including failed screens and superseded arithmetic. [First alpha](https://github.com/mhrsdev/BioNeuron-Bench/releases/tag/v0.1.0-alpha.1) and main retain `d4616e8`. [Second alpha](https://github.com/mhrsdev/BioNeuron-Bench/releases/tag/v0.2.0-alpha.1) preserves `9fa2ec8` on develop/post-alpha. The label audit branch develop/feedback-controls ended at `18013dc`. Subsequent experiments live on develop/extreme-v1. Read [setup and replay](docs/EXTREME_START.md) and record the commit. A Python package version does not identify a development checkout.
 

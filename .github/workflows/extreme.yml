@@ -76,6 +76,18 @@ jobs:
           timeout 120s python -I -B -m bioneuron_bench.participant verify external --source learner.py
           python -I -B "$GITHUB_WORKSPACE/audit/participant.py" .
           cd ..
+          mkdir cx5
+          cd cx5
+          timeout 120s python -I -B -m bioneuron_bench.participant streams demo demo
+          timeout 120s python -I -B -m bioneuron_bench.participant streams verify demo
+          python -I -B -m bioneuron_bench.participant streams init learner.py
+          python -I -B -c "from pathlib import Path; from bioneuron_bench.participant_streams import TEMPLATE; t=Path('learner.py').read_bytes(); s=b'Driven, Autonomous, source=__file__'; assert t==TEMPLATE and t.count(s)==1; Path('decline.py').write_bytes(t.replace(s,b'Driven, Decline, source=__file__'))"
+          timeout 120s python -I -B learner.py external
+          timeout 120s python -I -B -m bioneuron_bench.participant streams verify external --source learner.py
+          timeout 120s python -I -B decline.py omitted
+          timeout 120s python -I -B -m bioneuron_bench.participant streams verify omitted --source decline.py
+          python -I -B "$GITHUB_WORKSPACE/audit/participant_streams.py" .
+          cd ..
           python -I -B -m bioneuron_bench.dendritic init pulses.py
           cmp pulses.py "$GITHUB_WORKSPACE/bioneuron_bench/dendritic_starter.py"
           timeout 120s python -I -B pulses.py --out external.json

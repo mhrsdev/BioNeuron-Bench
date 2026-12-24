@@ -28,6 +28,15 @@ python -I -B -m bioneuron_bench.release_scope verify docs/release-scope --checko
 
 The first two commands use the installed inventory. The third also checks the source tree and evidence files against the inventory.
 
+### Check streaming predictions
+
+Use the [streaming starter](docs/PARTICIPANT_STREAMS.md) to try TS2 and AS1 in a fresh directory after installation. The HTML and Markdown reports separate the response positions from the intervening permutation symbols. Verification replays the data without importing the submitted model.
+
+```sh
+python -I -B -m bioneuron_bench.participant streams demo stream-demo
+python -I -B -m bioneuron_bench.participant streams verify stream-demo
+```
+
 ### Try the two-panel demo
 
 Run the [participant workflow](docs/PARTICIPANT.md) from the installed development wheel in a fresh working directory.

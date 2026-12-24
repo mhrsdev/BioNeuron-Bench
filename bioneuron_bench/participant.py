@@ -261,6 +261,10 @@ def verify(path,source=None):
 
 
 def main():
+    import sys
+    if sys.argv[1:2]==["streams"]:
+        from .participant_streams import main as stream_cli
+        return stream_cli(sys.argv[2:])
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action",required=True)
     for name in ("init","demo","verify"):

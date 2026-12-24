@@ -1,5 +1,7 @@
 # CX4 · One trusted workflow for two development panels
 
+For driven and raw-symbol trajectories, see the [streaming companion](PARTICIPANT_STREAMS.md). Use each guide’s pinned source for its original evidence.
+
 Development registration. [CR1](CAUSAL_WORLDS.md) exposes an intervention view and fixed procedures. [HR2](HORIZON_RANDOM.md) exposes a stateful Python callback. The [NEC custom bridge](NEC_CUSTOM.md) serves other observations and cannot adjudicate these responses. CX4 will reuse the original exposure generators, HR2 response checks and existing file guards. It will produce no new benchmark score, combined accuracy or ranking. Neither exposure generator nor prior evidence changes.
 
 ## Clean installation check

@@ -1,0 +1,18 @@
+# XC2 • Optional complete X1a prediction record
+
+## Registered contract
+
+[XC1](X1A_CUSTOM_CHECK.md) verifies the scored ledger but cannot establish the prediction hash in a cell containing writes. For **new public development runs only**, observe each prediction at the adapter interface and write one byte per event, including unscored writes. The released runner, scoring, five native report files, existing datasets and earlier results stay unchanged. Missing past responses cannot be recovered.
+
+**Trusted capture.** Use one or more reviewed, uniquely named custom factories in the explicit XC1 order. Wrap their reset, predict and learn methods without giving them any additional fields, future events or labels. Forward synchronization and resource declarations. Restrict this helper to custom models. It is not a replacement for the built-in reference runner's factory-specific checks. The optional observation introduces time, storage and I/O overhead. The resulting timing is unsuitable for direct comparison with uninstrumented runs.
+
+Create a fresh folder with native output in `report/`, a flat `predictions.bin` in model, world, track, level and tick order, and `capture.json` written last. Only integer classes 0–3 are valid bytes. The canonical manifest binds the declared scope, exact native report digest, byte stream digest, callback chronology digest and reset, prediction and update counts. Retain its SHA-256 independently. An interrupted run without a complete, matching manifest is invalid.
+
+**Chronology.** Start SHA-256 with ASCII `XC2/1` and a line feed, then the canonical JSON scope and line feed. Scope fields are models, tracks and feedback in the exact requested order. Use ASCII marker bytes, little-endian unsigned 32-bit ticks and seeds, one-byte class labels and 40 little-endian signed 16-bit input coordinates. A reset R records seed, width and class count, the latter two as single bytes. A prediction P records current tick, observation and committed prediction. Each delayed feedback L follows the corresponding current prediction and records current tick, original tick, originally presented observation and released class. The Grand clock continues across levels. Other tracks reset per cell. Preserve all due updates in original order.
+
+**Data-only verification.** Require the expected inventory, feedback and independently supplied manifest digest. Reuse the XC1 verifier, then regenerate event and release order from the installed public generator. Check each recorded prediction against every available scored row and the full native per-cell digest. Require exact length, exact chronology, bounded regular files and a stable local directory. Never load a submission or execute report content. A caller who regenerates all files and pins can fabricate consistency. Pinning is not operator authentication or evidence of genuine internal learning, isolation, real resets or truthful costs. No combined score or eligibility.
+
+## Prospective checks
+
+* Use small controlled fixtures for omitted, inserted, reordered and invalid bytes, changed scored or unscored answers, a stale pin, metadata and chronology changes. Include repinned mutations. Exercise interrupted capture and delayed-feedback order.
+* After source review, use one clean installed CP2 environment and the XC1 trusted Frequency control once with all four tracks, partial feedback and the original five public worlds. Verify independently in a different process without the control. Check native scored events against the existing XC1 digest and compare native prediction digests without changing XC1. Measure sidecar storage in bytes. Bound each invocation to one CPU thread and 240 seconds. Retain any failure.

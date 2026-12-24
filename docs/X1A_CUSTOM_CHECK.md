@@ -1,0 +1,15 @@
+# XC1 • Data-only checks for custom X1a reports
+
+## Registered scope
+
+[The public X1a API](EXTREME_START.md) accepts trusted local factories. The [existing reference replay](../audit/extreme_replay.py) checks fixed panels and can compare specified control decisions. XC1 reuses its schedule reconstruction for **consistency only**. A model name supplied in an expected panel is a label, never an identity check, even when identical to a control name. No participant module, serialized object, network source or report-provided path may be loaded as executable code. Use a reviewed checkout, independent trusted installation and stable local files. No judge, ranking or BNS.
+
+The caller must state the ordered model IDs, ordered tracks and feedback policy out of band. Support one through nine distinct X1a identifiers and any nonempty ordered subset of composition, memory, adaptation and grand. Require all five public worlds and twelve levels. Validate the fixed five-file layout with bounded regular files, no links, unique JSON keys, finite numbers and exact types. Compare scored events in order with the regenerated inputs, phases, labels, depths, ticks and permitted feedback releases. Validate complete input hashes, cell lengths, update counts, confusion matrices, prevalence, phase rates, pooled accuracy, equal-phase accuracy, signed diagnostics, quarter curves and the world interval. Reconstruct the three human-facing exports with the trusted renderer in a fresh temporary directory and compare raw bytes, never opening HTML in a browser.
+
+**Evidence limits.** Writes are absent from the scored ledger. A hash over every predicted class can only be checked in a cell with no unscored writes. On other cells validate the hash format and report the missing coverage. Still check the full schedule and every scored response. Never reconstruct absent predictions, infer actual feedback handling, authenticate the adapter or certify causality, hidden state, weights, resets, latency or resources. The claims about costs and environment remain unverified. A consistent fabricated ledger is possible.
+
+## Planned checks
+
+* Reject changed scored classes, Boolean or fractional labels, timing of releases, order, truncation, duplicate JSON keys, nonfinite data, altered metrics and digests, inventory mismatch and modified display files. Include changes with recomputed file digests and explicitly test the uncheckable unscored case.
+* Run the existing installed development wheel from [CP2](COMPATIBILITY_EXTRAS.md) outside the checkout. Generate a single trusted input-blind frequency baseline as in the X1a guide with all four tracks and partial feedback. In a separate process, verify the folder with no adapter supplied. Reuse the two archived [CP1](COMPATIBILITY.md) composition and adaptation report folders read-only to exercise both versions without new panels.
+* One thread and a 240-second limit per invocation. Preserve failures and record exact counts. No participant submissions, hidden examples or external datasets.

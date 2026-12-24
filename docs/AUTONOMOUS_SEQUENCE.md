@@ -19,3 +19,51 @@ Use six matched streaming controls. (1) A uniform consistent-table predictor enu
 * Public factory receives the number of groups. Its step method sees the current symbol and nothing else. Log decisions before exposing the next symbol. No reset within a stream. A constructor may declare unsupported with null counts. Reject invalid predictions, source exposure drift, empty consistent-table set on a fixed stream or errors where only one matching table remains on the fixed stream. Verify all 576 tables independently for row/column balance, and verify shared permutation exposures and identical non-response performance across controls. Never discard a symmetric or hard world.
 * Report all transitions, response confusion, first 16 and subsequent 240 response accuracies, first and repeated ordered-context counts, prefix and reply hashes, and candidate uncertainty before every response. Report means and descriptive paired 95% intervals by level for fixed and fresh accuracy, fixed minus fresh and ordered minus sorted, using all 3,125 size-five resamples of worlds with replacement, sorted indices 78 and 3046. No independent-symbol inference. Slot timing, specific roles and hypothesis class are known priors. This is not open-domain prediction or proof of learned causal structure.
 * Freeze source and off-panel tests before one registered run, one CPU thread, 120-second supervisor timeout. Report actual command counts, harness duration and process peak working set separately. Model memory, GPU attribution and energy unavailable. Keep the deterministic receipt and the prior coverage evidence unchanged apart from updating the evaluator fingerprint.
+
+## Results
+
+[Preregistered design](https://github.com/mhrsdev/BioNeuron-Bench/blob/f845b17d65a978d7113bd82a74cba40ac9743a9e/docs/AUTONOMOUS_SEQUENCE.md) · [frozen source](https://github.com/mhrsdev/BioNeuron-Bench/blob/9af2f504603dedb6052bdd4b26aaad81758f512f/bioneuron_bench/autonomous_stream.py) · [deterministic output](extreme-demo/autonomous.json)
+
+**On the critical response positions, the consistent-table procedure got 98.59% on fixed streams and 24.73% on fresh streams. Across every transition those rates were 53.57% and 51.18%.** Most transitions belonged to the permutations. Their predictable structure dominates the all-transition average. The timing of the scored response is inferable from known alignment, even though there is no explicit marker.
+
+Each entry is a count of correct next-symbol decisions. The first two columns cover every transition and the others isolate the critical response positions. Each stream contributes 256 critical positions but longer streams contribute more to the transition total.
+
+| Procedure | Fixed, all 476,100 | Fresh, all 476,100 | Fixed, critical 15,360 | Fresh, critical 15,360 |
+|---|---:|---:|---:|---:|
+| Consistent tables | 255,033 | 243,687 | 15,144 | 3,798 |
+| Ordered empirical | 254,529 | 243,694 | 14,640 | 3,805 |
+| Sorted empirical | 250,958 | 243,652 | 11,069 | 3,763 |
+| First role only | 243,796 | 243,727 | 3,907 | 3,838 |
+| Bag | 243,775 | 243,695 | 3,886 | 3,806 |
+| Cycle | 243,794 | 243,708 | 3,905 | 3,819 |
+
+* **Learnability.** All 60 fixed streams eventually visited every ordered pair. Of the 960 first visits, 744 responses were predicted correctly by the disclosed table family versus 240 by the empirical ordered table. Both had 14,400 correct predictions on the 14,400 repeats. These are first visits to pairs within a fixed rule, not transfer to an unknown family. Separately, over the first 16 blocks of each fixed stream, the counts were 744 and 494 of 960, respectively.
+* **Ambiguity.** Before each fixed response, the candidate set had one member on 14,834 occasions and more than one on 526. None were empty. Several candidate tables can agree on a given answer. On fresh streams, 15,113 candidate sets were empty, seven had one member and 240 had more than one. A singleton therefore does not ensure correct predictions outside the hypothesis class.
+* **Order.** The expected unordered ceiling averaged 74.27% across sampled tables. Eight of 60 draws were symmetric, so order was dispensable for those tables. None were excluded. The empirical ordered-minus-sorted gap at level 12 was 27.34 percentage points on fixed streams (descriptive interval 22.42–32.50) and 0.08 points on fresh streams (−2.19 to 2.50). The ceiling assumes a known table and describes an expectation, not a guaranteed finite-sample limit.
+
+All controls shared 239,889 correct noncritical predictions out of 460,740 within each condition, about 52.07%. The acquisition made 5,713,920 calls and scored 5,713,200 transitions across the six procedures. On the local Windows installation generation, checks, scoring and writing used 11.895 seconds elapsed, 11.859 seconds CPU and 38,961,152 bytes peak process working set. These costs include explicit table storage, counters and the harness. No per-model physical comparison, biological interpretation, accepted score or claim of arbitrary sequence induction follows.
+
+## Trusted Python path
+
+The caller supplies the factory directly. A fresh object receives only the group count at initialization and then one integer per step. The current symbol becomes available only after the preceding guess is scored. Raising `bioneuron_bench.api.Unsupported` in the constructor marks that capability unavailable. Later errors fail evaluation. A trusted local example simply repeats the current symbol.
+
+```python
+from bioneuron_bench.autonomous_stream import evaluate
+
+class Repeat:
+    def __init__(self, groups):
+        pass
+    def step(self, x):
+        return x
+
+print(evaluate(Repeat, level=1, world=88, condition="fixed"))
+```
+
+Use levels 1–12, worlds 0–4 and both `"fixed"` and `"fresh"` for the full schedule. There is no innovation argument. Public data and a trusted process do not defend against programs designed to reconstruct generator draws or inspect evaluator state.
+
+```sh
+python -B -m unittest discover -s tests -p test_autonomous_stream.py
+python -B -m bioneuron_bench.autonomous_stream replay-as1.json
+```
+
+Use a new output file and matching CPython 3.12. The receipt SHA-256 is `fd15555cddb2f5ccdc092487b5412c08399476a864ffd8964e3fa4a321d33c6a`. Each tape digest hashes symbols in order, one byte per value. Prefix digests omit response symbols. Prediction digests include the last unscored guess. The `candidates` list counts possible tables before each critical response. [Coverage](RELEASE_SCOPE.md) remains unchanged.

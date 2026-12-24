@@ -30,6 +30,18 @@ python -I -B -m bioneuron_bench.release_scope verify docs/release-scope --checko
 
 The first two commands use the installed inventory. The third also checks the source tree and evidence files against the inventory.
 
+### Review several reports together
+
+The [participant evidence index](docs/PARTICIPANT_SUMMARY.md) checks complete report folders and keeps each test’s denominator visible. It does not produce a combined score. To try it with the built-in controls, place your two-panel demo in `bundle/cx4` and streaming demo in `bundle/cx5`. Use the same installed revision for both.
+
+```sh
+python -I -B -m bioneuron_bench.participant summary pin bundle plan.json --model reference-suite --version CX7-v1
+python -I -B -m bioneuron_bench.participant summary build bundle plan.json overview
+python -I -B -m bioneuron_bench.participant summary verify bundle plan.json overview
+```
+
+Open `overview/index.html` for the comparison. Each absent track has a separate row. The guide covers source binding for custom models and the extra inputs needed for paired reports.
+
 ### Compare independent speech and image inputs
 
 The [paired-input guide](docs/PARTICIPANT_PAIRS.md) explains how to check your own local inputs or the approved AV2 development split. Once you have prepared a local folder with a `manifest.json` and permitted data, run the following commands from the installed development environment.

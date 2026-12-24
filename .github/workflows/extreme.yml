@@ -97,6 +97,15 @@ jobs:
           timeout 120s python -I -B -m bioneuron_bench.participant streams verify omitted --source decline.py
           python -I -B "$GITHUB_WORKSPACE/audit/participant_streams.py" .
           cd ..
+          mkdir -p cx7/bundle
+          cp -R cx4/demo cx7/bundle/cx4
+          cp -R cx5/demo cx7/bundle/cx5
+          cd cx7
+          python -I -B -m bioneuron_bench.participant summary pin bundle plan.json --model reference-suite --version CX7-v1
+          timeout 240s python -I -B -m bioneuron_bench.participant summary build bundle plan.json out
+          timeout 240s python -I -B -m bioneuron_bench.participant summary verify bundle plan.json out
+          python -I -B "$GITHUB_WORKSPACE/audit/participant_summary.py" bundle plan.json out
+          cd ..
           python -I -B -m bioneuron_bench.dendritic init pulses.py
           cmp pulses.py "$GITHUB_WORKSPACE/bioneuron_bench/dendritic_starter.py"
           timeout 120s python -I -B pulses.py --out external.json

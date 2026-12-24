@@ -1,0 +1,13 @@
+# BI1 • Identify an installed development build before the first run
+
+## Registered design
+
+The three retained development wheels in [POS2](PARTICIPANT_RECOVERY.md) carry the same version label and different scope digests. The [SC1 inventory](RELEASE_SCOPE.md) validates evaluator sources, while POS2 starts from a retained plan and an exact wheel. A new participant may have neither. Provide a standalone checkout command to inspect an existing installation, compare it with the reviewed checkout and verify an externally retained build or scope digest before generating any results.
+
+Use only standard Python and reviewed checkout audit helpers. Read installed package bytes and distribution metadata without importing benchmark code or running adapters. Require an isolated, non-editable virtual environment with one distribution, staged regular files, bounded sizes and no ambiguous package layout. Read the canonical embedded SC1 lock and reconstruct its normalized package mapping with the original CRLF-to-LF rule. Check installation record hashes and sizes for the Python package, schemas and required distribution metadata. Do not print local paths, install URLs or user identifiers.
+
+Keep the original SC1 digest unchanged. Distinguish it from a separate BI1 build fingerprint over exact package byte hashes and distribution metadata hashes. Pin the latter by hashing canonical sorted compact ASCII JSON of a mapping with fields `format` (BI1), `version` (installed distribution version), `package` (relative Python and schema paths including the lock) and `metadata` (METADATA, WHEEL and entry_points.txt). Avoid installer-specific RECORD bytes, launchers, bytecode, absolute paths, cache state and direct URL records. A rebuild can change the fingerprint while retaining the same SC1 scope. The wheel archive digest stays a third distinct pin. No identity attestation, submission admission or official score.
+
+### Planned exercises
+
+Use the retained reviewed CX7, CX8 and CP2 installations, followed by a fresh offline build and installation of the README development path with studio support. Check stable repeat display and exact expected-pin verification, require wrong-pin rejection and reject the earlier scopes against the current checkout. Include corrupted record, source/metadata drift, missing files, noncanonical lock and ambiguity fixtures. Run [installed route discovery](PARTICIPANT_COMMANDS.md) on the fresh environment without model or data access. Keep all previous wheels, installation trees, public locks and release policies untouched. Each test command has one thread and a 240-second bound.

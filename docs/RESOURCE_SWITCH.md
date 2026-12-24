@@ -49,3 +49,52 @@ The starter implements one particular learning rule. The source hash identifies 
 Each row has 30 consecutive bins of 64 decisions. In a bin, the seven counts are correct on the active rule, correct against A, correct against B, exact zero drives, A/B agreements, active hits when the rules agree, and active hits when they disagree. Divide the final two counts by their own agreement and disagreement denominators. A zero denominator leaves the conditional rate undefined. When A and B agree, accuracy cannot distinguish the two rules.
 
 The last two bins of each ten-bin phase receive no feedback. These are **withheld-label windows**. Hidden state continues to advance, and the first-bin estimate on returning to A already includes 64 online decisions. Relearning affects that estimate. Digests use one byte per prediction (1 positive, 0 negative) and native float64 spike then clip arrays per tick. Exact hidden digests are meaningful within a matching numerical environment. Array, operation and time counts apply to one full run of the arm. Timing includes validation and hashing. The numerical budget excludes scratch clearing, copies, checks, Python overhead and allocations internal to libraries.
+
+## Outcome
+
+The switch reduced early accuracy in every comparison. The gap narrowed over the next 448 training steps, but a narrower gap does not establish full recovery. At width 256 with spike features, the switched model rose from 50.00% to 70.00% while the stable model rose from 72.03% to 76.02%. The adjusted improvement was +16.02 percentage points. **The switched model still finished the training phase 6.02 points behind.**
+
+### Phase 2 learning curves
+
+Each cell is percent correct during one consecutive 64-step training bin (1,280 decisions across 20 worlds). The stable task stays on A and the switched task receives B. Each model continues from its earlier state. All ten bins for all three phases, including the withheld windows, are in the [aggregate record](extreme-demo/resource-switch.json).
+
+| Width and feature | Schedule | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64 spike | stable | 63.9 | 65.9 | 65.1 | 64.8 | 67.9 | 68.1 | 67.2 | 68.0 |
+| 64 spike | switch | 49.1 | 57.3 | 56.3 | 57.7 | 59.5 | 63.1 | 63.4 | 64.6 |
+| 64 clip | stable | 60.0 | 62.1 | 64.8 | 60.2 | 64.0 | 63.7 | 64.1 | 64.8 |
+| 64 clip | switch | 50.7 | 53.4 | 55.3 | 54.7 | 57.2 | 58.4 | 63.7 | 62.3 |
+| 256 spike | stable | 72.0 | 72.7 | 72.3 | 74.5 | 71.5 | 75.0 | 74.7 | 76.0 |
+| 256 spike | switch | 50.0 | 54.1 | 57.7 | 59.1 | 62.1 | 66.9 | 68.6 | 70.0 |
+| 256 clip | stable | 63.6 | 63.7 | 67.3 | 66.2 | 66.8 | 69.9 | 68.1 | 69.6 |
+| 256 clip | switch | 48.7 | 51.6 | 54.6 | 55.8 | 59.2 | 59.8 | 65.6 | 65.6 |
+
+### Paired changes
+
+All gaps are switched minus stable in percentage points. The primary contrast subtracts the initial gap from the late gap. The return column is the gap on the first 64 positions after switching back to A. The intervals resample matched worlds and carry no adjustment for multiple comparisons.
+
+| H | Feature | Initial | Late | Primary [95% interval] | Return [95% interval] |
+|---:|---|---:|---:|---:|---:|
+| 64 | spike | −14.77 | −3.36 | +11.41 [5.78, 17.34] | −9.61 [−13.13, −6.25] |
+| 64 | clip | −9.30 | −2.50 | +6.80 [−0.16, 13.20] | −12.03 [−14.14, −9.84] |
+| 256 | spike | −22.03 | −6.02 | +16.02 [11.80, 20.23] | −13.28 [−16.09, −10.39] |
+| 256 | clip | −14.92 | −3.98 | +10.94 [6.80, 14.69] | −11.41 [−13.98, −8.83] |
+
+### Did the active rule matter?
+
+During the switched phase's withheld window, A and B gave identical labels on 1,296 of 2,560 decisions. Only the remaining 1,264 distinguish following B from continuing to follow A.
+
+| H | Feature | All B probes | A and B agree | A and B differ | Median full switched loop |
+|---:|---|---:|---:|---:|---:|
+| 64 | spike | 64.02% | 72.38% | 55.46% | 37.62 ms |
+| 64 | clip | 60.90% | 66.67% | 54.98% | 37.37 ms |
+| 256 | spike | 69.41% | 82.64% | 55.85% | 44.07 ms |
+| 256 | clip | 63.83% | 73.61% | 53.80% | 43.85 ms |
+
+Performance was substantially lower on the distinguishing cases. These splits reuse the same observations. The teaching rule and the grading target change simultaneously. The shared prefix and the stable control isolate a schedule effect within this specific experiment.
+
+The 160 arms used 307,200 decisions and 245,760 authorized learning calls. The full evaluator allocation is 7,232 or 28,928 array bytes per arm. The readout declarations match the reviewed starter's dense arithmetic. Callback transients, host overhead, and checks are outside that budget. Timings include observer costs. There is no hardware or energy ranking.
+
+Protocol `5930c95fa57a2a27163f1ff4d122e01998a5eff7`, clean install `78c3857d118aa95332ef4142f6a6a4ad307d1af5`, reviewed starter SHA-256 `d1434e292567ddbff1043a146b79ad43fdca05fecaa29f1247f8ddfc379f763d`, receipt SHA-256 `0061eb1da337b2e32f3777267aeee54c711093697b0b149de002b681693e2607`.
+
+[Independent verification](../audit/resource_switch.py) reproduced all 307,200 decisions and paired estimates. On the original numerical stack all 160 native hidden activity hashes matched. Run `python -I -B audit/resource_switch.py` to check this retained record. This check covers the supplied starter only.

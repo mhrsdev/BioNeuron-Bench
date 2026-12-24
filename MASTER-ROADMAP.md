@@ -2,6 +2,10 @@
 
 **24 December 2026 · Candidate work only.** This register covers the public benchmark. No entrant or external research project sets these rules or supplies its own final approval. A tested fixture is evidence about that implementation and scope alone. The next stable target is v1.0.0, contingent on the [acceptance ledger](docs/EXTREME_GATES.md), independent review, agreement on the new formula and an operable judge. No official BNS, ranking or comparative claim is issued.
 
+## Additional development evidence · 24 December 2026
+
+[Continual edits](docs/CONTINUAL_EDIT.md) and [rule induction](docs/CONTINUAL_INDUCTION.md) feed the [continual participant workflow](docs/PARTICIPANT_CONTINUAL.md). The summary can preserve coverage for this optional track. A correct answer on every attempted query can coexist with low coverage. Report both. [Fixed resource envelopes](docs/RESOURCE_PARITY.md) and [rule switches](docs/RESOURCE_SWITCH.md) now have independently replayable synthetic records. These do not establish a hardware or energy advantage. Use the [reproduction checklist](docs/REPRODUCIBILITY_CHECKLIST.md) to distinguish retained evidence, fresh runs and independent checks. The adjudicated count remains zero.
+
 ## 24 December 2026 · Development checkpoint
 
 The [release candidate](https://github.com/mhrsdev/BioNeuron-Bench/releases/tag/v1.0.0-rc.1) points to `6b920a3` on `develop/extreme-v1`. The [subsequent work reviewed here](https://github.com/mhrsdev/BioNeuron-Bench/tree/fb1c56ac5ac64db02da40280671b32deb3941055) is on `develop/experimental-nec`. Its [Linux integration check](https://github.com/mhrsdev/BioNeuron-Bench/actions/runs/51481602821) passed. The original [rules](RULES.md) remain unchanged. Assent to those rules leaves approval of new formulas, datasets, measurement limits and judging procedures open.

@@ -45,6 +45,8 @@ python -I -B audit/scope.py
 | [CX8](PARTICIPANT_CONTINUAL.md) | Keep lifetime order, complete decision tapes and peak-byte declarations. Distinguish absent, unsupported, partially tested and abstaining. Retain successes per scheduled decision and correct per answer. Zero answers imply undefined conditional accuracy. |
 | [ER1](RESOURCE_PARITY.md) | Standalone readout-control evidence. Use `python -I -B audit/resource_parity.py` for the archived public panel under the pinned numerical environment. Do not pool it with participant scores. |
 
+[ER2](RESOURCE_SWITCH.md) is a separate task-switch readout experiment with a trusted participant callback. Require the first-phase pairing, observed activations, update schedule, agreement versus disagreement counts and declared cost limits. Treat callback operating costs as declared even when a reviewed starter passes.
+
 For a CX7 replay without paired inputs, substitute actual local paths for the three placeholders. Use a separate writable scratch location for verification. Add the [required paired input arguments](PARTICIPANT_SUMMARY.md) to the first command if CX6 is present.
 
 ```sh
@@ -52,7 +54,7 @@ python -I -B -m bioneuron_bench.participant summary verify BUNDLE PLAN OUTPUT
 python -I -B audit/participant_summary.py BUNDLE PLAN OUTPUT
 ```
 
-Confirm that the independent calculator in the selected revision accepts every included track. The original CX7 calculator supports CX2, CX4, CX5 and CX6 only. For the Admitted-128 CX8 starter, the dedicated `python -I -B audit/participant_continual.py SMOKE_ROOT` checks the expected `bundle`, `plan.json` and `out` arrangement. A starter-specific check cannot validate another learner. If a mixed bundle is unsupported by the selected audit, label the independent mixed check unavailable. Do not remove a track from a pinned bundle to produce a passing result.
+Confirm that the independent calculator in the selected revision accepts every included track. The extended CX7 calculator accepts optional CX8 rows alongside the original CX2, CX4, CX5 and CX6 inventory. It was checked on separate retained packets of 184 CX8 index rows, 93 demonstration rows and four declared rows. No single mixed participant was evaluated across all tracks. For the Admitted-128 CX8 starter, the dedicated `python -I -B audit/participant_continual.py SMOKE_ROOT` checks the expected `bundle`, `plan.json` and `out` arrangement. A starter-specific check cannot validate another learner. If a mixed bundle is unsupported by the selected audit, label the independent mixed check unavailable. Do not remove a track from a pinned bundle to produce a passing result.
 
 ## 5. Record independent findings
 

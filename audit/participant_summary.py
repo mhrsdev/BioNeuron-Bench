@@ -1,4 +1,4 @@
-"""Independent inventory, grouping and denominator audit for CX7 examples."""
+"""Independent inventory, grouping and denominator audit for CX7 examples including optional continual records."""
 import csv,json,sys
 from collections import defaultdict
 from hashlib import sha256
@@ -12,7 +12,7 @@ def audit(root,plan,output):
     report=json.loads((output/'results.json').read_bytes())
     assert report['plan']==pin and report['pin']==sha256(plan.read_bytes().rstrip(b'\n')).hexdigest()
     assert report['eligible'] is False and report['official'] is False and report['score'] is None
-    assert set(pin['tracks'])==TRACKS.intersection(p.name for p in root.iterdir())
+    assert set(pin['tracks'])==(TRACKS|{'cx8'}).intersection(p.name for p in root.iterdir())
     if pin['mode']=='declared':
         assert pin['common_source']==sha256((root/'model.py').read_bytes()).hexdigest()
     wanted=defaultdict(list)
@@ -33,10 +33,14 @@ def audit(root,plan,output):
                 if x['panel']=='AS1' and x['status']=='tested':
                     assert x['n']==x['transitions']-x['filler_n']
                     assert x['correct']==x['transition_hits']-x['filler_hits']
+            elif k=='cx8':
+                address=(k,x['protocol'],x['condition']+'.'+x['phase'],x['tasks'])
             else:
                 address=(k,'AV2',x['mask'],x['ms'])
             wanted[address].append(x)
     fields=('track','panel','condition','setting','status','tested','expected','correct','decisions','nec_signed','check')
+    extra=('answered','abstained','success','coverage','conditional') if 'cx8' in pin['tracks'] else ()
+    fields+=extra
     md=(output/'report.md').read_text(encoding='utf8')
     html=(output/'index.html').read_text(encoding='utf8')
     with (output/'cells.csv').open(encoding='utf8',newline='') as f:
@@ -45,9 +49,9 @@ def audit(root,plan,output):
     assert len(report['rows'])==len(csvrows)==len(wanted)+len(absent)+('cx2' in pin['tracks'])
     for row,table in zip(report['rows'],csvrows):
         assert row['eligible'] is False
-        expected={**row,'pin':report['pin'],**{k:pin[k] for k in ('model','version','mode')}}
+        expected={**dict.fromkeys(extra),**row,'pin':report['pin'],**{k:pin[k] for k in ('model','version','mode')}}
         assert table=={k:'' if v is None else str(v) for k,v in expected.items()}
-        text=[str(row[k]) if row[k] is not None else '—' for k in fields]
+        text=[str(row[k]) if row.get(k) is not None else '—' for k in fields]
         assert ' | '.join(text) in md
         assert '<th scope="row">'+text[0]+'</th>'+''.join('<td>'+v+'</td>' for v in text[1:]) in html
         k=row['track']
@@ -60,6 +64,25 @@ def audit(root,plan,output):
             assert row['correct'] is None and row['decisions'] is None
         else:
             rows=wanted.pop(tuple(row[f] for f in fields[:4]))
+            if k=='cx8':
+                single,=rows
+                assert row['expected']==single['expected']==20
+                assert row['tested']==single['tested']
+                assert row['status']==single['status']
+                assert row['correct']==single['correct']
+                assert row['decisions']==single['scheduled']
+                assert row['nec_signed'] is None
+                assert all(row[name]==single[name] for name in extra)
+                if row['status']=='tested':
+                    n=row['decisions']
+                    ans=row['answered']
+                    assert n==ans+row['abstained']
+                    assert row['coverage']==ans/n
+                    assert row['success']==row['correct']/n
+                    assert row['conditional']==(row['correct']/ans if ans else None)
+                else:
+                    assert all(row[f] is None for f in (*extra,'correct','decisions'))
+                continue
             assert row['expected']==len(rows)==(1 if k=='cx6' else 5)
             tested=sum(r.get('status','tested')=='tested' for r in rows)
             assert row['tested']==tested

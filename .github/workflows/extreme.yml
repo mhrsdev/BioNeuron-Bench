@@ -40,6 +40,7 @@ jobs:
           python -I -B audit/continual.py
           python -I -B audit/induction.py
           python -I -B audit/resource_parity.py
+          python -I -B audit/resource_switch.py
           python -I -B -m bioneuron_bench.alignment "$RUNNER_TEMP/av.json"
           python -B -m unittest discover -s tests -v
           python -I -c "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey"

@@ -41,3 +41,52 @@ A separate structural oracle enumerates counterfactual answers for each unlabell
 Report unconditional correct / scheduled (abstentions count as no success), answered / scheduled and selective correct / answered (null if zero), by phase. Include old-answer intrusions separately on changed dependent far queries, direct near-to-far losses among initially correct anchors, explicit state payload excluding Python overhead, prediction and update counts, visible and reply digests and total wall time. Energy unavailable. Primary comparison per size is the paired **informative minus decoy** unconditional first-check success for select minus that difference for fixed, averaged across both change and sham. Secondary contrast compares select versus ignore on changed relative to sham dependent far success under informative support. Use central 95% bootstrap intervals for both contrasts and affected far unconditional success, 5,000 resamples of whole worlds using default_rng([861032,N]).integers(20,size=(5000,20)). Do not treat arms as independent.
 
 Stop on failed oracle or schedule checks, non-identical exposure across procedures, pre-edit dependence on later change, wrong identified select answers, unresolved select guesses, unexpected exact-combination answers or ignored corrections that fail to retain the stale answer under informative support. No change to CL1 or coverage. One deterministic single-thread CPU run with 180 s timeout after independent lock, no tuning. Expose a trusted Python factory for custom local replay.
+
+## Reproduce
+
+Install this development revision, limit numerical libraries to one thread each and use a new local path.
+
+```sh
+python -I -B -m bioneuron_bench.continual_induction local-results.json
+```
+
+The [aggregate record](extreme-demo/continual-induction.json) lists phase order explicitly. In each world, `correct` and `answered` are vectors in that order. A phase has N trials except axes with 15N. The `rates` triples pool all equal-size worlds per phase and give unconditional success, coverage and conditional success. A null conditional rate means no answer was attempted. The `primary`, `secondary` and `far` triples give the paired mean or rate followed by lower and upper bootstrap endpoints. The direct loss count includes abstentions after a correct direct near probe.
+
+Each task slot charges 4 key bytes, 15 byte-valued anchors and a one-byte law mask. The direct-mapped version reserves 640 bytes. Exact charges 7 bytes per memorized triple and label. The accounting describes compact payload. It excludes Python overhead, executable rules, evaluator state and machine memory. The evaluator buffers delayed queries. One pass through the participant API requires no rewind.
+
+### Local participants
+
+```python
+from bioneuron_bench.continual_induction import Selector, evaluate
+
+def factory(seed):
+    return Selector("bounded")  # substitute only trusted local code
+
+for info in (True, False):
+    for change in (True, False):
+        print(evaluate(factory, 100, 0, info, change))
+```
+
+Implement `predict((key,row,column))` returning a built-in integer 0…7 or None to abstain, `learn((key,row,column), label)` and `payload_bytes()` returning a nonnegative integer. A factory may raise `bioneuron_bench.api.Unsupported` before the stream to decline a whole lifetime. The decision precedes any release. The visible digest concatenates a little-endian four-byte key followed by one byte each for row, column and release (255 when withheld). Reply hashes use 255 for abstention. The pre hash covers decisions from initial axes through the old anchor prediction, before the revised value is disclosed. Do not use this in-process interface to assess untrusted code.
+
+## Outcome
+
+At 1,000 tasks the full selector answered every novel first-check question correctly with informative support. With the decoy it **answered none**, so its conditional accuracy there is undefined. The fixed h=0 prior answered every time and succeeded on 25.09% in either condition. That is consistent with choosing one of four possible answers. The informative case checks identification before any change. A correct answer at this stage alone says nothing about retaining a later correction.
+
+| Tasks | Changed far queries | Fixed-prior success | Bounded successes / scheduled | Bounded 95% interval | Direct losses after a correct near answer |
+|---|---:|---:|---:|---:|---:|
+| 10 | 200 | 23.50% | 175/200 | 83.00–91.50% | 25 |
+| 100 | 2,000 | 24.60% | 615/2,000 | 30.45–31.05% | 1,385 |
+| 1,000 | 20,000 | 25.09% | 640/20,000 | 3.20–3.20% | 19,360 |
+
+The table uses informative support and changed anchors. The bounded selector answered correctly whenever it answered. Its 1,000-task success rate of **3.20%** reflects 32 retained tasks per world. Every slot was occupied in all 20 worlds, so the resampled interval collapsed. A small selective-error rate alone would hide the missing 96.80%. Elapsed time and overwrites were not isolated.
+
+* The full selector was correct throughout the informative dependent probes. Under the decoy it declined those probes while still retaining the direct answer. The exact lookup retained the direct answer in both conditions but never attempted the novel combinations.
+* The ignore control identified the law correctly. Under informative support it still produced the stale value on every changed dependent far query, including all 20,000 such queries at 1,000 tasks. Its collateral answers were intact. Under sham feedback it answered the same affected far combinations correctly.
+* Both registered contrasts were +1.00 [1.00, 1.00] at each size. The primary contrast counts abstention as no success and the fixed procedure never changes its choice of h. The secondary contrast deliberately opposes an updating rule to one that ignores the edit. These extremes follow from the family and scoring definitions. They validate the control logic and cannot establish broad reasoning, calibrated confidence, or an advantage over a different learning algorithm.
+
+With 1,000 tasks the compact state estimates were 20,000 bytes for the full selector, 640 for the bounded selector and 112,000 for exact lookup. The registered panel used 10,656,000 prediction calls and 7,548,000 feedback calls. Single-thread elapsed time including generation and bootstrap was 54.56 s, excluding startup and result encoding. These are workload counts. The arms reuse each underlying world.
+
+Protocol `3c592b48c1a02d4dd5d5e1c6ecfd8cf4493a5f96`, source `4ad069ff3c029cfdec57fc2ef414584ca1ab3043`, original receipt SHA-256 `fa0aff130d4b14098a227bc3bbcbf1e77b2a98c448f314855a0ca791e20a1cf3`.
+
+[Independent verification](../audit/induction.py) uses closed-form predictions from the latent tables and the last occupant of each slot. Run `python -I -B audit/induction.py` to check the archived evidence and intervals.

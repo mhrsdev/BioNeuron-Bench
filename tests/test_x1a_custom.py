@@ -106,6 +106,7 @@ class Custom(unittest.TestCase):
         from io import StringIO
         log = StringIO()
         row = trial(Constant(), "custom", 0, "memory", 1, "none", 0, ref[1], defaultdict(list), log)
+        row = json.loads(json.dumps(row, allow_nan=False))
         row["predictions_sha256"] = "0"*64
         got = xc.cell(row, key, ref, BytesIO(log.getvalue().encode()))
         self.assertEqual((got["events"], got["scored"]), (21, 10))

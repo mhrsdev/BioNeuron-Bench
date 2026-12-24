@@ -1,6 +1,7 @@
 """Command line interface. Only built-in public models are selectable."""
 import argparse
 import json
+from pathlib import Path
 
 from .baselines import REGISTRY
 from .engine import env, run
@@ -9,11 +10,18 @@ from .tasks import AXES, LEVELS
 
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="bioneuron-bench")
+    cli.add_argument("--version", action="version", version="%(prog)s 1.0.0")
     commands = cli.add_subparsers(dest="command",required=True)
+    commands.add_parser("evaluate",help="Run integrated reference tracks including NEC").add_argument("--out",type=Path,required=True)
+    commands.add_parser("replay",help="Verify an integrated reference run").add_argument("directory",type=Path)
+    score = commands.add_parser("score",help="Provisional D2 for a reviewed RG1 packet")
+    for name in ("bundle","trust","out"):
+        score.add_argument("--"+name,type=Path,required=True)
+    score.add_argument("--pin",required=True)
     commands.add_parser("list")
     commands.add_parser("env")
     commands.add_parser("verify").add_argument("directory")
-    exercise = commands.add_parser("run")
+    exercise = commands.add_parser("run",help="Historical seven-level diagnostic")
     exercise.add_argument("--model",choices=sorted(REGISTRY),required=True)
     exercise.add_argument("--axes",help="comma-separated axes")
     exercise.add_argument("--levels",help="comma-separated levels 1–7")
@@ -21,6 +29,19 @@ def main(argv=None):
     exercise.add_argument("--out",required=True)
     exercise.add_argument("--no-feedback",action="store_true")
     args = cli.parse_args(argv)
+    if args.command in ("evaluate","replay","score"):
+        from . import stable
+        try:
+            if args.command=="evaluate":
+                data = stable.evaluate(args.out)
+            elif args.command=="replay":
+                data = stable.verify(args.directory)
+            else:
+                data = stable.score(args.bundle,args.trust,args.pin,args.out)
+        except Exception as exc:
+            cli.error(f"Invalid or incomplete evidence or unavailable path ({type(exc).__name__})")
+        print(json.dumps({k:data[k] for k in ("software","provisional","maximum","nec_signed","official","blockers")}))
+        return 0
     if args.command=="list":
         print(json.dumps(dict(models=list(REGISTRY),axes=AXES,levels=LEVELS),indent=2))
     elif args.command=="env":

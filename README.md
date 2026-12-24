@@ -1,8 +1,29 @@
-# BioNeuron-Bench
+# BioNeuron-Bench 1.0.0
 
-**Experimental NEC-D1 and Report Studio**
+**Stable software · provisional scientific scoring · no official ranking**
 
-This branch adds a five-stage continuous challenge and local visual reports to the frozen RC. For this development build clone branch `develop/experimental-nec` and run `python -m pip install ".[studio]"` from the checkout. The wheel reports `1.0.0rc1+necd1`. The [published candidate](https://github.com/mhrsdev/BioNeuron-Bench/tree/v1.0.0-rc.1) remains separate. The [D2 experiment](docs/NEC_BNS.md) proposes different Grand Challenge evidence. It does not revise the published D1 calculation or authorize ranking.
+Install from the reviewed v1.0.0 checkout in a fresh Python 3.12 virtual environment. The reports work offline and require no downloaded datasets.
+
+```sh
+python -m pip install ".[gate]"
+bioneuron-bench --version
+bioneuron-bench evaluate --out suite
+bioneuron-bench replay suite
+```
+
+Open `suite/index.html` for the charts or use `summary.json`, `scores.csv` and `report.md`. Keep the full directory. The reference run executes all [five NEC stages](docs/NEC_BNS.md) across 20 worlds and seven arms, including sham, zero and abstention controls. It also runs [causal interventions and randomized recall](docs/PARTICIPANT.md), [four-way temporal order and autonomous forecasting](docs/PARTICIPANT_STREAMS.md) and [continual edits and induction](docs/PARTICIPANT_CONTINUAL.md). Each linked report identifies its own reference procedure. Their results cannot be pooled as one participant or substituted for missing category scores. Replay validates recorded evidence without executing the saved learner.
+
+### Score a complete reviewed submission
+
+```sh
+bioneuron-bench score --bundle reviewed --trust trust.json --pin "$TRUST_SHA256" --out provisional
+```
+
+Use the [RG1 inventory and independently obtained trust pin](docs/NEC_RELEASE_GATE.md) with review scope. The command checks signatures, commitments, complete D1 evidence, D2 panel and memory disclosure, and replays the NEC trace before calculating a **provisional** score. It rejects fixtures and incomplete packets. The [D2 formula](docs/NEC_BNS.md) combines the 12-level Grand Challenge and NEC equally within Grand, applies the weakest-category cap and reports 13 category point totals, domain profiles per 1,000 and a total out of 100,000. The reference command leaves missing scores unavailable. Both paths leave official scores null. Independent adjudication, instrumented energy and scientific approval remain outstanding.
+
+The legacy `run` and `verify` commands retain the historical seven-level diagnostic. The frozen [original alpha](https://github.com/mhrsdev/BioNeuron-Bench/tree/v0.1.0-alpha.1) and [release candidate](https://github.com/mhrsdev/BioNeuron-Bench/tree/v1.0.0-rc.1) remain separately reproducible. Install `.[studio]` for optional visualization tools.
+
+## Additional tools and evidence
 
 After installation, run `python -I -B audit/build_identity.py --checkout .` from the reviewed checkout in your virtual environment. Keep the [build and scope identifiers](docs/BUILD_IDENTITY.md) with your reports. Several development builds share the same version label.
 

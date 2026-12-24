@@ -1,7 +1,7 @@
 name: Public policy and reference tests
 on:
   push:
-    branches: [main]
+    branches: [main, develop/experimental-nec]
   pull_request:
 permissions:
   contents: read
@@ -33,11 +33,24 @@ jobs:
         run: |
           lock=$(bioneuron-submit sample --commit "$GITHUB_SHA" --out submission)
           bioneuron-submit validate submission --expect "$lock"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          ref: d4616e8b330a832df986edcc4073a2f1184e2fde
+          path: .history/alpha1
       - run: python -I -B audit/freeze.py
+        working-directory: .history/alpha1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          ref: 9fa2ec80b70174aa55b67ae36f95346867972ed5
+          path: .history/alpha2
+      - run: python -I -B audit/freeze.py
+        working-directory: .history/alpha2
       - run: python -I -B audit/kar_check.py docs/kar-example
       - run: bioneuron-submit validate examples/submission --expect b9f7b9b723794cb785b4011bb5aa0aefe01e73db2eaae53f9d66ee412edd3cfa
   container-smoke:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop/experimental-nec')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

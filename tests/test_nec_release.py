@@ -121,6 +121,9 @@ class SignatureChecks(unittest.TestCase):
             self.assertIsNone(data["candidate"])
             self.assertFalse(data["eligible"])
             self.assertIn("unmetered NEC energy",data["blockers"])
+            from bioneuron_bench import stable
+            self.assertRaises(ValueError,stable.score,folder,trust,pin,root/"score")
+            self.assertFalse((root/"score").exists())
             (folder/"memory_plan.json").write_bytes(b"{}")
             run = subprocess.run(cmd+[str(root/"tamper")],timeout=30)
             self.assertEqual(run.returncode,2)

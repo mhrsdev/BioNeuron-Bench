@@ -1,7 +1,7 @@
 name: Extreme development evidence
 on:
   push:
-    branches: [develop/extreme-v1, develop/experimental-nec]
+    branches: [main, develop/extreme-v1, develop/experimental-nec]
 permissions:
   contents: read
 jobs:
@@ -120,7 +120,7 @@ jobs:
           bioneuron-bench list
           bioneuron-submit --help
           python -I -B -m bioneuron_bench.admission --help
-          python -I -B -c "from importlib import resources, metadata; assert metadata.version('bioneuron-bench')=='1.0.0rc1+necd1'; assert len(list(resources.files('bioneuron_bench').joinpath('schemas').iterdir()))>=10"
+          python -I -B -c "from importlib import resources, metadata; assert metadata.version('bioneuron-bench')=='1.0.0'; assert len(list(resources.files('bioneuron_bench').joinpath('schemas').iterdir()))>=10"
           bioneuron-bench run --model statistical --axes pattern,logical --levels 1 --seeds 5 --out report
           bioneuron-bench verify report
           python -I -B -m bioneuron_bench.nec_custom init learner.py
@@ -140,9 +140,9 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           python -B -m audit.nec_repeat "$RUNNER_TEMP/edited"
   installed-wheel:
-    if: github.ref == 'refs/heads/develop/experimental-nec'
+    if: github.ref == 'refs/heads/develop/experimental-nec' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     env:
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -171,3 +171,17 @@ jobs:
           timeout 240s "$py" -I -B audit/compatibility_tests.py 2>&1 | tee "$RUNNER_TEMP/installed.log"
           grep -Fx 'OK' "$RUNNER_TEMP/installed.log"
           timeout 120s "$py" -I -B audit/participant_commands.py --check
+      - name: Run and verify the stable reference from outside the tree
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          bench="$RUNNER_TEMP/reviewed-install/bin/bioneuron-bench"
+          py="$RUNNER_TEMP/reviewed-install/bin/python"
+          "$bench" --version | grep -Fx 'bioneuron-bench 1.0.0'
+          timeout 300s "$py" -I -B -c 'from bioneuron_bench import stable; stable.evaluate(stable.Path("suite"))'
+          timeout 240s "$bench" replay suite
+          "$py" -I -B -c 'import json; r=json.load(open("suite/summary.json")); c=r["controls"]; assert len(r["stages"])==5 and c["S"]==c["A"]>0 and c["Z"]==0 and c["R"]==-1 and r["provisional"] is None and not r["official"]'
+          echo tamper >> suite/index.html
+          status=0
+          timeout 240s "$bench" replay suite || status=$?
+          test "$status" = 2

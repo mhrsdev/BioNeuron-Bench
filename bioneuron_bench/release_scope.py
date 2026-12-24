@@ -30,6 +30,7 @@ COMMON = ("coverage","judge","policy","isolation","identity")
 EVIDENCE = {
     "alpha":"paired.csv", "P1":"p1.json", "M1":"m1.json",
     "X1":"extreme-demo/core/report.json", "X2":"extreme-demo/x2.json",
+    "AV2":"extreme-demo/agreement.json", "AV2input":"extreme-demo/agreement-input.json",
     "TS2":"extreme-demo/temporal-stream.json",
     "HR2":"extreme-demo/horizon-random.json",
     "CR1":"extreme-demo/causal.json", "HR1":"extreme-demo/horizon.json",
@@ -69,8 +70,8 @@ add("generalization","level","GI1 GI2","GI1 uses an additive prior. GI2 has one 
 add("transfer","component","AX1 KX1","Limited operand or program transfer with storage priors.")
 add("temporal","level","TS2 TS1","Known difference rule. Driven sequence is supplementary. TS1 used seven levels.")
 add("spatial","legacy","CS1","Seven geometry levels only.")
-add("joint","level","AV1","96 binary trials per prefix and world, overlapping prefixes.")
-add("waveform","component","SX1","96 development clips per prefix, no 12-level calibration.")
+add("joint","level","AV1 AV2 AV2input","AV1 synthetic levels. AV2 crosses 24 clips and 24 images without natural alignment.")
+add("waveform","component","SX1 AV2 AV2input","AV2 reuses two SX1 words. No 12-level waveform calibration.")
 add("reversal","level","GI1 CS1","Paired shifts on a known algebra, no broad reversal transfer.")
 add("drift","component","X2","Within-stream stages are not independent difficulty levels.")
 add("budget","component","CO2","Fixed-input compute diagnostic with engineering operation units.")
@@ -121,6 +122,19 @@ def validate(data):
                         must(r["hits"]+r["correct_defaults"]==r["correct"])
                     else:
                         must(r["hits"] is None and r["correct_defaults"] is None)
+    crossed, source = data["AV2"],data["AV2input"]
+    must(crossed["inputs"]==digest(source) and source["exact_overlap"]==0)
+    must(crossed["eligible"] is False and crossed["score"] is None)
+    must(crossed["pairs"]==576 and crossed["images"]==crossed["speakers"]==24)
+    must([r["prefix_ms"] for r in crossed["rows"]]==[50,100,200,300,500,1000])
+    for r in crossed["rows"]:
+        must(set(r["routes"])=={"raw","spectrum","padding"})
+        for route in r["routes"].values():
+            ac,vc = [sum(m[i][i] for i in range(2)) for m in (route["audio"],route["image"])]
+            cases = route["conditions"]
+            must(cases["joint"]["correct"]==ac*vc+(24-ac)*(24-vc))
+            for mask in ("zero_audio","zero_image","both_zero"):
+                must(cases[mask]["correct"]==288 and cases[mask]["n"]==576)
     timed = data["TS2"]
     grid("TS2",timed["cells"],"level","world",levels,range(5),1)
     must(timed["eligible"] is False and timed["score"] is None)

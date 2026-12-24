@@ -1,6 +1,6 @@
 # AV2 · Agreement between a spoken word and a written bit
 
-Conditional public development design. The following protocol describes proposed work only. No outcomes are implied. [AV1](AV1.md) tests coincidence on synthetic pulses. [SX1](EXTREME_SX1.md) tests recorded speech alone. AV2 evaluates whether agreement can be predicted from independently sourced public speech and handwriting. We deliberately construct the pairing and assign no = 0, yes = 1. There is no natural audiovisual alignment or shared speaker/writer identity. This is not a synchronization test, a semantically open task, a fresh speech corpus or an official result.
+Public development design. The registered protocol is followed by the completed development results below. [AV1](AV1.md) tests coincidence on synthetic pulses. [SX1](EXTREME_SX1.md) tests recorded speech alone. AV2 evaluates whether agreement can be predicted from independently sourced public speech and handwriting. We deliberately construct the pairing and assign no = 0, yes = 1. There is no natural audiovisual alignment or shared speaker/writer identity. This is not a synchronization test, a semantically open task, a fresh speech corpus or an official result.
 
 ## Provenance and isolation
 
@@ -25,3 +25,45 @@ The reference learns a separate binary nearest-centroid rule on each modality wi
 Both uncompressed URLs above returned HTTP 404 with no usable payload. Header probes found that UCI serves the same original 32 × 32 files individually using Unix compress. Only the [training .tra.Z](https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits-orig.tra.Z) and [validation .cv.Z](https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits-orig.cv.Z) resources are allowed. This amends transport only. Never request the 8 × 8 features, other splits or a bulk archive. Do not substitute a different cohort.
 
 Limit each transport and each decoded output to 3 MiB. Check the Unix compress header, use a local reviewed decompressor with fixed arguments, reading from standard input and outputting to standard output with a bounded reader. No paths are taken from the payload. Require complete clean exit and a single expected NIST text file with the correct split size and shape. Record compressed and decoded SHA-256 digests. Reject decoding failures, mislabeled data, wrong sizes, duplicate examples or unknown bytes. The scoring module only reads pinned local files. No recordings or images are redistributed.
+
+## Results on the locked development subset
+
+[Initial design](https://github.com/mhrsdev/BioNeuron-Bench/blob/4e3e0cff/docs/AGREEMENT.md) · [transport amendment](https://github.com/mhrsdev/BioNeuron-Bench/blob/592dc2fbb6cf9c2719cc87c9fd88c432f502fc0e/docs/AGREEMENT.md) · [evaluator source](https://github.com/mhrsdev/BioNeuron-Bench/blob/fa72ad593368867b8ac80f81f9110b9b18d2dda2/bioneuron_bench/agreement.py) · [input receipt frozen before prediction](https://github.com/mhrsdev/BioNeuron-Bench/blob/188777516ffc783a036514c253b2825b70c52c9a/docs/extreme-demo/agreement-input.json) · [complete results](extreme-demo/agreement.json)
+
+**The visual centroid classified all 24 development images correctly.** Thus agreement accuracy exactly matched speech accuracy on this sample. At one second the raw route classified 16 of 24 utterances correctly (384 correct pairs), the fixed spectrum route 22 of 24 (528 pairs), and padding alone 11 of 24 (264 pairs). The paired spectrum minus raw difference was +25.0 percentage points, with a descriptive crossed resampling interval of +4.17 to +50.0 points. The raw minus padding contrast was +20.83 points, interval −8.33 to +45.83. These results are exploratory across six overlapping prefixes, with no multiple-comparison correction. They do not establish an advantage of direct PCM over padding.
+
+| Prefix ms | Direct PCM agreement % [interval] | Spectrum agreement % [interval] | Padding correct pairs | Spectrum − PCM, percentage points [interval] |
+|---:|---:|---:|---:|---:|
+| 50 | 37.50 [20.83, 58.33] | 41.67 [25.00, 62.50] | 288 | +4.17 [−16.67, 25.00] |
+| 100 | 45.83 [33.33, 58.33] | 45.83 [29.17, 62.50] | 288 | 0 [−16.67, 16.67] |
+| 200 | 54.17 [50.00, 62.50] | 54.17 [33.33, 75.00] | 288 | 0 [−20.83, 20.83] |
+| 300 | 50.00 [29.17, 66.67] | 58.33 [41.67, 75.00] | 288 | +8.33 [−16.67, 33.33] |
+| 500 | 62.50 [45.83, 79.17] | 70.83 [54.17, 87.50] | 288 | +8.33 [−16.67, 29.17] |
+| 1,000 | 66.67 [45.83, 83.33] | 91.67 [79.17, 100.00] | 264 | +25.00 [4.17, 50.00] |
+
+All 54 zero-channel controls (three masks × three routes × six clocks) yielded 288/576 by design. With shuffled one-second spectrum outputs the five agreement counts were 336, 384, 288, 240 and 336. Each shuffle preserves the predicted class totals. None adds new participants. The formula for joint accuracy is A × V + (1−A) × (1−V), where A and V denote single-channel accuracies. Two simultaneous label inversions still give a correct agreement. Consequently a high result can arise from the supplied comparison rule, with no learned cross-modal binding. This benchmark provides no evidence of natural temporal alignment, visual generalization to new writers or robust auditory recognition beyond these words.
+
+### Reproduce locally
+
+The conditional design above was executed after the transport clarification. The [UCI record](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) covers the original bitmaps. Keep source material local. Obtain the pinned mini archive from [SX1](EXTREME_SX1.md) and the two .Z URLs in the amendment. Verify transport digests. Unix compress data are a single stream. Use a reviewed decoder such as `gzip -dc` with standard input and bounded standard output. Name the decoded files `optdigits-orig.tra` and `optdigits-orig.cv` in a new `digits` folder.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Training .Z | 145435 | `8e0688376b62133bf1db0e93e83570d5a81131a29674accd5e9975220bdebbc6` |
+| Training decoded | 2048418 | `b0649058daf39b41da11827b6f9d784333e85e7362539fe7afd26fef517b4a3f` |
+| Validation .Z | 72777 | `54cd619b6a18333416b6e02c21732882e88ea48e3e6d73b6a3f9f4a7564cbff6` |
+| Validation decoded | 1002146 | `686f79818680b16b5f5618e5f9e3dc792adfe7eb7c1d4ca7efa5d2c29aae3b28` |
+
+Use the reviewed installation, Python 3.12, NumPy 2.2.6 and a single numerical thread. Generate the input receipt first.
+
+```sh
+python -I -B -m bioneuron_bench.agreement mini.zip digits local-input.json
+```
+
+Verify agreement with the [published record](extreme-demo/agreement-input.json). There were 216 unique selected padded signals, 216 speaker keys and 216 distinct images across the two splits. The input SHA-256 with final LF was `8d65a1b247a273e9a6b0d65b8ebadc779568c2ee71e060de562b6ffc5e508b58`. The result's input field hashes canonical JSON without the final LF.
+
+```sh
+python -I -B -m bioneuron_bench.agreement mini.zip digits local-results.json --approved local-input.json
+```
+
+A trusted local adapter can call `source, receipt = agreement.inputs(speech_path, digits_path)` with Path arguments, verify the receipt and use `agreement.external(factory, source, ms)`. The no-argument factory produces a model supporting `fit(audio, words, images, digits)` on separate training arrays and `predict(prefix, image)` returning integer 0 or 1 for disagreement or agreement. The model receives independent read-only copies at prediction. A constructor can decline via Unsupported. Purity is assumed. Predictable traversal and model reuse across masks could be exploited by stateful callbacks. Exact 50% ablation performance does not prove isolation. The preset reference factors the pure comparison algebraically without invoking a custom adapter.

@@ -40,6 +40,8 @@ class Scope(unittest.TestCase):
             self.assertEqual(lookup["temporal",level]["relation"],"level")
             self.assertEqual(lookup["temporal",level]["receipt_refs"],["TS2","TS1"])
             self.assertNotIn(("sequence",level),lookup)
+            self.assertEqual(lookup["waveform",level]["relation"],"component")
+            self.assertIn("AV2",lookup["joint",level]["receipt_refs"])
             c = lookup["causal",level]
             self.assertEqual(c["relation"],"level")
             self.assertEqual(c["receipt_refs"],["CR1"])

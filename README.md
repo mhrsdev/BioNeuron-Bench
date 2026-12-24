@@ -40,7 +40,7 @@ The first two commands use the installed inventory. The third also checks the so
 
 ### Review several reports together
 
-Use the optional [participant scope report](docs/PARTICIPANT_SCOPE.md) to see which tracks you submitted, which you declined and which are absent. It lists benchmark requirements separately, including every replicate that still needs independent review.
+Use the optional [participant scope report](docs/PARTICIPANT_SCOPE.md) to see which tracks you submitted, which you declined and which are absent. It lists benchmark requirements separately, including every replicate that still needs independent review. For an older submission, [check the original evaluator and plan](docs/PARTICIPANT_RECOVERY.md) before replay.
 
 The [participant evidence index](docs/PARTICIPANT_SUMMARY.md) checks complete report folders and keeps each test’s denominator visible. It does not produce a combined score. To try it with the built-in controls, place your two-panel demo in `bundle/cx4` and streaming demo in `bundle/cx5`. Use the same installed revision for both.
 

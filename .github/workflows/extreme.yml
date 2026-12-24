@@ -69,6 +69,13 @@ jobs:
           python -I -m bioneuron_bench.studio --nec "$RUNNER_TEMP/nec" --out "$RUNNER_TEMP/visual"
           mkdir -p "$RUNNER_TEMP/installed"
           cd "$RUNNER_TEMP/installed"
+          mkdir cx6
+          cd cx6
+          python -I -B -m bioneuron_bench.participant pairs init learner.py
+          python -I -B -c "from pathlib import Path; from bioneuron_bench.participant_pairs import STARTER; assert Path('learner.py').read_bytes()==STARTER"
+          python -I -B learner.py --help
+          python -I -B -m bioneuron_bench.participant pairs verify --help
+          cd ..
           mkdir cx4
           cd cx4
           timeout 120s python -I -B -m bioneuron_bench.participant demo demo

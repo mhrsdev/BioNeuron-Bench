@@ -30,6 +30,17 @@ python -I -B -m bioneuron_bench.release_scope verify docs/release-scope --checko
 
 The first two commands use the installed inventory. The third also checks the source tree and evidence files against the inventory.
 
+### Compare independent speech and image inputs
+
+The [paired-input guide](docs/PARTICIPANT_PAIRS.md) explains how to check your own local inputs or the approved AV2 development split. Once you have prepared a local folder with a `manifest.json` and permitted data, run the following commands from the installed development environment.
+
+```sh
+python -I -B -m bioneuron_bench.participant pairs demo paired-demo --local local-inputs
+python -I -B -m bioneuron_bench.participant pairs verify paired-demo --local local-inputs
+```
+
+Verification checks input identity and report consistency without loading a participant model. It cannot authenticate model decisions or timing from the aggregate reports. Inspect any custom script before running it with local files.
+
 ### Check streaming predictions
 
 Use the [streaming starter](docs/PARTICIPANT_STREAMS.md) to try TS2 and AS1 in a fresh directory after installation. The HTML and Markdown reports separate the response positions from the intervening permutation symbols. Verification replays the data without importing the submitted model.

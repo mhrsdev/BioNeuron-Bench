@@ -35,3 +35,47 @@ The starter is a component nearest-mean comparator on these inputs with class 0 
 Export results.json, cells.csv, report.md and index.html. Bind package scope, input digest and starter or supplied source digest. The offline verifier validates inputs, aggregate accounting and exports. It never imports submitted code. Without per-item logs, it cannot authenticate model decisions, omission consistency or reported timings. No source strings, usernames, raw inputs, per-item decisions or group IDs in exports. Keep reports local by default. Repeated pairs share the same source items.
 
 After source lock and CPU release, smoke test a clean installed wheel with the approved AV2 development inputs only, the standard demonstration, an inspected starter and a deliberate constructor decline. Compare counts with [AV2 raw](extreme-demo/agreement.json) and check the offline verifier. One thread, 120 seconds per process. No new datasets or tuning. Use small inert fixtures to exercise local format rejection and rendering before the smoke.
+
+## Run locally
+
+Install the project into an isolated environment, then use a new output directory for every run. Review the starter before executing it. Replace its factory with your own trusted model factory to participate.
+
+```sh
+python -I -B -m bioneuron_bench.participant pairs demo demo --local inputs
+python -I -B -m bioneuron_bench.participant pairs verify demo --local inputs
+python -I -B -m bioneuron_bench.participant pairs init learner.py
+```
+
+After inspection, run the separate Python script yourself. Verification only reads the script as bytes.
+
+```sh
+python -I -B learner.py external --local inputs
+python -I -B -m bioneuron_bench.participant pairs verify external --source learner.py --local inputs
+```
+
+To reproduce the public smoke, replace `--local inputs` in every command above with `--av2 mini.zip digits agreement-input.json`. Follow [AV2 data preparation and attribution](AGREEMENT.md). The final argument is the [approved input receipt](extreme-demo/agreement-input.json). No recordings ship with the package. Each run prints a canonical report digest. Compare it with its own verification digest. Timings change on new runs, so compare accuracy, denominators and omissions separately across runs.
+
+Read `index.html` offline for the timing table and `cells.csv` for the full confusion counts. A declined prefix produces four unsupported rows, zero calls and missing accuracy. It is never counted as zero correct. The two application modes share AV2's `fit` and `predict` interface. A model can infer the prefix from the input shape during fitting. The constructor receives no task label or duration argument. The integer classes denote disagreement (0) and agreement (1). A positive timing record has no bearing on score eligibility.
+
+## Clean installed smoke
+
+Protocol `e47641ef0df455301bfc8c409f1c2ad7bc58df2d`, package `3b0d442d54547c6a1ba19eb675b621bc9f3ca971`. In an isolated wheel install, both the demo and the reviewed starter made 13,824 predictions each. Every omitted-modality condition returned 288/576 correct, including the all-zero condition. A separate trusted starter replacing `return Nearest()` with `raise Unsupported()` made no predictions and correctly produced 24 unsupported rows. All three output folders passed offline verification.
+
+| Prefix (ms) | Joint correct / 576 | Signed | Callback P50 / P95 / P99 (µs) | Loop (ms) | Fit (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 50 | 216 | −0.250 | 14.10 / 17.23 / 22.05 | 18.23 | 1.12 |
+| 100 | 264 | −0.083 | 15.20 / 18.75 / 25.35 | 10.96 | 1.61 |
+| 200 | 312 | +0.083 | 17.60 / 24.35 / 31.58 | 13.46 | 2.53 |
+| 300 | 288 | 0.000 | 19.90 / 23.98 / 29.25 | 14.34 | 3.49 |
+| 500 | 360 | +0.250 | 23.80 / 33.10 / 41.43 | 17.92 | 5.50 |
+| 1,000 | 384 | +0.333 | 33.10 / 39.30 / 50.30 | 23.83 | 9.98 |
+
+These timings are from one external starter run on Windows with one numerical thread. They exclude source loading, interpreter startup and report generation. Each prefix reuses 24 development speech keys crossed with 24 images. Perfect image classification reduces this starter’s joint accuracy to its speech accuracy on this selection. The table validates the interface on known results. It provides no new estimate of generalization.
+
+These local check digests bind the timing records.
+
+* Demo `3c4f8fc71f5f859a6ea5525cc94c17c301116678c0983c6dd6c4ae58f517ec3b`
+* External `fae7e5f63cc7424c2eef5dc9280d88ab21b99b3b028e259f34e2382421eec5a6`
+* Declined `94d01278dc34b5cf261e0423aca7d01d1d1a96f34b69a2a1153d8b4e8fe7ccf4`
+
+For independent comparison with the AV2 raw baseline, use a checkout and keep `demo`, `external`, `omitted`, `learner.py` and `decline.py` together in PATH_TO_SMOKE_ROOT. The last script is the separately inspected decline variant and generates the omitted directory. Run `python -I -B audit/participant_pairs.py PATH_TO_SMOKE_ROOT`. The audit checks aggregates and consistency across all 12 report files without needing the recordings.

@@ -4,6 +4,8 @@
 
 This branch adds a five-stage continuous challenge and local visual reports to the frozen RC. For this development build clone branch `develop/experimental-nec` and run `python -m pip install ".[studio]"` from the checkout. The wheel reports `1.0.0rc1+necd1`. The published RC files below retain their original contents. Neither the challenge nor the reporting extension changes BNS.
 
+After installation, run `python -I -B audit/build_identity.py --checkout .` from the reviewed checkout in your virtual environment. Keep the [build and scope identifiers](docs/BUILD_IDENTITY.md) with your reports. Several development builds share the same version label.
+
 [Run the challenge](docs/NEC_GUIDE.md) · [Results](docs/NEC_RESULTS.md) · [Independent checks](docs/NEC_AUDIT.md) · [Report Studio](docs/STUDIO.md)
 
 [Find a participant command](docs/PARTICIPANT_COMMANDS.md) by task, including nested commands missing from the top-level help. Run `python -I -B audit/participant_commands.py` in the checkout to list the routes.

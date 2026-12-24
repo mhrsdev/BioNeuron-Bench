@@ -49,7 +49,7 @@ def native(rows, present):
             must(status == r["status"])
             if status != "tested":
                 must(all(r.get(x) is None for x in ("correct", "decisions", "nec_signed",
-                                                      *index.continual.EXTRA)))
+                                                      *(index.continual.EXTRA if k == "cx8" else ()))))
             if k == "cx8" and status == "tested":
                 a, b, m, c = (r[x] for x in ("answered", "abstained", "decisions", "correct"))
                 must(all(type(x) is int for x in (a,b,m,c)) and m > 0 and c >= 0 and

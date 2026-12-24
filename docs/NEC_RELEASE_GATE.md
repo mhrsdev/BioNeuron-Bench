@@ -71,3 +71,15 @@ The [registration](https://github.com/mhrsdev/BioNeuron-Bench/blob/88a42f416b48c
 The corrected run passed seven tests in 14.604 seconds on the development machine. The 257,380-row synthetic CLI case returned exit 3 with verified receipts, null candidate and blocked release. Replacing the memory precommit without a corresponding independent closure returned exit 2. The numerical values in the constructed cost and response records exercise consistency checks only. They are not model measurements. The tests that require the optional library skip when it is unavailable. The validator instead rejects the request. Check for skips before claiming full coverage.
 
 A [separate envelope check](../tests/test_rg1_audit.py) constructs the two typed messages independently using temporary test identities. It confirms that correctly signed placeholder artifacts still fail the evidence stage. Run `python -B -m unittest discover -s tests -p test_rg1_audit.py -v` with the same dependency. This verifies format interoperability and the separation of provenance from scientific evidence. No external authority took part.
+
+## Candidate preflight
+
+Run the [preflight](../audit/candidate_preflight.py) in a trusted isolated environment with the reviewed installed wheel, signature dependency and checkout. It binds [BI1](BUILD_IDENTITY.md), [SC1](RELEASE_SCOPE.md), the D1 and D2 identity, memory replay and signed RG1 review in one invocation.
+
+An independent reviewer supplies a JSON object with exactly five lowercase SHA-256 digests and authenticates the hash of its exact bytes out of band. Use BI1's `build_sha256` and `scope_sha256`, the RG1 trust file hash `trust_sha256`, the canonical D2 identity digest `identity_sha256` from RG1 resources (model, machine and profile), and the exact signed closure digest `review_sha256`.
+
+```sh
+python -I -B audit/candidate_preflight.py --plan approved.json --expect "$PLAN_SHA256" --trust trust.json --bundle bundle
+```
+
+Fixture scope, substituted receipts, identity or build mismatch, evidence drift and rejected RG1 inputs exit 2. A matched review exits **3** and preserves every blocker. There is no release-success exit. The current public matrix records zero of 2,220 adjudicated replicates. This post-review binding cannot establish operator independence, calibration or energy measurements.

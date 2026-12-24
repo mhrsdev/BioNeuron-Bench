@@ -8,7 +8,7 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [Find a participant command](docs/PARTICIPANT_COMMANDS.md) by task, including nested commands missing from the top-level help. Run `python -I -B audit/participant_commands.py` in the checkout to list the routes.
 
-[Check an X1a report](docs/X1A_CUSTOM_CHECK.md) without running a participant adapter. The checker flags prediction hashes that cannot be verified because the report omits responses on unscored writes.
+[Check an X1a report](docs/X1A_CUSTOM_CHECK.md) without running a participant adapter. The checker flags prediction hashes that cannot be verified because the report omits responses on unscored writes. For a new, trusted run, [record every prediction](docs/X1A_COMPLETE.md) to check the hashes for those cells too.
 
 ### Check coverage before comparing results
 

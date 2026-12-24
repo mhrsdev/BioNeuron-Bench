@@ -108,6 +108,8 @@ jobs:
           timeout 240s python -I -B -m bioneuron_bench.participant summary verify bundle plan.json out
           python -I -B "$GITHUB_WORKSPACE/audit/participant_summary.py" bundle plan.json out
           cd ..
+          python -I -B -m bioneuron_bench.participant continual init continual.py
+          echo "69a3532d967d545f870b90977ae264696931e69472f70b18bbcb54472ee97e73  continual.py" | sha256sum --check
           python -I -B -m bioneuron_bench.dendritic init pulses.py
           cmp pulses.py "$GITHUB_WORKSPACE/bioneuron_bench/dendritic_starter.py"
           timeout 120s python -I -B pulses.py --out external.json

@@ -20,6 +20,8 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [HR1 horizon controls](docs/HORIZON_STREAM.md) separate elapsed time from the number of competing writes. A 128-entry store retains an idle target across all tested delays, yet loses every target when 100 intervening writes introduce 200 new addresses. The report separates actual address hits from correct guesses. [HR2](docs/HORIZON_RANDOM.md) randomizes read order at fixed occupancy. Its clock control goes from 100% on ordered probes to 24.02–26.22% on randomized probes.
 
+[Run the continual learning adapter](docs/PARTICIPANT_CONTINUAL.md) to report successful decisions, answer coverage and correctness among answers separately. The starter answered 12.8% of delayed edited queries with 1,000 tasks under informative support. It answered all of those correctly.
+
 [CL1 continual correction](docs/CONTINUAL_EDIT.md) measures whether an edit reaches a new combination. [CL2](docs/CONTINUAL_INDUCTION.md) tests when a demonstration distinguishes four candidate rules. Both record delayed direct recall and collateral effects. These are synthetic controls with known task families and explicit memory.
 
 After installing this branch, run these commands from its checkout. Choose a new directory for the export.

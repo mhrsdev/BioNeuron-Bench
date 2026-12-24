@@ -15,7 +15,7 @@ Add a separate report beside the original index. Always display CX2, CX4, CX5, C
 
 ## Make a report from an existing index
 
-Use the [checkout tool](../audit/participant_scope.py) with the same installed development revision that produced the [participant index](PARTICIPANT_SUMMARY.md). The interpreter must include CX8 support. Preserve the original bundle, plan, index folder and externally retained digest printed by `participant summary pin`. The digest is over canonical plan content. Hashing the plan file including the trailing newline yields a different value.
+Use the [checkout tool](../audit/participant_scope.py) with the same installed development revision that produced the [participant index](PARTICIPANT_SUMMARY.md). A bundle containing CX8 requires a matching evaluator with continual support. The [offline recovery check](PARTICIPANT_RECOVERY.md) also verified an older CX2-only bundle under its original pre-CX8 evaluator. Preserve the original bundle, plan, index folder and externally retained digest printed by `participant summary pin`. The digest is over canonical plan content. Hashing the plan file including the trailing newline yields a different value.
 
 From the trusted checkout with a fresh destination outside the inputs, run
 

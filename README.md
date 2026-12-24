@@ -2,7 +2,7 @@
 
 **Experimental NEC-D1 and Report Studio**
 
-This branch adds a five-stage continuous challenge and local visual reports to the frozen RC. For this development build clone branch `develop/experimental-nec` and run `python -m pip install ".[studio]"` from the checkout. The wheel reports `1.0.0rc1+necd1`. The published RC files below retain their original contents. Neither the challenge nor the reporting extension changes BNS.
+This branch adds a five-stage continuous challenge and local visual reports to the frozen RC. For this development build clone branch `develop/experimental-nec` and run `python -m pip install ".[studio]"` from the checkout. The wheel reports `1.0.0rc1+necd1`. The [published candidate](https://github.com/mhrsdev/BioNeuron-Bench/tree/v1.0.0-rc.1) remains separate. The [D2 experiment](docs/NEC_BNS.md) proposes different Grand Challenge evidence. It does not revise the published D1 calculation or authorize ranking.
 
 After installation, run `python -I -B audit/build_identity.py --checkout .` from the reviewed checkout in your virtual environment. Keep the [build and scope identifiers](docs/BUILD_IDENTITY.md) with your reports. Several development builds share the same version label.
 
@@ -52,7 +52,7 @@ python -I -B -m bioneuron_bench.participant summary build bundle plan.json overv
 python -I -B -m bioneuron_bench.participant summary verify bundle plan.json overview
 ```
 
-Open `overview/index.html` for the comparison. Each absent track has a separate row. The guide covers source binding for custom models and the extra inputs needed for paired reports.
+Open `overview/index.html` for the comparison. CX7 lists missing CX2, CX4, CX5 and CX6 tracks. It omits the CX8 row when no continual report was submitted. Use the [scope report](docs/PARTICIPANT_SCOPE.md) to show all five statuses. The guide covers source binding for custom models and the extra inputs needed for paired reports.
 
 ### Compare independent speech and image inputs
 
@@ -104,7 +104,9 @@ Open `run/index.html` for the five stages. Preserve the script and the entire ru
 
 [Custom adapter guide](docs/NEC_CUSTOM.md) · [Compare two edited runs](docs/NEC_REPEAT.md) · [Starter report](docs/nec-custom-example/report.md) · [Repository-only scalar replay of the unchanged starter](audit/nec_custom.py)
 
-**v1.0.0-rc.1 · public release candidate · no official leaderboard**
+## Published v1.0.0-rc.1 · no official leaderboard
+
+The following instructions cover the [tagged candidate](https://github.com/mhrsdev/BioNeuron-Bench/tree/v1.0.0-rc.1). Use its own checkout and a separate environment to reproduce the [release notes](RELEASE_NOTES.md). Running `pip install .` in the development checkout installs the development build instead.
 
 Test how a learning system responds when feedback arrives late, stored values change and the rules shift during a stream. Start with a public synthetic exercise, compare against the built-in controls and replay the evidence. The scoring tool is a separate conformance check. This candidate cannot award official points.
 
@@ -120,7 +122,7 @@ python -B -c "from bioneuron_bench.extreme import run; r=run(tracks=('compositio
 
 ## Install and check the candidate score
 
-Use Python 3.12 in a clean environment and run reviewed code only. From the root of this source checkout, install and check the scoring fixture.
+Use Python 3.12 in a clean environment and run reviewed code only. From the root of the tagged candidate checkout, install and check the scoring fixture.
 
 ```sh
 python -m pip install .
@@ -163,7 +165,7 @@ Do not add these row counts into a single benchmark total. The evidence units, p
 | Can an evidence bundle support a candidate calculation? | [BNS13-D1 guide](docs/BNS13_GUIDE.md) and [weights](docs/BNS13_PROTOCOL.md) | 13 categories, 37 endpoints, 2,220 required rows. Missing evidence blocks the aggregate |
 | How do earlier results reproduce? | [Alpha quickstart](QUICKSTART.md) and [knowledge task](docs/KAR.md) | Historical development protocols retain their own metrics |
 
-The package version is `1.0.0rc1`. X1a, BNS13-D1 and the legacy alpha wire identifiers label different protocols. Keep the commit, protocol, adapter, timing and resource declarations alongside any results. A four-track run cannot populate a 13-category report. Synthetic controls can encode operation semantics or use auxiliary storage. Disclose these advantages when comparing models.
+The tagged candidate package version is `1.0.0rc1`. X1a, BNS13-D1 and the legacy alpha wire identifiers label different protocols. Keep the commit, protocol, adapter, timing and resource declarations alongside any results. A four-track run cannot populate a 13-category report. Synthetic controls can encode operation semantics or use auxiliary storage. Disclose these advantages when comparing models.
 
 ## Evidence and participation
 

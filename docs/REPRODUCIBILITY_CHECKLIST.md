@@ -25,19 +25,21 @@ A fresh run cannot be inferred from a successful replay. A calculation that reus
 
 ## 3. Check installed source and scope
 
-Use a fresh environment following [installation](../INSTALLATION.md). Install the reviewed development wheel. Test from outside any source directory with `python -I -B -m pip check` and `python -I -B -m bioneuron_bench.release_scope show`. When the environment omits pip, use `uv pip check --offline --python PATH_TO_INTERPRETER` for dependency consistency. From the matching reviewed checkout, run these checks with the same interpreter, with assertions enabled.
+Use a fresh environment with the [development checkout](../README.md) and its reviewed wheel. The [candidate instructions](../INSTALLATION.md) select the older RC, which lacks these participant commands. For earlier development records use the [matching offline evaluator](PARTICIPANT_RECOVERY.md). Test from outside any source directory with `python -I -B -m pip check` and `python -I -B -m bioneuron_bench.release_scope show`. When the environment omits pip, use `uv pip check --offline --python PATH_TO_INTERPRETER` for dependency consistency. From the matching reviewed checkout, run these checks with the same interpreter, with assertions enabled.
 
 ```sh
+python -I -B audit/build_identity.py --checkout .
 python -I -B -m bioneuron_bench.release_scope verify docs/release-scope --checkout .
 python -I -B audit/scope.py
 ```
 
-[SC1](RELEASE_SCOPE.md) covers 37 endpoints × 12 levels × 5 replicates. It currently reports **0 of 2,220 adjudicated slots**. The source digest covers the files listed in that protocol. Retain a separate digest of the full archive. A failed check stops the comparison. Do not regenerate the lock to make a mismatch disappear.
+[SC1](RELEASE_SCOPE.md) covers 37 endpoints × 12 levels × 5 replicates. It currently reports **0 of 2,220 adjudicated slots**. The source digest covers the files listed in that protocol. Retain a separate digest of the full archive. Stop on a mismatched digest, changed scope, missing declared file or failed verifier. Preserve the attempted packet and failure log. If the required original environment, inputs or independent pins are unavailable, mark the affected check unavailable. Do not regenerate a lock or drop a track to manufacture a passing comparison.
 
 ## 4. Pick the correct verification route
 
 | Packet | Replay and independent boundary |
 |---|---|
+| [X1a custom reports](X1A_CUSTOM_CHECK.md) | Verify the original inventory and feedback policy. Without a [complete capture](X1A_COMPLETE.md), predictions made on writes are unavailable. For a new complete capture verify the independently retained pin. Neither route authenticates learning. |
 | [CX7 index](PARTICIPANT_SUMMARY.md) | Preserve the exact bundle, plan and four exports. Use `participant summary verify` with the same inputs. The verifier reads models as bytes. Never import a received model. A pin created from supplied results records a claim after the fact. |
 | [CX2](NEC_CUSTOM.md) and [CX3](NEC_REPEAT.md) | Require the original trace, source, configuration, platform, declarations and manifest. Separate a new process reproduction from a second replay of the same trace. Describe trace retention and exact replay in [MD1](NEC_DISCLOSURES.md) terms. |
 | [CX4](PARTICIPANT.md) and [CX5](PARTICIPANT_STREAMS.md) | Inspect stream and decision digests, feedback timing, lookup capacity, counts, failed arms, and all per-world reports. Keep temporal, driven and autonomous results separate. Report critical positions and filler transitions separately. |

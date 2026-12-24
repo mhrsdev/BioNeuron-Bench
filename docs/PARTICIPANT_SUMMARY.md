@@ -14,7 +14,9 @@ Test malformed and missing input, declaration and source changes, evidence corru
 
 ## Quick start
 
-Use the same fresh installation for creating all demo reports and building the summary. Run from a separate empty work directory. This example needs no data downloads. It replays the [causal and horizon](PARTICIPANT.md) and [streaming](PARTICIPANT_STREAMS.md) demos.
+The registered scope above describes the original four tracks. Later development builds also accept [CX8 continual reports](PARTICIPANT_CONTINUAL.md) in custom mode. The reference demo uses CX4, CX5 and optionally CX6. Use the [development installation](../README.md) and retain the [evaluator fingerprint](BUILD_IDENTITY.md).
+
+Use the same fresh installation for creating all demo reports and building the summary. Run from a separate empty work directory. This example needs no data downloads. It runs the [causal and horizon](PARTICIPANT.md) and [streaming](PARTICIPANT_STREAMS.md) demos.
 
 ```sh
 mkdir bundle
@@ -31,11 +33,11 @@ To include [agreement](PARTICIPANT_PAIRS.md), add `python -I -B -m bioneuron_ben
 
 ### Custom model
 
-Use a fresh bundle and place your common implementation in `model.py`. Place only the selected reports in `cx2/`, `cx4/`, `cx5/` or `cx6/`. Beside them, include the respective trusted scripts you already used, named `cx2.py`, `cx4.py`, `cx5.py` or `cx6.py`. If a single file implements the model and adapter, make byte-identical regular copies for both roles. No symbolic or hard links. The directory must contain nothing else.
+Use a fresh bundle and place your common implementation in `model.py`. Place each selected report in a directory named for the track (`cx2/`, `cx4/`, `cx5/`, `cx6/` or `cx8/`). Beside each directory, include the exact script used for that track with the same stem, for example `cx8.py` beside `cx8/`. If a single file implements the model and adapter, make byte-identical regular copies for both roles. No symbolic or hard links. The directory must contain nothing else.
 
 Replace `--model reference-suite --version CX7-v1` by your own identifier and version, such as `--model ExampleModel --version v3.2`. Use up to 64 ASCII letters, digits, periods, underscores or hyphens, beginning with a letter or digit. Track model-specific dependencies and weights separately. Unedited starters can share the built-in template digest. A declared mode records file inventory and intent. It cannot establish which code ran.
 
-A missing directory means absent. An unsupported condition keeps its denominator of expected trials and leaves performance blank. A partial condition reports tested trials only. No figure pools across tracks, levels or evidence types. When verification changes, regenerate affected reports under one installation or keep separate summaries.
+Before pinning, a missing directory means absent. After pinning, deleting a declared directory invalidates the bundle. CX7 omits the CX8 row entirely when absent. The [scope report](PARTICIPANT_SCOPE.md) displays all five track statuses. Partial and unsupported conditions retain tested and expected counts but leave performance blank. Abstaining in a tested CX8 lifetime still counts as participation. Conditional accuracy is undefined when no answer was given. No figure pools across tracks, levels or evidence types. When verification changes, regenerate affected reports under one installation or keep separate summaries.
 
 ## Installed smoke record
 

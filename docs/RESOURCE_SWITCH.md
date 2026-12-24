@@ -21,3 +21,31 @@ The trusted local starter implements a scalar drive and a supervised readout upd
 Keep the same evaluator arrays as ER1, totaling 113H bytes including 80H persistent. Compute the firing and clipped vectors for every event. Charge the evaluator 9H multiply-add equivalents for projection and integration, 3H threshold and clipping comparisons, plus spike resets. The starter adds H multiply-add equivalents per decision and H per update, two scalar operations and H dense weight writes per update. Require a fixed declaration meeting this readout envelope. The runner controls visible state size and call counts. The operation and auxiliary-state declarations are **not enforceable** in a trusted Python process. Additional allocations, alternate backends, caches, alternate update costs or hidden optimizers would break comparability. Record elapsed loop time including observer and callback overhead. Do not infer runtime parity, hardware efficiency or energy use.
 
 After source lock exercise one installed starter run only, with one numerical thread and a 180 s process cap. Validate the recorded decisions independently against the known starter. Keep source and decision digests and all phase counts. Publish aggregate records for this public development check only. No ER1 reruns or parameter search.
+
+## Inspect and run a readout
+
+Use the exact development revision in a fresh environment. Limit numerical libraries to one thread each. In an empty working directory export the trusted local starter.
+
+```sh
+python -I -B -m bioneuron_bench.resource_switch init learner.py
+```
+
+Read the file. Run only code you trust. After inspection generate one new result.
+
+```sh
+python -I -B learner.py local.json
+```
+
+A local factory receives H and returns an independent deterministic readout with three methods. The runner calls the factory once per arm. The model is never passed the schedule name, phase index or rule label directly. Timing gaps, array contents and update frequency can still reveal useful information.
+
+1. `declaration(h)` returns the exact integer fields in the starter. A width-level refusal is expressed by raising `bioneuron_bench.api.Unsupported` in the factory for every arm at that width.
+2. `drive(weights, features)` takes two read-only float64 arrays of length H and returns one finite Python float. The runner commits a positive decision at zero.
+3. `update(weights, features, scratch, q, label)` receives the sign label after the decision only on authorized ticks. Change weights in place using the same-sized cleared scratch. Return None. The feature array remains read-only. Do not retain array references across calls or access evaluator state.
+
+The starter implements one particular learning rule. The source hash identifies the script bytes. It does not authenticate dependencies or weights. This Python interface is for trusted research only. No process isolation or general callback cost verification is claimed.
+
+### Read the record
+
+Each row has 30 consecutive bins of 64 decisions. In a bin, the seven counts are correct on the active rule, correct against A, correct against B, exact zero drives, A/B agreements, active hits when the rules agree, and active hits when they disagree. Divide the final two counts by their own agreement and disagreement denominators. A zero denominator leaves the conditional rate undefined. When A and B agree, accuracy cannot distinguish the two rules.
+
+The last two bins of each ten-bin phase receive no feedback. These are **withheld-label windows**. Hidden state continues to advance, and the first-bin estimate on returning to A already includes 64 online decisions. Relearning affects that estimate. Digests use one byte per prediction (1 positive, 0 negative) and native float64 spike then clip arrays per tick. Exact hidden digests are meaningful within a matching numerical environment. Array, operation and time counts apply to one full run of the arm. Timing includes validation and hashing. The numerical budget excludes scratch clearing, copies, checks, Python overhead and allocations internal to libraries.

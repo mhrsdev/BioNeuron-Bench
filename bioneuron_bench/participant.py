@@ -262,6 +262,9 @@ def verify(path,source=None):
 
 def main():
     import sys
+    if sys.argv[1:2]==["continual"]:
+        from .participant_continual import main as continual_cli
+        return continual_cli(sys.argv[2:])
     if sys.argv[1:2]==["summary"]:
         from .participant_summary import main as summary_cli
         return summary_cli(sys.argv[2:])

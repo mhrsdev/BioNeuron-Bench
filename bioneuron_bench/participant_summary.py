@@ -11,6 +11,7 @@ from . import nec_custom as nec
 from . import participant as base
 from . import participant_streams as stream
 from . import participant_pairs as pairs
+from . import participant_continual as continual
 from .bns13 import canonical, digest, loads, must
 from .nec_release import regular, safe_path
 
@@ -20,7 +21,7 @@ VERSION = "CX7-v1"
 NOTICE = ("Local development only. No combined score, ranking or release credit. "
           "Missing tracks are absent. Unsupported trials have no imputed performance.")
 CHECKS = {"cx2": "trace and reports", "cx4": "events and reports",
-          "cx5": "stream and reports", "cx6": "inputs and aggregates"}
+          "cx5": "stream and reports", "cx6": "inputs and aggregates", "cx8": "stream and reports"}
 FIELDS = ("track", "panel", "condition", "setting", "status", "tested", "expected",
           "correct", "decisions", "nec_signed", "check", "eligible")
 SOURCES = {"cx4": base.source_id, "cx5": stream.source_id, "cx6": pairs.identity}
@@ -37,10 +38,12 @@ def bind(root, model, version):
     root = safe_path(root)
     expected = {entry.name for entry in root.iterdir()}
     present = [k for k in TRACKS if k in expected]
+    if "cx8" in expected:
+        present.append("cx8")
     must(present)
     demo = model == REFERENCE
     if demo:
-        must(version == VERSION and "cx2" not in present and expected == set(present))
+        must(version == VERSION and "cx2" not in present and "cx8" not in present and expected == set(present))
         model_digest = None
     else:
         must(expected == set(present) | {k+".py" for k in present} | {"model.py"})
@@ -94,6 +97,13 @@ def entry(k, panel, condition, setting, tested, expected, correct=None, n=None, 
 
 
 def groups(k, records):
+    if k == "cx8":
+        for r in records:
+            row = entry(k, r["protocol"], r["condition"]+"."+r["phase"], r["tasks"],
+                        r["tested"], r["expected"], r["correct"], r["scheduled"])
+            row.update({key: r[key] for key in continual.EXTRA})
+            yield row
+        return
     cells = {}
     for row in records:
         if k == "cx4":
@@ -122,7 +132,9 @@ def replay(args):
     must(canonical(plan) == canonical(stamp()))
     must(("cx6" in plan["tracks"]) == bool(args.av2 or args.local))
     rows, extra = [], {}
-    for k in TRACKS:
+    for k in (*TRACKS, "cx8"):
+        if k == "cx8" and k not in plan["tracks"]:
+            continue
         if k not in plan["tracks"]:
             rows.append(entry(k, "-", "-", None, None, None))
             continue
@@ -139,7 +151,8 @@ def replay(args):
             verified = pairs.verify(argparse.Namespace(path=folder, source=source, av2=args.av2,
                                                        local=args.local))
         else:
-            verified = (base if k == "cx4" else stream).verify(folder, source)
+            api = {"cx4": base, "cx5": stream, "cx8": continual}[k]
+            verified = api.verify(folder, source)
         evidence = loads(regular(safe_path(folder/"results.json"), base.LIMIT))
         must(digest(evidence) == verified and evidence["scope_lock"] == plan["scope"])
         must(evidence["source_sha256"] == plan["tracks"][k]["source"])
@@ -157,8 +170,9 @@ def replay(args):
 def render(data):
     plan = data["plan"]
     identity = ["model", "version", "mode"]
+    fields = FIELDS + (continual.EXTRA if "cx8" in plan["tracks"] else ())
     buf = StringIO()
-    writer = csv.DictWriter(buf, fieldnames=(*identity, "pin", *FIELDS), lineterminator="\n")
+    writer = csv.DictWriter(buf, fieldnames=(*identity, "pin", *fields), lineterminator="\n")
     writer.writeheader()
     for row in data["rows"]:
         writer.writerow({**{k: plan[k] for k in identity}, "pin": data["pin"], **row})
@@ -180,7 +194,10 @@ def render(data):
         detail.append("HR2 lookup "+data["details"]["cx4"]["lookup"])
     if "cx6" in data["details"]:
         detail.append("Pairs input "+data["details"]["cx6"]["inputs"]["route"])
-    keys = FIELDS[:-1]
+    if "cx8" in data["details"]:
+        detail.append("CX8 settings count tasks. Tested counts lifetimes. Success and coverage "
+                      "divide by scheduled decisions. Conditional correctness divides by answers.")
+    keys = tuple(k for k in fields if k != "eligible")
     md = ["# "+title, "", "\n\n".join(detail), "", " | ".join(keys), " | ".join(["---"]*len(keys))]
     web = ['<!doctype html><html lang="en"><meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -194,7 +211,7 @@ def render(data):
            '</caption><thead><tr>', ''.join('<th scope="col">'+k+'</th>' for k in keys),
            '</tr></thead><tbody>']
     for row in data["rows"]:
-        texts = [str(row[k]) if row[k] is not None else "—" for k in keys]
+        texts = [str(row[k]) if row.get(k) is not None else "—" for k in keys]
         md.append(" | ".join(texts))
         web.append('<tr><th scope="row">'+texts[0]+'</th>'+
                    ''.join('<td>'+escape(x)+'</td>' for x in texts[1:])+'</tr>')

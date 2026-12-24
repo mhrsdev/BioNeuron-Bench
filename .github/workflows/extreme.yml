@@ -169,3 +169,4 @@ jobs:
           "$py" -I -B -m pip check
           timeout 240s "$py" -I -B audit/compatibility_tests.py 2>&1 | tee "$RUNNER_TEMP/installed.log"
           grep -Fx 'OK' "$RUNNER_TEMP/installed.log"
+          timeout 120s "$py" -I -B audit/participant_commands.py --check

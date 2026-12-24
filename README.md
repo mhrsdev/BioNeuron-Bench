@@ -6,6 +6,8 @@ This branch adds a five-stage continuous challenge and local visual reports to t
 
 [Run the challenge](docs/NEC_GUIDE.md) · [Results](docs/NEC_RESULTS.md) · [Independent checks](docs/NEC_AUDIT.md) · [Report Studio](docs/STUDIO.md)
 
+[Find a participant command](docs/PARTICIPANT_COMMANDS.md) by task, including nested commands missing from the top-level help. Run `python -I -B audit/participant_commands.py` in the checkout to list the routes.
+
 ### Check coverage before comparing results
 
 [Read the scope guide](docs/RELEASE_SCOPE.md) or [inspect the matrix](docs/release-scope/matrix.csv). The inventory covers 37 tests at 12 levels. **Zero of the 2,220 required D1 replicate rows have been adjudicated.** The matrix links related development evidence and records where each comparison falls short. D2 remains a separate experiment.

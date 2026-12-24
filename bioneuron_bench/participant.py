@@ -262,6 +262,9 @@ def verify(path,source=None):
 
 def main():
     import sys
+    if sys.argv[1:2]==["pairs"]:
+        from .participant_pairs import main as pairs_cli
+        return pairs_cli(sys.argv[2:])
     if sys.argv[1:2]==["streams"]:
         from .participant_streams import main as stream_cli
         return stream_cli(sys.argv[2:])

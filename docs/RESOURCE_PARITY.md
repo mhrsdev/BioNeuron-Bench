@@ -30,3 +30,45 @@ Charge 8H projection, H leaky integration and H readout multiply-add equivalents
 ### Analysis
 
 Archive raw counts and decision digests by arm. The primary contrast at each task and width is the difference between **clip and spike test accuracy gains over their sham**. Include unadjusted test and train accuracies, gaps versus sham and paired differences from H=16. Retain negative effects. Use 5,000 whole-world paired resamples via default_rng(871034).integers(20,size=(5000,20)) shared across all cells and central 95% percentile intervals. Report median loop time separately. The same twenty worlds are reused. No pooling across tasks and no multiple-comparison claims. Stop on nonfinite values, prequential or resource failures. One locked execution, one numerical thread, external 180 s cap. No new inference on other benchmarks.
+
+## Reproduce the evidence
+
+Install this revision into an isolated environment. Set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS to 1 in the process environment. Run with a new destination.
+
+```sh
+python -I -B -m bioneuron_bench.resource_parity local-parity.json
+```
+
+The [record](extreme-demo/resource-parity.json) retains all arms and paired estimates. Every estimate triple gives the mean across 20 worlds followed by lower and upper percentile endpoints. Hit, exact zero-drive and empty-feature counts list training then evaluation. Count one reply byte per decision, +1 as byte 1 and −1 as byte 0. Hidden SHA-256 covers native float64 firing then clipped features for each event. It checks exact within-host equality between arms. Different numerical libraries, hardware or byte order may yield different hashes and timing. The first 16 units are shared across all widths within a world. Do not interpret widths as independent replications.
+
+## Outcome
+
+At width 1,024 the spike readout performed better on the **current** product. On the **delayed** product the two readouts had similar accuracy and the paired interval included zero at every width. These conclusions apply to the frozen readout budget and chosen synthetic inputs. They do not establish an advantage in general reasoning or energy efficiency.
+
+| Task | H | Spike | Clip | Spike sham | Clip sham | Clip gain minus spike gain, pp [95% interval] |
+|---|---:|---:|---:|---:|---:|---:|
+| current | 16 | 58.34% | 57.21% | 50.29% | 50.49% | -1.33 [-4.71, 1.52] |
+| current | 64 | 68.22% | 67.01% | 52.25% | 51.00% | 0.04 [-1.99, 2.15] |
+| current | 256 | 76.17% | 70.66% | 52.44% | 50.53% | -3.59 [-5.20, -2.13] |
+| current | 1024 | 81.35% | 72.87% | 51.93% | 50.94% | -7.48 [-9.22, -5.78] |
+| delayed | 16 | 53.85% | 53.63% | 49.92% | 49.77% | -0.06 [-2.89, 2.70] |
+| delayed | 64 | 54.51% | 55.82% | 50.39% | 50.12% | 1.58 [-0.55, 3.79] |
+| delayed | 256 | 56.86% | 57.05% | 50.35% | 49.61% | 0.94 [-0.27, 2.19] |
+| delayed | 1024 | 58.44% | 58.65% | 50.23% | 49.59% | 0.86 [-0.51, 2.30] |
+
+Each test accuracy pools 256 predictions in each of 20 worlds. The 5,120 events per cell are dependent within worlds. Gain subtracts the corresponding independent-teacher control. Negative values of the final column favor spike. At H = 1,024 on the current task the unadjusted gap was 8.48 percentage points, while the adjusted gap favored spike by 7.48 points. Neither the small-width results nor the delayed task support a consistent preference across all eight comparisons.
+
+| H | Model array bytes | MAC equivalents per arm | Firing fraction | Empty spike vectors on current test | Current median loop ms, spike / clip |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 1,808 | 221,184 | 10.95% | 1,041 / 5,120 | 17.70 / 17.55 |
+| 64 | 7,232 | 884,736 | 10.94% | 71 / 5,120 | 18.83 / 18.85 |
+| 256 | 28,928 | 3,538,944 | 10.96% | 14 / 5,120 | 22.96 / 23.69 |
+| 1,024 | 115,712 | 14,155,776 | 10.99% | 5 / 5,120 | 39.98 / 42.13 |
+
+Current-task counts and time use real teaching. Firing fractions cover the entire 1,280-step loop. Empty spike vectors match the number of exact zero readout drives on this test. Wider layers reduced such forced positive ties while leaving overall firing fraction similar. Width also changed feature diversity, readout size and the learning scale. These data do not identify which of those mechanisms drove the improvement. A shared scalar learning rule does not equalize feature norms or optimize either representation separately.
+
+All 640 arm runs passed numerical budget checks. This includes 819,200 decisions and 655,360 dense feedback calls. Both feature sets were always computed. The wall measurements therefore include duplicate feature preparation and hashing. They cannot measure the speed of a dedicated spike-only backend.
+
+Protocol `190db25371ffe9bfa3a7f7bcafc7867623f4270a`, source `5cdeed0bae9294315ee9735671df3f7f2f67036f`, original receipt SHA-256 `13d8371a50a8aed9c6063ce9ec01da34138730881b8724900ae836b39bcb3927`.
+
+[Independent replay](../audit/resource_parity.py) verified all 819,200 decisions, readout updates, paired estimates and cost formulas. The original verification matched 640 of 640 hidden activity digests. Run `python -I -B audit/resource_parity.py` under one numerical thread. The script reports native floating-point digest matches separately because underlying array arithmetic may vary by platform.
